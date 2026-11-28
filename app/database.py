@@ -29,6 +29,12 @@ def init_db() -> None:
         if getattr(columnas.get("nombre", {}).get("type"), "length", None):
             with engine.begin() as conn:
                 conn.execute(text("ALTER TABLE comisiones ALTER COLUMN nombre TYPE TEXT"))
+    # comments.parliamentarian_id pasó a opcional: también hay comentarios de proyectos y votaciones
+    if engine.dialect.name == "postgresql":
+        columnas = {c["name"]: c for c in inspect(engine).get_columns("comments")}
+        if not columnas.get("parliamentarian_id", {}).get("nullable", True):
+            with engine.begin() as conn:
+                conn.execute(text("ALTER TABLE comments ALTER COLUMN parliamentarian_id DROP NOT NULL"))
     # parties.external_id pasó de entero a texto: la Cámara usa siglas como "PC" o "IND"
     if engine.dialect.name == "postgresql":
         columnas = {c["name"]: c for c in inspect(engine).get_columns("parties")}

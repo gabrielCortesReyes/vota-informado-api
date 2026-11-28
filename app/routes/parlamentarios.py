@@ -132,8 +132,9 @@ def detalle(parl_id: int, db: Session = Depends(get_db)):
 
 def _comment_out(c: Comment, viewer: Optional[User]) -> CommentOut:
     prefs = c.user.preferences
-    distrito = _distrito(c.parliamentarian)
-    return CommentOut(id=c.id, parliamentarian_id=c.parliamentarian_id, autor=c.user.display_name, autor_id=c.user_id,
+    distrito = _distrito(c.parliamentarian) if c.parliamentarian else None
+    return CommentOut(id=c.id, parliamentarian_id=c.parliamentarian_id, boletin=c.boletin, votacion_id=c.votacion_id,
+                      autor=c.user.display_name, autor_id=c.user_id,
                       es_mio=bool(viewer and viewer.id == c.user_id), text=c.text,
                       created_at=c.created_at, updated_at=c.updated_at,
                       del_distrito=bool(distrito and prefs and prefs.district == distrito),
@@ -151,12 +152,17 @@ def _filtrar(texto: str) -> bool:
 def ver_comentarios(parl_id: int, limit: int = Query(50, le=200), offset: int = 0,
                     db: Session = Depends(get_db), viewer: Optional[User] = Depends(_optional_user)):
     _get(db, parl_id)
+    return listar_comentarios(db, Comment.parliamentarian_id == parl_id, viewer, limit, offset)
+
+
+def listar_comentarios(db: Session, sobre, viewer: Optional[User], limit: int, offset: int) -> list[CommentOut]:
+    """Comentarios visibles de un tema (`sobre` = filtro de SQLAlchemy), los más nuevos primero."""
     visible = Comment.hidden.is_(False)
     if viewer:  # su autor ve sus comentarios en revisión
         visible = or_(visible, (Comment.user_id == viewer.id) & Comment.en_revision.is_(True))
     query = (db.query(Comment).options(joinedload(Comment.user).joinedload(User.preferences),
                                        joinedload(Comment.parliamentarian))
-             .filter(Comment.parliamentarian_id == parl_id, Comment.deleted_at.is_(None), visible))
+             .filter(sobre, Comment.deleted_at.is_(None), visible))
     if viewer:  # sin los comentarios de quienes bloqueó
         bloqueados = db.query(UserBlock.blocked_id).filter(UserBlock.blocker_id == viewer.id)
         query = query.filter(Comment.user_id.not_in(bloqueados))
@@ -169,12 +175,17 @@ def ver_comentarios(parl_id: int, limit: int = Query(50, le=200), offset: int = 
 def comentar(parl_id: int, body: CommentIn, request: Request, user: User = Depends(current_user),
              db: Session = Depends(get_db)):
     _get(db, parl_id)
+    return crear_comentario(db, user, body.text, parliamentarian_id=parl_id)
+
+
+def crear_comentario(db: Session, user: User, texto: str, **sobre) -> CommentOut:
+    """Publica (o deja en revisión) un comentario sobre un parlamentario, un boletín o una votación."""
     hace_un_dia = datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(days=1)
     if db.query(Comment).filter(Comment.user_id == user.id, Comment.created_at >= hace_un_dia).count() >= COMENTARIOS_POR_DIA:
         raise HTTPException(status_code=429, detail=f"Puedes publicar hasta {COMENTARIOS_POR_DIA} comentarios al día")
-    texto = body.text.strip()
+    texto = texto.strip()
     revision = _filtrar(texto)
-    c = Comment(user_id=user.id, parliamentarian_id=parl_id, text=texto, hidden=revision, en_revision=revision)
+    c = Comment(user_id=user.id, text=texto, hidden=revision, en_revision=revision, **sobre)
     db.add(c)
     db.commit()
     db.refresh(c)

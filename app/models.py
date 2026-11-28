@@ -253,7 +253,10 @@ class Comment(Base):
 
     id = Column(Integer, primary_key=True)
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
-    parliamentarian_id = Column(Integer, ForeignKey("parliamentarians.id"), nullable=False, index=True)
+    # Sobre qué es el comentario: un parlamentario, un proyecto (boletín) o una votación de Sala
+    parliamentarian_id = Column(Integer, ForeignKey("parliamentarians.id"), nullable=True, index=True)
+    boletin = Column(String(20), nullable=True, index=True)
+    votacion_id = Column(Integer, nullable=True, index=True)
     text = Column(Text, nullable=False)
     hidden = Column(Boolean, nullable=False, default=False)  # moderado por un admin
     # El filtro previo lo retuvo (insultos): oculto para los demás hasta que un admin lo apruebe
@@ -264,6 +267,19 @@ class Comment(Base):
 
     user = relationship("User")
     parliamentarian = relationship("Parliamentarian")
+
+
+class Postura(Base):
+    """¿Estás a favor de este proyecto? Una por usuario y boletín; volver a responder la reemplaza."""
+    __tablename__ = "posturas"
+    __table_args__ = (UniqueConstraint("user_id", "boletin"),)
+
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    boletin = Column(String(20), nullable=False, index=True)
+    valor = Column(String(10), nullable=False)  # a_favor | en_contra | no_se
+    created_at = Column(TIMESTAMP, server_default=func.current_timestamp(), nullable=False)
+    updated_at = Column(TIMESTAMP, nullable=True, onupdate=func.current_timestamp())
 
 
 class CommentEdit(Base):
