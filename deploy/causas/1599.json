@@ -1,0 +1,36 @@
+{
+  "diputado_id": 1599,
+  "nombre": "Alejandro Riquelme",
+  "_por_verificar": [
+    "Abrir la noticia oficial de pjud.cl y confirmar que se refiere a este diputado; completar quién pidió el desafuero, el delito invocado y la votación (no pude leer la noticia ni la nota de ITV Patagonia, que bloquea lectores automáticos).",
+    "Confirmar si el rechazo fue apelado ante la Corte Suprema; con eso fijar sentencia_firme.",
+    "El resumen está escrito solo con lo que ya está confirmado; ampliarlo con lo que diga la noticia oficial."
+  ],
+  "causas": [
+    {
+      "clave": "desafuero-punta-arenas-2026",
+      "ambito": "penal",
+      "titulo": "Solicitud de desafuero ante la Corte de Apelaciones de Punta Arenas",
+      "resumen": "Se pidió el desafuero del diputado para seguir una causa penal en su contra. La Corte de Apelaciones de Punta Arenas rechazó la solicitud el 2 de noviembre de 2026.",
+      "rol_del_diputado": "querellado",
+      "estado": "desafuero_rechazado",
+      "tribunal": "Corte de Apelaciones de Punta Arenas",
+      "fecha_estado": "2026-11-02",
+      "verificado_at": "2026-11-28",
+      "publicado": false,
+      "fuentes": [
+        {"url": "https://www.pjud.cl/prensa-y-comunicaciones/noticias-del-poder-judicial/149893", "emisor": "Poder Judicial",
+         "tipo": "oficial", "titulo": "Corte de Apelaciones de Punta Arenas rechaza solicitud de desafuero de diputado",
+         "fecha_publicacion": "2026-11-02", "respalda": "Rechazo del desafuero (confirmar nombre)"},
+        {"url": "https://www.itvpatagonia.com/noticias/policial-tribunales/02-11-2026/corte-de-apelaciones-de-punta-arenas-rechazo-desafuero-del-diputado-alejandro-riquelme/",
+         "emisor": "ITV Patagonia", "tipo": "prensa",
+         "titulo": "Corte de Apelaciones de Punta Arenas rechazó desafuero del diputado Alejandro Riquelme",
+         "fecha_publicacion": "2026-11-02", "respalda": "Identifica al diputado"}
+      ],
+      "eventos": [
+        {"fecha": "2026-11-02", "estado": "desafuero_rechazado",
+         "descripcion": "La Corte de Apelaciones de Punta Arenas rechaza la solicitud de desafuero.", "fuente": 0}
+      ]
+    }
+  ]
+}

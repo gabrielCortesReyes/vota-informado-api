@@ -439,3 +439,69 @@ class GastoResumen(Base):
     metodologia_url = Column(String(300), nullable=True)
     datos_al = Column(TIMESTAMP, nullable=True)
     cargado_at = Column(TIMESTAMP, server_default=func.current_timestamp(), nullable=False)
+
+
+# --- Causas judiciales y sanciones (carga curada; ver docs/causas_judiciales_propuesta.md) -------
+
+class Causa(Base):
+    """Asunto judicial, electoral o constitucional de un parlamentario, con su estado procesal y sus fuentes.
+
+    Se carga a mano tras revisar cada caso: solo se muestra con publicado=True."""
+    __tablename__ = "causas"
+    __table_args__ = (UniqueConstraint("parliamentarian_id", "clave"),)
+
+    id = Column(Integer, primary_key=True)
+    parliamentarian_id = Column(Integer, ForeignKey("parliamentarians.id", ondelete="CASCADE"), nullable=False, index=True)
+    clave = Column(String(80), nullable=False)               # identificador estable en el JSON, p. ej. "caso-x-2024"
+    ambito = Column(String(20), nullable=False)               # penal | electoral | constitucional | administrativo | etica
+    titulo = Column(String(200), nullable=False)
+    resumen = Column(Text, nullable=False)
+    delitos_o_materia = Column(String(300), nullable=True)
+    rol_del_diputado = Column(String(20), nullable=False)
+    estado = Column(String(40), nullable=False)
+    sentencia_firme = Column(Boolean, nullable=True)
+    tribunal = Column(String(200), nullable=True)
+    rol_causa = Column(String(100), nullable=True)            # ROL / RIT / RUC
+    fecha_inicio = Column(Date, nullable=True)
+    fecha_estado = Column(Date, nullable=True)
+    hechos_anteriores_al_cargo = Column(Boolean, nullable=False, default=False)
+    verificado_at = Column(Date, nullable=False)
+    publicado = Column(Boolean, nullable=False, default=False)
+    revisado_por = Column(String(100), nullable=True)
+    created_at = Column(TIMESTAMP, server_default=func.current_timestamp(), nullable=False)
+    updated_at = Column(TIMESTAMP, nullable=True, onupdate=func.current_timestamp())
+
+    fuentes = relationship("CausaFuente", back_populates="causa", cascade="all, delete-orphan",
+                           order_by="CausaFuente.orden")
+    eventos = relationship("CausaEvento", back_populates="causa", cascade="all, delete-orphan",
+                           order_by="CausaEvento.fecha")
+
+
+class CausaFuente(Base):
+    __tablename__ = "causa_fuentes"
+
+    id = Column(Integer, primary_key=True)
+    causa_id = Column(Integer, ForeignKey("causas.id", ondelete="CASCADE"), nullable=False, index=True)
+    orden = Column(Integer, nullable=False, default=0)
+    url = Column(String(500), nullable=False)
+    archivo_url = Column(String(500), nullable=True)          # copia en web.archive.org
+    emisor = Column(String(150), nullable=False)
+    tipo = Column(String(10), nullable=False)                 # oficial | prensa
+    titulo = Column(String(300), nullable=True)
+    fecha_publicacion = Column(Date, nullable=True)
+    respalda = Column(String(300), nullable=True)             # qué afirma esta fuente
+
+    causa = relationship("Causa", back_populates="fuentes")
+
+
+class CausaEvento(Base):
+    __tablename__ = "causa_eventos"
+
+    id = Column(Integer, primary_key=True)
+    causa_id = Column(Integer, ForeignKey("causas.id", ondelete="CASCADE"), nullable=False, index=True)
+    fecha = Column(Date, nullable=False)
+    estado = Column(String(40), nullable=False)
+    descripcion = Column(String(500), nullable=False)
+    fuente_orden = Column(Integer, nullable=True)             # índice de la fuente en Causa.fuentes
+
+    causa = relationship("Causa", back_populates="eventos")

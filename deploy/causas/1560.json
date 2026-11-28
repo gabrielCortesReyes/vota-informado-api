@@ -1,0 +1,37 @@
+{
+  "diputado_id": 1560,
+  "nombre": "Daniel Manouchehri",
+  "_por_verificar": [
+    "Abrir la noticia oficial de pjud.cl y confirmar que se refiere a este diputado (la lectura automática no pudo leer el texto).",
+    "Confirmar si el rechazo fue apelado ante la Corte Suprema y su resultado; con eso fijar sentencia_firme.",
+    "Anotar el ROL de la causa de desafuero si aparece en la noticia o en la Consulta Unificada de Causas."
+  ],
+  "causas": [
+    {
+      "clave": "desafuero-querella-espinoza-2026",
+      "ambito": "penal",
+      "titulo": "Solicitud de desafuero por querella de injurias del senador Fidel Espinoza",
+      "resumen": "El senador Fidel Espinoza pidió el desafuero del diputado para querellarse por injurias graves, por haberlo llamado «corrupto» en una sesión y por una denuncia posterior de amenazas. La Corte de Apelaciones de Valparaíso rechazó la solicitud en votación dividida: estimó que la expresión está amparada por la inviolabilidad parlamentaria y que la denuncia de amenazas no constituye injurias.",
+      "delitos_o_materia": "Presuntas injurias graves (querella de un particular)",
+      "rol_del_diputado": "querellado",
+      "estado": "desafuero_rechazado",
+      "tribunal": "Corte de Apelaciones de Valparaíso",
+      "fecha_estado": "2026-06-25",
+      "verificado_at": "2026-11-28",
+      "publicado": false,
+      "fuentes": [
+        {"url": "https://www.pjud.cl/prensa-y-comunicaciones/noticias-del-poder-judicial/146257", "emisor": "Poder Judicial",
+         "tipo": "oficial", "titulo": "Corte de Apelaciones de Valparaíso rechaza desafuero de diputado",
+         "fecha_publicacion": "2026-06-25", "respalda": "Rechazo del desafuero (confirmar nombre)"},
+        {"url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/06/25/corte-rechaza-desafuero-contra-diputado-manouchehri-tras-llamar-corrupto-a-senador-espinoza.shtml",
+         "emisor": "BioBioChile", "tipo": "prensa",
+         "titulo": "Corte rechaza desafuero contra diputado Manouchehri tras llamar «corrupto» a senador Espinoza",
+         "fecha_publicacion": "2026-06-25", "respalda": "Querellante, hechos, fundamentos y votación dividida"}
+      ],
+      "eventos": [
+        {"fecha": "2026-06-25", "estado": "desafuero_rechazado",
+         "descripcion": "La Corte de Apelaciones de Valparaíso rechaza el desafuero, con dos votos por acogerlo parcialmente.", "fuente": 0}
+      ]
+    }
+  ]
+}

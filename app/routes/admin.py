@@ -21,6 +21,8 @@ from app.comisiones import sincronizar_comisiones
 from app import gastos, gastos_camara
 from app.schemas import GastosImportIn, GastosImportOut, GastosResumenImportOut
 from app.proyectos import sincronizar_proyectos
+from app.causas import guardar_causas
+from app.schemas import CausasDiputadoIn, CausasImportOut
 
 router = APIRouter(prefix="/admin", tags=["Administración"], dependencies=[Depends(admin_user)])
 
@@ -303,3 +305,16 @@ def borrar_resumen(boletin: str = BoletinPath, db: Session = Depends(get_db)):
         raise HTTPException(404, "Este proyecto no tiene resumen")
     db.commit()
     return Response(status_code=204)
+
+
+# --- Causas judiciales ---------------------------------------------------------------------
+
+@router.put("/diputados/{diputado_id}/causas", response_model=CausasImportOut,
+            summary="Reemplaza las causas de un diputado (Id de la Cámara) con el contenido de deploy/causas/<Id>.json")
+def guardar_causas_diputado(datos: CausasDiputadoIn, diputado_id: int, db: Session = Depends(get_db)):
+    if datos.diputado_id is not None and datos.diputado_id != diputado_id:
+        raise HTTPException(422, "diputado_id del archivo no coincide con la ruta")
+    parl = db.query(Parliamentarian).filter_by(chamber="diputado", external_id=diputado_id).first()
+    if not parl:
+        raise HTTPException(404, "Diputado no encontrado")
+    return guardar_causas(db, parl, datos)

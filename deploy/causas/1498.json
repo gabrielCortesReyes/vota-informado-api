@@ -1,0 +1,33 @@
+{
+  "diputado_id": 1498,
+  "nombre": "Jaime Bassa",
+  "_por_verificar": [
+    "Falta una fuente oficial (Poder Judicial: noticia o causa en la Consulta Unificada) que confirme que la solicitud está en trámite, y su ROL.",
+    "Antes de publicar, revisar si la Corte ya resolvió: la nota es del 24-11-2026."
+  ],
+  "causas": [
+    {
+      "clave": "desafuero-querella-macaya-2026",
+      "ambito": "penal",
+      "titulo": "Solicitud de desafuero por querella de injurias del senador Javier Macaya",
+      "resumen": "El senador Javier Macaya pidió a la Corte de Apelaciones de Valparaíso autorizar una querella contra el diputado por presuntas injurias graves con publicidad, por un video de Instagram del 3 de septiembre de 2026 en que el diputado lo vinculó con «granjas de votos». La Corte aún no ha resuelto.",
+      "delitos_o_materia": "Presuntas injurias graves por escrito y con publicidad (querella de un particular)",
+      "rol_del_diputado": "querellado",
+      "estado": "desafuero_solicitado",
+      "tribunal": "Corte de Apelaciones de Valparaíso",
+      "fecha_estado": "2026-11-24",
+      "verificado_at": "2026-11-28",
+      "publicado": false,
+      "fuentes": [
+        {"url": "https://www.diarioconstitucional.cl/judicial/javier-macaya-solicita-desafuero-del-diputado-jaime-bassa-por-acusaciones-sobre-uso-de-bots",
+         "emisor": "Diario Constitucional", "tipo": "prensa",
+         "titulo": "Javier Macaya solicita desafuero del diputado Jaime Bassa por acusaciones sobre uso de bots electorales",
+         "fecha_publicacion": "2026-11-24", "respalda": "Solicitud de desafuero, hechos y delito invocado"}
+      ],
+      "eventos": [
+        {"fecha": "2026-11-24", "estado": "desafuero_solicitado",
+         "descripcion": "El senador Javier Macaya solicita el desafuero ante la Corte de Apelaciones de Valparaíso.", "fuente": 0}
+      ]
+    }
+  ]
+}

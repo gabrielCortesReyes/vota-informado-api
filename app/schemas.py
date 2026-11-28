@@ -1,7 +1,7 @@
 from datetime import date, datetime
 from typing import Annotated, Literal, Optional
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class LoginSchema(BaseModel):
@@ -134,6 +134,7 @@ class ParliamentarianDetail(ParliamentarianOut):
     calificacion: RatingSummary = RatingSummary()
     comentarios: int = 0
     asistencia: Optional[AsistenciaResumen] = Field(None, description="Solo diputados; detalle en /parlamentarios/{id}/asistencia")
+    causas: Optional["CausasConteo"] = Field(None, description="Causas publicadas por grupo; detalle en /parlamentarios/{id}/causas")
 
 
 class InasistenciaOut(BaseModel):
@@ -532,3 +533,146 @@ class GastoRankingItem(BaseModel):
 class GastosResumenImportOut(BaseModel):
     cargados: int
     sin_identificar: list[str] = []
+
+
+# --- Causas judiciales ----------------------------------------------------------------
+
+from app.causas import AMBITOS, ESTADOS, ROLES, TERMINALES, grupo as _grupo_estado  # noqa: E402
+
+Ambito = Literal[AMBITOS]
+EstadoCausa = Literal[tuple(ESTADOS)]
+RolDiputado = Literal[ROLES]
+GrupoCausa = Literal["en_curso", "sin_condena", "salida_alternativa", "condena"]
+UrlFuente = Annotated[str, Field(min_length=10, max_length=500, pattern=r"^https?://")]
+
+
+class CausaFuenteIn(BaseModel):
+    url: UrlFuente
+    archivo_url: Optional[UrlFuente] = None
+    emisor: str = Field(..., min_length=2, max_length=150, examples=["Fiscalía de Chile"])
+    tipo: Literal["oficial", "prensa"]
+    titulo: Optional[str] = Field(None, max_length=300)
+    fecha_publicacion: Optional[date] = None
+    respalda: Optional[str] = Field(None, max_length=300, examples=["Formalización del 12-03-2025"])
+
+
+class CausaEventoIn(BaseModel):
+    fecha: date
+    estado: EstadoCausa
+    descripcion: str = Field(..., min_length=5, max_length=500)
+    fuente: Optional[int] = Field(None, ge=0, description="Posición (desde 0) de la fuente en `fuentes`")
+
+
+class CausaIn(BaseModel):
+    clave: str = Field(..., pattern=r"^[a-z0-9][a-z0-9-]{1,79}$", examples=["caso-x-2024"])
+    ambito: Ambito
+    titulo: str = Field(..., min_length=10, max_length=200)
+    resumen: str = Field(..., min_length=20, max_length=800)
+    delitos_o_materia: Optional[str] = Field(None, max_length=300)
+    rol_del_diputado: RolDiputado
+    estado: EstadoCausa
+    sentencia_firme: Optional[bool] = Field(None, description="Obligatorio para publicar un estado terminal")
+    tribunal: Optional[str] = Field(None, max_length=200)
+    rol_causa: Optional[str] = Field(None, max_length=100, description="ROL, RIT o RUC")
+    fecha_inicio: Optional[date] = None
+    fecha_estado: Optional[date] = None
+    hechos_anteriores_al_cargo: bool = False
+    verificado_at: date
+    publicado: bool = False
+    revisado_por: Optional[str] = Field(None, max_length=100)
+    fuentes: list[CausaFuenteIn] = Field(..., min_length=1, max_length=15)
+    eventos: list[CausaEventoIn] = Field(default_factory=list, max_length=40)
+
+    @model_validator(mode="after")
+    def _reglas(self):
+        if self.publicado and self.estado in TERMINALES and self.sentencia_firme is None:
+            raise ValueError("para publicar un estado terminal hace falta sentencia_firme")
+        if self.estado not in TERMINALES and self.sentencia_firme is not None:
+            raise ValueError("sentencia_firme solo aplica a estados terminales")
+        oficiales = any(f.tipo == "oficial" for f in self.fuentes)
+        if _grupo_estado(self.estado) == "condena" and not oficiales:
+            raise ValueError("una condena o sanción necesita al menos una fuente oficial")
+        if self.publicado and not oficiales:
+            raise ValueError("para publicar hace falta al menos una fuente oficial")
+        if self.publicado and not self.revisado_por:
+            raise ValueError("para publicar hace falta revisado_por")
+        for e in self.eventos:
+            if e.fuente is not None and e.fuente >= len(self.fuentes):
+                raise ValueError(f"el evento del {e.fecha} cita una fuente que no existe")
+        if self.fecha_inicio and self.fecha_estado and self.fecha_estado < self.fecha_inicio:
+            raise ValueError("fecha_estado es anterior a fecha_inicio")
+        return self
+
+
+class CausasDiputadoIn(BaseModel):
+    """Contenido de deploy/causas/<Id Cámara>.json: reemplaza todas las causas del diputado."""
+    diputado_id: Optional[int] = Field(None, description="Id de la Cámara; si viene, debe coincidir con la ruta")
+    nombre: Optional[str] = Field(None, description="Solo para leer el archivo; no se guarda")
+    causas: list[CausaIn] = Field(default_factory=list, max_length=50)
+
+    @model_validator(mode="after")
+    def _claves_unicas(self):
+        claves = [c.clave for c in self.causas]
+        if len(claves) != len(set(claves)):
+            raise ValueError("hay claves repetidas")
+        return self
+
+
+class CausaFuenteOut(CausaFuenteIn):
+    model_config = {"from_attributes": True}
+
+
+class CausaEventoOut(BaseModel):
+    fecha: date
+    estado: EstadoCausa
+    estado_texto: str
+    descripcion: str
+    fuente: Optional[int] = None
+
+
+class CausaOut(BaseModel):
+    id: int
+    clave: str
+    ambito: Ambito
+    titulo: str
+    resumen: str
+    delitos_o_materia: Optional[str] = None
+    rol_del_diputado: RolDiputado
+    estado: EstadoCausa
+    estado_texto: str
+    grupo: GrupoCausa
+    grupo_texto: str
+    sentencia_firme: Optional[bool] = None
+    tribunal: Optional[str] = None
+    rol_causa: Optional[str] = None
+    fecha_inicio: Optional[date] = None
+    fecha_estado: Optional[date] = None
+    hechos_anteriores_al_cargo: bool
+    verificado_at: date
+    verificacion_vencida: bool = Field(..., description="Sin reverificar hace más de 90 días: mostrar «estado verificado al …»")
+    sin_confirmacion_oficial: bool
+    fuentes: list[CausaFuenteOut]
+    eventos: list[CausaEventoOut]
+
+
+class CausasConteo(BaseModel):
+    en_curso: int = 0
+    sin_condena: int = 0
+    salida_alternativa: int = 0
+    condena: int = 0
+
+
+class CausasOut(BaseModel):
+    parliamentarian_id: int
+    aviso: str
+    conteo: CausasConteo
+    items: list[CausaOut]
+
+
+class CausasImportOut(BaseModel):
+    parliamentarian_id: int
+    guardadas: int
+    publicadas: int
+
+
+ParliamentarianDetail.model_rebuild()
