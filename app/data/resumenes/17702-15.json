@@ -1,0 +1,25 @@
+{
+  "en_una_frase": "Amplía el delito de «carreras clandestinas» para castigar cualquier conducción temeraria, como derrapes o piruetas, con penas y multas más altas.",
+  "que_cambia": [
+    "Se castiga conducir en carreras no autorizadas, hacer derrapes o exhibiciones, o maniobras que pongan en peligro a otras personas.",
+    "Suben las penas de cárcel y las multas pasan a ser de 20 a 50 UTM.",
+    "Se podrá decomisar el vehículo en todos los casos.",
+    "Será agravante hacerlo en zonas urbanas, cerca de colegios, centros de salud o lugares concurridos."
+  ],
+  "a_quien_afecta": [
+    "A conductores que participan en carreras o exhibiciones en la vía pública.",
+    "A vecinos y peatones afectados por estas prácticas."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Multa",
+      "valor": "20 a 50 UTM"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (13 ene 2026)",
+      "valor": "130 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18347&prmBOLETIN=17702-15",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2025"
+}

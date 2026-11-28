@@ -1,0 +1,20 @@
+{
+  "en_una_frase": "Cambia cómo se descuenta de la condena el tiempo que una persona pasó en arresto domiciliario durante el juicio.",
+  "que_cambia": [
+    "Hoy cada día de arresto domiciliario se descuenta como un día de la pena.",
+    "Con el cambio, cada día valdrá al menos medio día, y el tribunal podrá ajustar según el delito, la conducta del imputado y otras circunstancias.",
+    "Quien esté con arresto domiciliario no podrá cambiar de domicilio salvo razones justificadas."
+  ],
+  "a_quien_afecta": [
+    "A imputados con arresto domiciliario.",
+    "A tribunales y víctimas."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Aprobado en la Cámara (12 ene 2026), 8 abstenciones",
+      "valor": "115 a 3"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17201&prmBOLETIN=16631-07",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2024"
+}

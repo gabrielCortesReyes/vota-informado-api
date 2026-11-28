@@ -1,0 +1,21 @@
+{
+  "en_una_frase": "Obliga a mostrar cédula o pasaporte para viajar en buses interregionales y a las empresas a enviar la lista de pasajeros a las policías.",
+  "que_cambia": [
+    "Los pasajeros de buses entre regiones deberán identificarse con cédula o pasaporte vigente al comprar y al subir.",
+    "Las empresas deberán enviar digitalmente la lista de pasajeros a Carabineros y la PDI.",
+    "Deberán tener cámaras a bordo y entregar las grabaciones si ocurre un delito.",
+    "Darán pasajes gratis a carabineros, detectives y bomberos en funciones si hay asientos disponibles."
+  ],
+  "a_quien_afecta": [
+    "A pasajeros de buses interregionales.",
+    "A empresas de buses y a las policías."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Rechazado en general en la Cámara (14 jul 2025), 35 abstenciones",
+      "valor": "62 a 16"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17276&prmBOLETIN=16703-25",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2024"
+}

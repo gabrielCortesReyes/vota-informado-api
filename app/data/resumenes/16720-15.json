@@ -1,0 +1,25 @@
+{
+  "en_una_frase": "Endurece los exámenes médicos para la licencia de conducir, aumenta la cobertura del seguro SOAP y protege a víctimas de accidentes de tránsito.",
+  "que_cambia": [
+    "Los médicos de las direcciones de tránsito deberán certificar bajo declaración jurada que el postulante no tiene enfermedades incompatibles; si mienten, multa de 20 a 50 UTM.",
+    "Si un conductor imputado antes por un delito similar es formalizado por homicidio en un accidente, se presumirá que es un peligro para la sociedad.",
+    "Sube la cobertura del SOAP, por ejemplo a 600 UF en caso de muerte.",
+    "Incluye medidas de apoyo a padres de hijos fallecidos en accidentes de tránsito."
+  ],
+  "a_quien_afecta": [
+    "A conductores y postulantes a licencia.",
+    "A víctimas de accidentes de tránsito y sus familias."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Cobertura SOAP por muerte",
+      "valor": "600 UF"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (7 ene 2025), 3 abstenciones",
+      "valor": "133 a 1"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17294&prmBOLETIN=16720-15",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2024"
+}
