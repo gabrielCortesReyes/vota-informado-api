@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session, selectinload
 from app.database import get_db
 from app.models import Parliamentarian, Survey, SurveyAnswer, SurveyQuestion, User
 from app.schemas import SurveyIn, SurveyOut, SurveyResponseIn
-from app.security import current_user
+from app.security import current_user, escritor
 
 router = APIRouter(prefix="/encuestas", tags=["Encuestas"])
 
@@ -92,7 +92,7 @@ def ver(survey_id: int, db: Session = Depends(get_db)):
 
 
 @router.post("/{survey_id}/respuestas", summary="Responder (volver a responder reemplaza tus respuestas)")
-def responder(survey_id: int, body: SurveyResponseIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+def responder(survey_id: int, body: SurveyResponseIn, user: User = Depends(escritor), db: Session = Depends(get_db)):
     survey = _survey(db, survey_id)
     parl_id = _check_parl(db, survey, body.parliamentarian_id)
     preguntas = {q.id: q for q in survey.questions}

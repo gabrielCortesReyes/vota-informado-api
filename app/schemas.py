@@ -65,6 +65,9 @@ class UserSchema(BaseModel):
     photo_url: Optional[str] = None
     date_of_birth: Optional[datetime] = None
     preferences: Optional[UserPreferencesSchema] = None
+    suspended_until: Optional[datetime] = Field(None, description="Suspendida hasta esta fecha: no puede publicar")
+    suspension_reason: Optional[str] = None
+    official_parliamentarian_id: Optional[int] = Field(None, description="Cuenta oficial verificada de este parlamentario")
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -192,6 +195,10 @@ class CommentOut(BaseModel):
     utiles: int = Field(0, description="Personas a las que les sirvió («me sirve»)")
     me_sirve: bool = Field(False, description="Si quien consulta marcó «me sirve»")
     respuestas: list["CommentOut"] = Field([], description="Respuestas visibles, las más antiguas primero")
+    es_oficial: bool = Field(False, description="Lo escribió la cuenta oficial verificada de un parlamentario")
+    oficial_de: Optional[str] = Field(None, description="Nombre del parlamentario de la cuenta oficial")
+    oculto: bool = Field(False, description="Ocultado por la moderación (solo su autor lo ve)")
+    motivo_oculto: Optional[str] = None
 
 
 ReportReason = Literal["spam", "ofensivo", "acoso", "otro"]

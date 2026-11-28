@@ -32,8 +32,14 @@ class User(Base):
     created_at = Column(TIMESTAMP, server_default=func.current_timestamp(), nullable=False)
     modified_at = Column(TIMESTAMP, nullable=True, onupdate=func.current_timestamp())
     deleted_at = Column(TIMESTAMP, nullable=True)
+    # Moderación: mientras dure no puede publicar (comentar, calificar, responder)
+    suspended_until = Column(TIMESTAMP, nullable=True)
+    suspension_reason = Column(String(300), nullable=True)
+    # Cuenta oficial (verificada por un admin) de un parlamentario o su equipo
+    official_parliamentarian_id = Column(Integer, ForeignKey("parliamentarians.id"), nullable=True)
 
     credentials = relationship("UserCredentials", back_populates="user", uselist=False)
+    official_parliamentarian = relationship("Parliamentarian", foreign_keys=[official_parliamentarian_id])
     preferences = relationship("UserPreferences", back_populates="user", uselist=False)
 
     @property
@@ -262,6 +268,7 @@ class Comment(Base):
     parent_id = Column(Integer, nullable=True, index=True)
     text = Column(Text, nullable=False)
     hidden = Column(Boolean, nullable=False, default=False)  # moderado por un admin
+    moderation_reason = Column(String(30), nullable=True)  # por qué se ocultó (spam, ofensivo, acoso, otro); lo ve su autor
     # El filtro previo lo retuvo (insultos): oculto para los demás hasta que un admin lo apruebe
     en_revision = Column(Boolean, nullable=True, default=False)
     created_at = Column(TIMESTAMP, server_default=func.current_timestamp(), nullable=False)
@@ -283,6 +290,37 @@ class Postura(Base):
     valor = Column(String(10), nullable=False)  # a_favor | en_contra | no_se
     created_at = Column(TIMESTAMP, server_default=func.current_timestamp(), nullable=False)
     updated_at = Column(TIMESTAMP, nullable=True, onupdate=func.current_timestamp())
+
+
+class Sancion(Base):
+    """Aviso, suspensión o baja de una cuenta, con una apelación posible."""
+    __tablename__ = "sanciones"
+
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    tipo = Column(String(12), nullable=False)  # aviso | suspension | baja
+    motivo = Column(String(300), nullable=False)
+    hasta = Column(TIMESTAMP, nullable=True)  # suspensión
+    apelacion = Column(Text, nullable=True)
+    apelacion_estado = Column(String(12), nullable=True)  # pendiente | aceptada | rechazada
+    created_at = Column(TIMESTAMP, server_default=func.current_timestamp(), nullable=False)
+
+    user = relationship("User")
+
+
+class SolicitudOficial(Base):
+    """Un parlamentario o su equipo pide que su cuenta sea oficial; un admin la verifica a mano."""
+    __tablename__ = "solicitudes_oficiales"
+
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    parliamentarian_id = Column(Integer, ForeignKey("parliamentarians.id"), nullable=False)
+    mensaje = Column(String(1000), nullable=True)
+    estado = Column(String(12), nullable=False, default="pendiente")  # pendiente | aprobada | rechazada
+    created_at = Column(TIMESTAMP, server_default=func.current_timestamp(), nullable=False)
+
+    user = relationship("User")
+    parliamentarian = relationship("Parliamentarian")
 
 
 class CommentUseful(Base):

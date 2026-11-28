@@ -16,7 +16,7 @@ from app.models import (Comment, CommentEdit, CommentReport, CommentUseful, Parl
                         UserPreferences)
 from app.schemas import (AsistenciaResumen, CommentIn, CommentOut, ParliamentarianDetail, ParliamentarianOut, PartyWithCount,
                          RatingIn, RatingOut, RatingSummary)
-from app.security import current_user, decode, get_active_user, limiter
+from app.security import current_user, decode, escritor, get_active_user, limiter
 
 OrdenComentarios = Literal["recientes", "utiles"]
 RESPUESTAS_POR_COMENTARIO = 50
@@ -140,7 +140,10 @@ def _comment_out(c: Comment, viewer: Optional[User]) -> CommentOut:
                       es_mio=bool(viewer and viewer.id == c.user_id), text=c.text,
                       created_at=c.created_at, updated_at=c.updated_at,
                       del_distrito=bool(distrito and prefs and prefs.district == distrito),
-                      en_revision=bool(c.en_revision), parent_id=c.parent_id)
+                      en_revision=bool(c.en_revision), parent_id=c.parent_id,
+                      es_oficial=bool(c.user.official_parliamentarian_id),
+                      oficial_de=c.user.official_parliamentarian.full_name if c.user.official_parliamentarian else None,
+                      oculto=bool(c.hidden and not c.en_revision), motivo_oculto=c.moderation_reason if c.hidden else None)
 
 
 def _filtrar(texto: str) -> bool:
@@ -164,9 +167,10 @@ def _visibles(db: Session, viewer: Optional[User]):
     """Comentarios que puede ver quien consulta: no borrados ni ocultos (salvo los suyos en revisión)
     y sin los de quienes bloqueó."""
     visible = Comment.hidden.is_(False)
-    if viewer:
-        visible = or_(visible, (Comment.user_id == viewer.id) & Comment.en_revision.is_(True))
+    if viewer:  # su autor ve los suyos en revisión u ocultos, con el motivo
+        visible = or_(visible, Comment.user_id == viewer.id)
     query = (db.query(Comment).options(joinedload(Comment.user).joinedload(User.preferences),
+                                       joinedload(Comment.user).joinedload(User.official_parliamentarian),
                                        joinedload(Comment.parliamentarian))
              .filter(Comment.deleted_at.is_(None), visible))
     if viewer:
@@ -215,7 +219,7 @@ def listar_comentarios(db: Session, sobre, viewer: Optional[User], limit: int, o
 
 @router.post("/parlamentarios/{parl_id}/comentarios", response_model=CommentOut, status_code=201, tags=["Comentarios"])
 @limiter.limit("10/minute")
-def comentar(parl_id: int, body: CommentIn, request: Request, user: User = Depends(current_user),
+def comentar(parl_id: int, body: CommentIn, request: Request, user: User = Depends(escritor),
              db: Session = Depends(get_db)):
     _get(db, parl_id)
     return crear_comentario(db, user, body.text, parliamentarian_id=parl_id)
@@ -245,7 +249,7 @@ def _own_comment(db: Session, comment_id: int, user: User) -> Comment:
 
 
 @router.put("/comentarios/{comment_id}", response_model=CommentOut, tags=["Comentarios"])
-def editar_comentario(comment_id: int, body: CommentIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+def editar_comentario(comment_id: int, body: CommentIn, user: User = Depends(escritor), db: Session = Depends(get_db)):
     c = _own_comment(db, comment_id, user)
     texto = body.text.strip()
     if texto == c.text:
@@ -276,7 +280,7 @@ def borrar_comentario(comment_id: int, user: User = Depends(current_user), db: S
 @router.post("/comentarios/{comment_id}/respuestas", response_model=CommentOut, status_code=201, tags=["Comentarios"],
              summary="Responder un comentario (un solo nivel: no se responde a una respuesta)")
 @limiter.limit("10/minute")
-def responder(comment_id: int, body: CommentIn, request: Request, user: User = Depends(current_user),
+def responder(comment_id: int, body: CommentIn, request: Request, user: User = Depends(escritor),
               db: Session = Depends(get_db)):
     padre = db.get(Comment, comment_id)
     if not padre or padre.deleted_at is not None or (padre.hidden and padre.user_id != user.id):
@@ -291,7 +295,7 @@ def responder(comment_id: int, body: CommentIn, request: Request, user: User = D
 
 @router.put("/comentarios/{comment_id}/util", status_code=204, tags=["Comentarios"], summary="Marcar «me sirve»")
 @limiter.limit("60/minute")
-def marcar_util(comment_id: int, request: Request, user: User = Depends(current_user), db: Session = Depends(get_db)):
+def marcar_util(comment_id: int, request: Request, user: User = Depends(escritor), db: Session = Depends(get_db)):
     c = db.get(Comment, comment_id)
     if not c or c.deleted_at is not None or c.hidden:
         raise HTTPException(status_code=404, detail="Comentario no encontrado")
@@ -315,7 +319,7 @@ def quitar_util(comment_id: int, user: User = Depends(current_user), db: Session
 @router.put("/parlamentarios/{parl_id}/calificacion", response_model=RatingOut, tags=["Calificaciones"],
             summary="Calificar de 1 a 5 (una por usuario; volver a enviar la reemplaza)")
 @limiter.limit("30/minute")
-def calificar(parl_id: int, body: RatingIn, request: Request, user: User = Depends(current_user),
+def calificar(parl_id: int, body: RatingIn, request: Request, user: User = Depends(escritor),
               db: Session = Depends(get_db)):
     _get(db, parl_id)
     r = db.query(Rating).filter_by(user_id=user.id, parliamentarian_id=parl_id).first()

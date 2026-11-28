@@ -89,6 +89,16 @@ def current_user(creds: HTTPAuthorizationCredentials = Depends(bearer), db: Sess
     return user
 
 
+def escritor(user: User = Depends(current_user)) -> User:
+    """Usuario que puede publicar (comentar, calificar, responder): no suspendido."""
+    hasta = user.suspended_until
+    if hasta and hasta > datetime.now(timezone.utc).replace(tzinfo=None):
+        motivo = f": {user.suspension_reason}" if user.suspension_reason else ""
+        raise HTTPException(status_code=403,
+                            detail=f"Tu cuenta está suspendida hasta el {hasta:%d-%m-%Y}{motivo}. Puedes apelar desde Mi cuenta.")
+    return user
+
+
 def admin_user(user: User = Depends(current_user)) -> User:
     if not user.is_admin:
         raise HTTPException(status_code=403, detail="Requiere rol de administrador")
