@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session, joinedload
 
 from app.asistencia import resumen_diputado
 from app.database import get_db
+from app.routes.causas import conteo as conteo_causas
 from app.distritos import diputados_del_distrito
 from app.models import Comment, Parliamentarian, Party, Rating, User, UserBlock
 from app.schemas import (AsistenciaResumen, CommentIn, CommentOut, ParliamentarianDetail, ParliamentarianOut, PartyWithCount,
@@ -103,6 +104,9 @@ def detalle(parl_id: int, db: Session = Depends(get_db)):
                                                 Comment.hidden.is_(False)).count()
     if p.chamber == "diputado":
         data.asistencia = AsistenciaResumen(**resumen_diputado(db, p.external_id))
+    n = conteo_causas(db, parl_id)
+    if any(n.model_dump().values()):
+        data.causas = n
     if p.description:
         data.licencia_descripcion = "Texto de Wikipedia, licencia CC BY-SA 4.0"
     return data
