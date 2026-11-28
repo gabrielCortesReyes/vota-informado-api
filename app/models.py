@@ -323,6 +323,18 @@ class SolicitudOficial(Base):
     parliamentarian = relationship("Parliamentarian")
 
 
+class Seguimiento(Base):
+    """Un proyecto que la persona sigue; visto_at = la última vez que revisó sus novedades."""
+    __tablename__ = "seguimientos"
+    __table_args__ = (UniqueConstraint("user_id", "boletin"),)
+
+    id = Column(Integer, primary_key=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    boletin = Column(String(20), nullable=False, index=True)
+    created_at = Column(TIMESTAMP, server_default=func.current_timestamp(), nullable=False)
+    visto_at = Column(TIMESTAMP, nullable=True)
+
+
 class CommentUseful(Base):
     """«Me sirve»: una por usuario y comentario."""
     __tablename__ = "comment_useful"
