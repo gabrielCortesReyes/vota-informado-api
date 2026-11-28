@@ -1,0 +1,32 @@
+{
+  "en_una_frase": "Pone más requisitos para crear partidos y presentar candidaturas independientes, y obliga a los parlamentarios a pertenecer a un comité durante todo su período.",
+  "que_cambia": [
+    "Los partidos deberán constituirse en al menos ocho regiones; se elimina la opción de tres regiones contiguas.",
+    "Para formar un partido se exigirán afiliados equivalentes al 0,5% del padrón de cada región, el doble que hoy.",
+    "Quienes funden un partido no podrán ser candidatos durante cuatro años desde su constitución.",
+    "Solo los partidos con representación parlamentaria recibirán los aportes trimestrales del Estado.",
+    "Las candidaturas independientes al Congreso, a la Presidencia y a cargos municipales y regionales necesitarán firmas del 0,5% del padrón.",
+    "Cada parlamentario deberá integrar un comité parlamentario y permanecer en él todo su período, y el jefe de comité decidirá quién va a cada comisión y quién habla en Sala."
+  ],
+  "a_quien_afecta": [
+    "A los partidos políticos, en especial los nuevos o pequeños.",
+    "A personas que quieren postular como independientes.",
+    "A diputados y senadores, y a los votantes, por el efecto en la cantidad de partidos."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Regiones mínimas para un partido",
+      "valor": "8"
+    },
+    {
+      "etiqueta": "Firmas para candidaturas independientes",
+      "valor": "0,5% del padrón"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (4 mar 2026), 8 abstenciones",
+      "valor": "99 a 22"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18284&prmBOLETIN=17640-06",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2025"
+}

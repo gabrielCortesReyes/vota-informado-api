@@ -1,0 +1,23 @@
+{
+  "en_una_frase": "Amplía de 12 a 24 horas el plazo en que la policía puede detener a alguien en flagrancia después de cometido un delito.",
+  "que_cambia": [
+    "Hoy, en algunos casos de flagrancia, la detención sin orden judicial solo procede dentro de las 12 horas siguientes al delito.",
+    "Ese plazo sube a 24 horas, para que la policía pueda detener sin orden judicial en más casos."
+  ],
+  "a_quien_afecta": [
+    "A las policías y la Fiscalía.",
+    "A personas sospechosas de delitos, que podrán ser detenidas sin orden por más tiempo después del hecho."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Plazo de flagrancia",
+      "valor": "12 → 24 horas"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (26 nov 2025), 8 abstenciones",
+      "valor": "117 a 6"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17048&prmBOLETIN=16481-25",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2023"
+}

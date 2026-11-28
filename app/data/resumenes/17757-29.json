@@ -1,0 +1,29 @@
+{
+  "en_una_frase": "Obliga a los organizadores de partidos de fútbol profesional a reducir las molestias a los vecinos y a pagar derechos municipales por el uso del espacio público.",
+  "que_cambia": [
+    "Los organizadores deberán tomar medidas para mitigar el impacto del partido en los vecinos.",
+    "En eventos de más de 10.000 personas organizados con fines de lucro, deberán pagar derechos municipales, que se usarán en limpieza, reparación y vigilancia del entorno.",
+    "Deberán avisar al municipio y a los vecinos con 15 días de anticipación, y habilitar canales para recibir sus reclamos y sugerencias.",
+    "Deberán considerar las observaciones de las juntas de vecinos al actualizar su plan de seguridad."
+  ],
+  "a_quien_afecta": [
+    "A clubes y organizadores de fútbol profesional.",
+    "A vecinos de los estadios y a los municipios donde están."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Aforo desde el que se cobra",
+      "valor": "10.000 personas"
+    },
+    {
+      "etiqueta": "Aviso previo a vecinos",
+      "valor": "15 días"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (15 abr 2026), 1 abstención",
+      "valor": "104 a 37"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18406&prmBOLETIN=17757-29",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2025"
+}

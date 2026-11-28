@@ -1,0 +1,25 @@
+{
+  "en_una_frase": "Libera a EFE de pagar derechos municipales y de pedir permisos de construcción municipales para sus obras ferroviarias.",
+  "que_cambia": [
+    "EFE no pagará derechos ni tributos municipales por construir vías, túneles, estaciones, talleres y otras obras ferroviarias, ni por el espacio que ocupen.",
+    "Se aplica aunque la obra la ejecute un tercero contratado por EFE.",
+    "Esas obras se consideran infraestructura del Estado, así que no necesitan permiso municipal de construcción."
+  ],
+  "a_quien_afecta": [
+    "A la Empresa de los Ferrocarriles del Estado y sus proyectos de trenes.",
+    "A los municipios por donde pasan esas obras, que dejarán de cobrar esos derechos.",
+    "A quienes usarán los nuevos servicios de tren."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Gasto fiscal adicional según Hacienda",
+      "valor": "$0"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (21 oct 2026), 16 abstenciones",
+      "valor": "89 a 34"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=19119&prmBOLETIN=18436-15",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2026"
+}

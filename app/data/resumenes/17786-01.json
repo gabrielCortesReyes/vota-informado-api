@@ -1,0 +1,27 @@
+{
+  "en_una_frase": "Rebaja las multas mínimas de la ley de fertilizantes y obliga a graduarlas según la gravedad de la falta y el tamaño del infractor.",
+  "que_cambia": [
+    "La multa mínima por no inscribirse en el registro o por otras infracciones a la ley de fertilizantes baja de 100 a 10 UTM. La máxima se mantiene en 1.000 UTM.",
+    "Para fijar la multa habrá que considerar el valor de los productos, el daño causado, lo que hizo el infractor para reducirlo, el beneficio que obtuvo, su capacidad económica y sus faltas anteriores."
+  ],
+  "a_quien_afecta": [
+    "A productores, importadores y vendedores de fertilizantes y bioestimulantes, en su mayoría pymes.",
+    "Al SAG, que aplica las multas."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Multa mínima",
+      "valor": "100 → 10 UTM"
+    },
+    {
+      "etiqueta": "Pymes en el rubro",
+      "valor": "≈90%"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (27 oct 2025)",
+      "valor": "134 a 1"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18441&prmBOLETIN=17786-01",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2025"
+}

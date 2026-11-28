@@ -1,0 +1,25 @@
+{
+  "en_una_frase": "Obliga a las empresas de internet a dar a cada cliente una dirección IP única y a responder en 20 días los pedidos de información de la Fiscalía y las policías.",
+  "que_cambia": [
+    "Cada cliente deberá tener una dirección IP única vinculada a su domicilio, para que sea más fácil identificar a quien comete delitos en línea.",
+    "Las empresas deberán responder en un plazo máximo de 20 días los oficios de la Fiscalía o de las policías.",
+    "Negarse o entorpecer la entrega de información será delito de desacato.",
+    "Los empleados que participen deben guardar secreto sobre la diligencia."
+  ],
+  "a_quien_afecta": [
+    "A las empresas proveedoras de internet y sus clientes.",
+    "A la Fiscalía y las policías que investigan delitos como abuso sexual infantil en línea y estafas."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Plazo para responder a la Fiscalía",
+      "valor": "20 días"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (5 oct 2026)",
+      "valor": "132 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17466&prmBOLETIN=16858-15",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2024"
+}

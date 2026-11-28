@@ -1,0 +1,25 @@
+{
+  "en_una_frase": "Regula las carreras de perros con reglas estrictas de bienestar animal, en vez de prohibirlas.",
+  "que_cambia": [
+    "Las carreras de perros solo se permitirán si protegen la integridad de los animales, se hacen en un ambiente seguro y no fomentan apuestas ilegales.",
+    "Las pistas deben ser rectas, de hasta 200 metros más espacio de frenado, y se prohíben los canódromos ovalados.",
+    "Pueden correr como máximo 4 perros a la vez, con 1,5 metros entre cada uno, en pista cerrada y de suelo blando.",
+    "Las infracciones pueden castigarse con clausura temporal o definitiva del recinto."
+  ],
+  "a_quien_afecta": [
+    "A dueños de galgos y organizadores de carreras.",
+    "A los perros que participan en ellas."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Largo máximo de la pista",
+      "valor": "200 m"
+    },
+    {
+      "etiqueta": "Rechazado en general en la Cámara (18 ago 2026), 7 abstenciones",
+      "valor": "54 a 65"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=13328&prmBOLETIN=12786-12",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2019"
+}

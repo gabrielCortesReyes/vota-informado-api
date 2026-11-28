@@ -1,0 +1,30 @@
+{
+  "en_una_frase": "Alarga tres meses el bono para dueños de taxis, colectivos y transporte escolar, crea un bono para pescadores artesanales y extiende el plazo para capitalizar el FOGAPE.",
+  "que_cambia": [
+    "El bono mensual para propietarios de taxis, colectivos y furgones escolares dura nueve meses en vez de seis.",
+    "Entre octubre y diciembre de 2026, los dueños de botes de pesca artesanal de hasta 12 metros reciben $100.000 al mes, solo para comprar combustible.",
+    "El bono de pesca lo paga el IPS según la lista que envía Sernapesca, y no paga impuestos ni cotizaciones.",
+    "El plazo para hacer aportes al FOGAPE, el fondo que garantiza créditos de pymes, se extiende hasta el 31 de diciembre de 2028."
+  ],
+  "a_quien_afecta": [
+    "A propietarios de taxis, taxis colectivos y transporte escolar.",
+    "A pescadores artesanales con embarcaciones inscritas y activas.",
+    "A pequeñas empresas que piden créditos con garantía FOGAPE."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Bono a pescadores artesanales",
+      "valor": "$100.000 al mes"
+    },
+    {
+      "etiqueta": "Aportes al FOGAPE hasta",
+      "valor": "31 dic 2028"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (7 oct 2026)",
+      "valor": "139 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=19366&prmBOLETIN=18684-05",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2026"
+}

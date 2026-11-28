@@ -1,0 +1,27 @@
+{
+  "en_una_frase": "Duplica la multa y aumenta la suspensión de licencia por llevar niños sin silla de auto o menores de 12 años en el asiento delantero.",
+  "que_cambia": [
+    "La multa por no usar sistema de retención infantil o llevar menores de 12 años adelante sube de 1,5–3 UTM a 3–6 UTM.",
+    "La suspensión de licencia pasa a ser de 30 a 45 días (hoy de 5 a 45)."
+  ],
+  "a_quien_afecta": [
+    "A conductores que transportan niños.",
+    "A niñas y niños pasajeros, cuya seguridad busca proteger."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Multa",
+      "valor": "3 a 6 UTM"
+    },
+    {
+      "etiqueta": "Fallecidos en siniestros viales (2022)",
+      "valor": "1.745"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (19 ago 2026), 1 abstención",
+      "valor": "123 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=16958&prmBOLETIN=16397-15",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2023"
+}

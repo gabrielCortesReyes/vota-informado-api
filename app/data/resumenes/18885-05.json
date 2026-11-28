@@ -1,0 +1,34 @@
+{
+  "en_una_frase": "Congela por unos meses el precio de las bencinas y del diésel y alivia a las empresas de camiones, ante el alza internacional de los combustibles.",
+  "que_cambia": [
+    "Autoriza a Hacienda a fijar, por una vez, el impuesto específico para que el precio de la gasolina y el diésel vuelva al vigente el 4 de noviembre de 2026.",
+    "Hasta el 3 de febrero de 2027, el precio informado por ENAP no podrá subir de un período de 21 días al siguiente.",
+    "Durante 2027 sube el porcentaje del impuesto al diésel que pueden recuperar las empresas de transporte de carga, entre 31% y 80% según sus ingresos.",
+    "Ordena cómo se descuentan los montos cuando lo que deben recuperar los transportistas resulta negativo."
+  ],
+  "a_quien_afecta": [
+    "A todas las personas que cargan bencina o diésel, o que pagan precios afectados por el transporte.",
+    "A las empresas de transporte de carga, sobre todo las más pequeñas.",
+    "Al Fisco, que deja de recaudar o paga para contener los precios."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Alza internacional del diésel desde el conflicto",
+      "valor": "≈80%"
+    },
+    {
+      "etiqueta": "Costo fiscal del MEPCO (mar-nov 2026)",
+      "valor": "$1,4 billones"
+    },
+    {
+      "etiqueta": "Precio congelado hasta",
+      "valor": "3 feb 2027"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (16 nov 2026)",
+      "valor": "125 a 3"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=19564&prmBOLETIN=18885-05",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2026"
+}

@@ -1,0 +1,25 @@
+{
+  "en_una_frase": "Permite que la firma electrónica avanzada reemplace la firma ante notario cuando el notario solo está para certificar quién firma.",
+  "que_cambia": [
+    "Si un trámite exige notario únicamente para autorizar o certificar firmas, basta con firma electrónica avanzada con sellado de tiempo.",
+    "No se aplica a actos de familia ni a trámites donde la ley exige ir en persona, protocolizar o que el notario revise documentos o el pago de impuestos.",
+    "Los documentos firmados con firma electrónica avanzada valen lo mismo que los de papel, y su fecha hace plena fe si tienen sellado de tiempo.",
+    "Si el documento paga impuesto de timbres, el prestador de firma debe enviar a la persona a pagarlo en el SII antes de certificar."
+  ],
+  "a_quien_afecta": [
+    "A personas y pymes que hoy deben ir a una notaría solo para firmar contratos y documentos.",
+    "A notarías y empresas que prestan servicios de firma electrónica."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Hogares con acceso a internet (2025)",
+      "valor": "96,5%"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (24 nov 2026)",
+      "valor": "135 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18962&prmBOLETIN=18286-03",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2026"
+}

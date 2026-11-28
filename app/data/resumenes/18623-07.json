@@ -1,0 +1,30 @@
+{
+  "en_una_frase": "Posterga hasta el 1 de diciembre de 2027 la entrada en vigencia de la nueva ley de datos personales y amplía el consejo de la agencia que la fiscalizará.",
+  "que_cambia": [
+    "La nueva ley de protección de datos personales (21.719) empezará a regir el 1 de diciembre de 2027.",
+    "El Consejo Directivo de la Agencia de Protección de Datos Personales pasa de 3 a 5 consejeros.",
+    "Los consejeros deberán nombrarse a más tardar 12 meses antes de que rija la ley, en vez de 6, con mandatos escalonados de 2, 4 y 6 años.",
+    "Si el Senado no se pronuncia a tiempo sobre los nombres propuestos por el Presidente, se entienden aprobados.",
+    "Elimina una regla transitoria que favorecía solo a las empresas de menor tamaño."
+  ],
+  "a_quien_afecta": [
+    "A todas las personas, cuyos datos personales protegerá la nueva ley.",
+    "A empresas y organismos públicos que tratan datos personales y deben adaptarse a la ley."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Nueva fecha de vigencia de la ley",
+      "valor": "1 dic 2027"
+    },
+    {
+      "etiqueta": "Consejeros de la Agencia",
+      "valor": "3 → 5"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (17 nov 2026), 1 abstención",
+      "valor": "113 a 27"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=19307&prmBOLETIN=18623-07",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2026"
+}

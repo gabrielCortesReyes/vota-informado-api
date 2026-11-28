@@ -1,0 +1,25 @@
+{
+  "en_una_frase": "Prohíbe en todo Chile las carreras de perros y castiga con cárcel a quienes las organicen o participen.",
+  "que_cambia": [
+    "Se prohíbe toda carrera de perros, de cualquier raza.",
+    "Organizar o participar se castiga con presidio menor en su grado medio (541 días a 3 años), multa de 20 a 40 UTM e inhabilidad perpetua para tener animales.",
+    "Promover o difundir carreras se castiga con multa de 5 a 20 UTM.",
+    "Los condenados no podrán acceder a la remisión condicional de la pena."
+  ],
+  "a_quien_afecta": [
+    "A dueños de galgos, organizadores y apostadores de carreras.",
+    "A los perros usados en carreras."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Multa a organizadores",
+      "valor": "20 a 40 UTM"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (18 ago 2026), 7 abstenciones",
+      "valor": "80 a 41"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=15903&prmBOLETIN=15387-12",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2021"
+}

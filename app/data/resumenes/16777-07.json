@@ -1,0 +1,30 @@
+{
+  "en_una_frase": "Castiga con cárcel a quien ingrese a Chile, sin permiso, plagas vegetales o enfermedades animales, como la mosca de la fruta.",
+  "que_cambia": [
+    "Hoy el Código Penal castiga solo a quien propaga una plaga o enfermedad. Con el cambio, también se castiga introducirla al país.",
+    "La pena es presidio menor en su grado medio a máximo (de 541 días a 5 años).",
+    "Si ocurre por negligencia inexcusable del dueño de los animales o plantas, o del funcionario de control sanitario, la pena es menor.",
+    "Si la plaga puede causar grave daño a la economía nacional, se aplica la pena más alta. Un reglamento definirá cuáles son."
+  ],
+  "a_quien_afecta": [
+    "A viajeros y comerciantes que ingresan frutas, verduras, plantas o animales al país.",
+    "A agricultores y exportadores de fruta, que dependen de que Chile siga libre de plagas.",
+    "A funcionarios del SAG encargados del control en fronteras."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Chile libre de mosca de la fruta desde",
+      "valor": "1995"
+    },
+    {
+      "etiqueta": "Trampas de vigilancia del SAG",
+      "valor": "15.195"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (12 ago 2026)",
+      "valor": "134 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17381&prmBOLETIN=16777-07",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2024"
+}

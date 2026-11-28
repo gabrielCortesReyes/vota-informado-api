@@ -1,0 +1,21 @@
+{
+  "en_una_frase": "Permite que Carabineros y la PDI hagan pericias de ADN y cotejen huellas genéticas, una tarea que hoy solo hace el Servicio Médico Legal.",
+  "que_cambia": [
+    "Los laboratorios de Carabineros y de la PDI podrán obtener huellas genéticas e ingresarlas al Sistema Nacional de Registros de ADN.",
+    "También podrán comparar huellas con el registro y enviar el informe a la Fiscalía o al tribunal.",
+    "Deberán esperar instrucción de la Fiscalía antes de ingresar la huella genética de una víctima.",
+    "El Servicio Médico Legal sigue a cargo de guardar y destruir las muestras y de acreditar a los laboratorios. El Registro Civil sigue administrando el registro."
+  ],
+  "a_quien_afecta": [
+    "A víctimas e imputados en causas penales, porque busca acelerar las investigaciones.",
+    "A Carabineros, la PDI, el Servicio Médico Legal y la Fiscalía."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Aprobado en general en la Cámara (21 sep 2026), 9 abstenciones",
+      "valor": "124 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=19268&prmBOLETIN=18585-25",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2026"
+}
