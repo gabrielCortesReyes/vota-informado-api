@@ -50,6 +50,14 @@ async def lifespan(app: FastAPI):
         except Exception:
             db.rollback()
             logging.getLogger(__name__).exception("No se pudieron asignar los temas de los proyectos")
+        try:
+            from app.causas import cargar_causas_del_repo
+            cargadas = cargar_causas_del_repo(db)  # causas publicadas de app/data/causas
+            if cargadas:
+                logging.getLogger(__name__).info("Causas cargadas: %s", ", ".join(cargadas))
+        except Exception:
+            db.rollback()
+            logging.getLogger(__name__).exception("No se pudieron cargar las causas")
     finally:
         db.close()
     tarea = asyncio.create_task(_completar_distritos())

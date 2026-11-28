@@ -623,7 +623,7 @@ class CausaIn(BaseModel):
 
 
 class CausasDiputadoIn(BaseModel):
-    """Contenido de deploy/causas/<Id Cámara>.json: reemplaza todas las causas del diputado."""
+    """Contenido de app/data/causas/<external_id>.json: reemplaza todas las causas del diputado."""
     diputado_id: Optional[int] = Field(None, description="Id de la Cámara; si viene, debe coincidir con la ruta")
     nombre: Optional[str] = Field(None, description="Solo para leer el archivo; no se guarda")
     causas: list[CausaIn] = Field(default_factory=list, max_length=50)

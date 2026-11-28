@@ -1,6 +1,6 @@
 """Causas judiciales, electorales y constitucionales de los parlamentarios.
 
-Carga curada: cada caso se escribe como JSON (deploy/causas/<Id Cámara>.json), lo revisa una persona y se
+Carga curada: cada caso se escribe como JSON (app/data/causas/<external_id>.json), lo revisa una persona y se
 sube con PUT /admin/diputados/{diputado_id}/causas. Reglas (docs/causas_judiciales_propuesta.md):
 
 - Acusación no es condena: cada estado pertenece a un grupo y la app los muestra separados.
@@ -75,3 +75,37 @@ def guardar_causas(db, parl, datos) -> dict:
     db.commit()
     return {"parliamentarian_id": parl.id, "guardadas": len(datos.causas),
             "publicadas": sum(1 for c in datos.causas if c.publicado)}
+
+
+CARPETA_CAUSAS = __import__("pathlib").Path(__file__).parent / "data" / "causas"
+
+
+def cargar_causas_del_repo(db, carpeta=CARPETA_CAUSAS) -> list[str]:
+    """Al iniciar la API: guarda las causas de app/data/causas/<external_id>.json que tengan al menos un caso
+    publicado, en la ficha vigente de ese diputado. Los archivos son la fuente: reemplazan lo que haya."""
+    import json
+    import logging
+
+    from app.models import Parliamentarian
+    from app.schemas import CausasDiputadoIn
+
+    log = logging.getLogger(__name__)
+    cargados = []
+    for f in sorted(carpeta.glob("*.json")):
+        try:
+            d = json.loads(f.read_text())
+            d.pop("_por_verificar", None)
+            if not any(c.get("publicado") for c in d.get("causas", [])):
+                continue
+            datos = CausasDiputadoIn.model_validate(d)
+            parl = (db.query(Parliamentarian)
+                    .filter_by(chamber="diputado", external_id=datos.diputado_id, current=True).first())
+            if not parl:
+                log.warning("Causas de %s: no hay ficha vigente con Id %s", f.name, datos.diputado_id)
+                continue
+            guardar_causas(db, parl, datos)
+            cargados.append(f.stem)
+        except Exception:
+            db.rollback()
+            log.exception("No se pudieron cargar las causas de %s", f.name)
+    return cargados

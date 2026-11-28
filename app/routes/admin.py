@@ -347,7 +347,7 @@ def borrar_resumen(boletin: str = BoletinPath, db: Session = Depends(get_db)):
 # --- Causas judiciales ---------------------------------------------------------------------
 
 @router.put("/diputados/{diputado_id}/causas", response_model=CausasImportOut,
-            summary="Reemplaza las causas de un diputado (Id de la Cámara) con el contenido de deploy/causas/<Id>.json")
+            summary="Reemplaza las causas de un diputado (Id de la Cámara) con el contenido de app/data/causas/<Id>.json")
 def guardar_causas_diputado(datos: CausasDiputadoIn, diputado_id: int, db: Session = Depends(get_db)):
     if datos.diputado_id is not None and datos.diputado_id != diputado_id:
         raise HTTPException(422, "diputado_id del archivo no coincide con la ruta")
