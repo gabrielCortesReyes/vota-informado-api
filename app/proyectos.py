@@ -17,6 +17,7 @@ from sqlalchemy import func
 from sqlalchemy.orm import Session, selectinload
 
 from app.camara.client import consultar
+from app.temas import TEMA_BASE, asignar_temas, materia_tema, solo_temas
 from app.config import PROYECTOS_DESDE_ANNO, PROYECTOS_DETALLES_POR_CORRIDA
 from app.models import Materia, ProyectoAutor, ProyectoLey, ProyectoMateria
 
@@ -88,6 +89,9 @@ def _upsert_listado(db: Session, item: dict) -> ProyectoLey | None:
     p.fecha_ingreso = _fecha(item.get("FechaIngreso")) or p.fecha_ingreso
     p.tipo = _nombre(item.get("TipoIniciativa")) or p.tipo
     p.camara_origen = _nombre(item.get("CamaraOrigen")) or p.camara_origen
+    tema = materia_tema(db, p.boletin)
+    if tema is not None and tema not in p.materias:
+        p.materias.append(tema)
     return p
 
 
@@ -100,6 +104,9 @@ def aplicar_detalle(db: Session, p: ProyectoLey, detalle: dict, cache: dict[int,
         m = _materia(db, item, cache) if isinstance(item, dict) else None
         if m:
             materias[m.id] = m
+    tema = materia_tema(db, p.boletin, cache)
+    if tema is not None:
+        materias[tema.id] = tema  # la Cámara ya casi no asigna materias: el tema sale del boletín
     p.materias = list(materias.values())
     autores = {}
     for item in _lista(detalle.get("Autores")):
@@ -183,6 +190,7 @@ async def sincronizar_proyectos(db: Session, desde_anno: int | None = None,
             else:
                 resultado["errores"] += 1
         db.commit()
+    resultado["temas"] = asignar_temas(db)
     resultado["pendientes"] = db.query(ProyectoLey).filter(ProyectoLey.detalle_cargado_at.is_(None)).count()
     logger.info(f"Proyectos: {resultado}")
     return resultado
@@ -220,7 +228,7 @@ def proyectos_de_materias(db: Session, materia_ids: list[int], limit: int = 30, 
 
 
 def materias_de_diputado(db: Session, diputado_id: int, desde: date | None = None, limite: int = 10) -> dict:
-    """En qué materias presenta mociones un diputado (diputado_id = Id de la Cámara)."""
+    """En qué temas presenta mociones un diputado (diputado_id = Id de la Cámara)."""
     mis = db.query(ProyectoAutor.proyecto_id).filter(ProyectoAutor.diputado_id == diputado_id)
     if desde:
         mis = mis.join(ProyectoLey, ProyectoLey.id == ProyectoAutor.proyecto_id).filter(
@@ -230,11 +238,12 @@ def materias_de_diputado(db: Session, diputado_id: int, desde: date | None = Non
     if ids:
         filas = (db.query(Materia.id, Materia.nombre, func.count(ProyectoMateria.proyecto_id))
                  .join(ProyectoMateria, ProyectoMateria.materia_id == Materia.id)
-                 .filter(ProyectoMateria.proyecto_id.in_(ids))
+                 .filter(ProyectoMateria.proyecto_id.in_(ids), Materia.id >= TEMA_BASE)
                  .group_by(Materia.id, Materia.nombre)
                  .order_by(func.count(ProyectoMateria.proyecto_id).desc(), Materia.nombre).limit(limite).all())
     con_materia = (db.query(func.count(func.distinct(ProyectoMateria.proyecto_id)))
-                   .filter(ProyectoMateria.proyecto_id.in_(ids)).scalar() if ids else 0)
+                   .filter(ProyectoMateria.proyecto_id.in_(ids), ProyectoMateria.materia_id >= TEMA_BASE)
+                   .scalar() if ids else 0)
     return {"mociones": len(ids), "con_materia": con_materia,
             "materias": [{"id": i, "nombre": n, "proyectos": c} for i, n, c in filas]}
 
@@ -248,5 +257,5 @@ async def materias_de_votaciones(db: Session, anno: int) -> dict[int, list[dict]
         return {}
     proyectos = (db.query(ProyectoLey).filter(ProyectoLey.boletin.in_(boletines))
                  .options(selectinload(ProyectoLey.materias)).all())
-    materias = {p.boletin: [{"id": m.id, "nombre": m.nombre} for m in p.materias] for p in proyectos}
+    materias = {p.boletin: [{"id": m.id, "nombre": m.nombre} for m in solo_temas(p.materias)] for p in proyectos}
     return {vid: materias[b] for vid, b in por_votacion.items() if b in materias and materias[b]}
