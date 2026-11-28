@@ -46,8 +46,15 @@ DETALLE = (f"<Votacion {NS}><Id>77001</Id><Descripcion>Boletín N° {BOLETIN}</D
            f"</Votos></Votacion>")
 
 
+ANNO = (f"<VotacionesColeccion {NS}><Votacion><Id>77001</Id><Descripcion>Boletín N° {BOLETIN}</Descripcion>"
+        f"<Fecha>2026-10-01T10:00:00</Fecha><TotalSi>90</TotalSi><TotalNo>10</TotalNo>"
+        f"<Resultado Valor=\"1\">Aprobado</Resultado></Votacion></VotacionesColeccion>")
+
+
 def _red(request: httpx.Request) -> httpx.Response:
     op = request.url.path.rsplit("/", 1)[-1]
+    if op == "retornarVotacionesXAnno":
+        return httpx.Response(200, content=ANNO.encode())
     if op == "retornarVotacionesXProyectoLey" and request.url.params.get("prmNumeroBoletin") == BOLETIN:
         return httpx.Response(200, content=PROYECTO.encode())
     if op == "retornarVotacionDetalle" and request.url.params.get("prmVotacionId") == "77001":
@@ -135,3 +142,29 @@ def test_coincidencia(api, escenario):
     # los que coinciden más van primero
     ids = [d["diputado"]["external_id"] for d in r["diputados"]]
     assert ids.index(990201) < ids.index(990202)
+
+
+def test_seguir_proyectos(api, escenario):
+    from datetime import datetime
+    from app.models import Seguimiento
+    h = escenario["vecina"]
+    assert api.get(f"/proyectos/{BOLETIN}/seguir", headers=h).json()["siguiendo"] is False
+    assert api.put(f"/proyectos/{BOLETIN}/seguir", headers=h).json()["siguiendo"] is True
+    assert api.put(f"/proyectos/{BOLETIN}/seguir", headers=h).status_code == 200  # dos veces no duplica
+    # recién seguido: sin novedades
+    r = api.get("/user/me/seguidos", headers=h).json()
+    assert r["con_novedades"] == 0 and [p["boletin"] for p in r["proyectos"]] == [BOLETIN]
+    # si lo revisó antes de la votación, la votación es nueva
+    db = SessionLocal()
+    db.query(Seguimiento).update({"visto_at": datetime(2026, 1, 1)})
+    db.commit()
+    db.close()
+    r = api.get("/user/me/seguidos", headers=h).json()
+    assert r["con_novedades"] == 1
+    p = r["proyectos"][0]
+    assert p["votaciones_nuevas"] == 1 and p["ultima_votacion"]["id"] == 77001
+    assert p["ultima_votacion"]["resultado"] == "Aprobado" and p["ultima_votacion"]["si"] == 90
+    assert api.post("/user/me/seguidos/visto", headers=h).status_code == 204
+    assert api.get("/user/me/seguidos", headers=h).json()["con_novedades"] == 0
+    assert api.delete(f"/proyectos/{BOLETIN}/seguir", headers=h).status_code == 204
+    assert api.get("/user/me/seguidos", headers=h).json()["proyectos"] == []
