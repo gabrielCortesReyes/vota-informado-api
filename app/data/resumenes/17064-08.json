@@ -1,0 +1,25 @@
+{
+  "en_una_frase": "Amplía el subsidio eléctrico para más hogares y lo extiende hasta 2027, financiado en parte con un impuesto adicional a las emisiones de CO2.",
+  "que_cambia": [
+    "Extiende el subsidio eléctrico hasta 2027 y aumenta sus recursos para cubrir a más hogares.",
+    "Entre 2024 y 2026 se cobrará un recargo de 5 dólares por tonelada al impuesto a las emisiones de CO2 de las generadoras, salvo en sistemas medianos.",
+    "Las asociaciones de consumidores podrán pedir revisar los precios de los contratos de suministro.",
+    "Fortalece la fiscalización de la SEC."
+  ],
+  "a_quien_afecta": [
+    "A hogares vulnerables que pagan la cuenta de la luz.",
+    "A empresas generadoras."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Recargo al impuesto al CO2",
+      "valor": "US$5 por tonelada"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (13 ene 2025), 4 abstenciones",
+      "valor": "97 a 25"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17680&prmBOLETIN=17064-08",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2024"
+}

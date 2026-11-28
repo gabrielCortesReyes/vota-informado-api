@@ -1,0 +1,25 @@
+{
+  "en_una_frase": "Reforma la Constitución para que los extranjeros con orden de expulsión puedan quedar detenidos hasta 60 días, renovables, mientras se ejecuta la expulsión.",
+  "que_cambia": [
+    "Hoy la Constitución limita a cinco días la privación de libertad para ejecutar una expulsión administrativa.",
+    "Con la reforma, la ley podrá fijar un plazo de entre 5 y 60 días corridos, renovable por 60 días hasta dos veces, en forma fundada.",
+    "La ley deberá permitir impugnar judicialmente las renovaciones.",
+    "El Gobierno deberá enviar en seis meses un proyecto para adecuar la ley de migraciones."
+  ],
+  "a_quien_afecta": [
+    "A extranjeros con orden de expulsión.",
+    "A la PDI, el Servicio Nacional de Migraciones y los tribunales."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Plazo máximo de detención",
+      "valor": "5 → 60 días"
+    },
+    {
+      "etiqueta": "Rechazado en general en la Cámara (22 sep 2026), 19 abstenciones",
+      "valor": "88 a 28"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18990&prmBOLETIN=18314-07",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2026"
+}

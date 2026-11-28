@@ -1,0 +1,20 @@
+{
+  "en_una_frase": "Permite a los municipios usar temporalmente propiedades abandonadas que generan problemas de seguridad o salubridad.",
+  "que_cambia": [
+    "Si una propiedad abandonada afecta la seguridad o salubridad de la comuna, el municipio podrá darle una destinación temporal.",
+    "Se requerirá decreto alcaldicio fundado y acuerdo del concejo municipal.",
+    "El dueño ve limitado transitoriamente su derecho de uso."
+  ],
+  "a_quien_afecta": [
+    "A vecinos afectados por casas abandonadas o tomadas.",
+    "A dueños de propiedades abandonadas y municipios."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Aprobado en general en la Cámara (21 ene 2025), 2 abstenciones",
+      "valor": "75 a 62"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17246&prmBOLETIN=16675-06",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2024"
+}

@@ -1,0 +1,22 @@
+{
+  "en_una_frase": "Obliga a las autoridades y empresas a responder los oficios de fiscalización de los parlamentarios en un máximo de 30 días hábiles.",
+  "que_cambia": [
+    "Las autoridades deberán enviar los informes y antecedentes que pidan los parlamentarios dentro de 30 días hábiles.",
+    "El mismo plazo regirá para las personas jurídicas a las que se les pida información."
+  ],
+  "a_quien_afecta": [
+    "A ministerios, servicios públicos y empresas que reciben oficios del Congreso."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Plazo de respuesta",
+      "valor": "30 días hábiles"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (6 ene 2025), 17 abstenciones",
+      "valor": "96 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=16712&prmBOLETIN=16163-07",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2023"
+}
