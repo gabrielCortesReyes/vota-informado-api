@@ -149,3 +149,13 @@ def test_tema_por_boletin():
     assert tema_id("18576-06") == 9_000_006 and tema_id("18224-18") == 9_000_018
     assert tema_id("18100-36") == 9_000_018  # 36 y 18: familia e infancia
     assert tema_id("18100-20") is None and tema_id("sin boletín") is None
+
+
+def test_titulo_simple(api):
+    from app.titulos import con_titulos, titulo_simple, titulos
+    assert len(titulos()) > 1000
+    assert titulo_simple("18900-15") == "Multas más altas por manejar sin licencia"
+    assert titulo_simple("0-0") is None and titulo_simple(None) is None
+    lista = con_titulos([{"NumeroBoletin": "18900-15", "Nombre": "Modifica la ley N° 18.290"}, {"NumeroBoletin": "1-1"}])
+    assert lista[0]["TituloSimple"].startswith("Multas") and lista[0]["Nombre"].startswith("Modifica")
+    assert "TituloSimple" not in lista[1]

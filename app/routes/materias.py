@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session, selectinload
 
 from app.temas import es_tema, solo_temas
+from app.titulos import titulo_simple
 from app.database import get_db
 from app.models import Materia, Parliamentarian, ProyectoAutor, ProyectoLey, ProyectoMateria, User, UserMateria
 from app.proyectos import materias_con_proyectos, materias_de_diputado, materias_de_votaciones, proyectos_de_materias
@@ -36,6 +37,7 @@ def proyecto_json(p: ProyectoLey) -> dict:
     """Mismo formato que los listados de la Cámara (/proyectos/mociones), más materias y autores."""
     return {
         "Id": p.id, "NumeroBoletin": p.boletin, "Nombre": p.nombre,
+        **({"TituloSimple": t} if (t := titulo_simple(p.boletin)) else {}),
         "FechaIngreso": p.fecha_ingreso.isoformat() if p.fecha_ingreso else None,
         "TipoIniciativa": {"Nombre": p.tipo} if p.tipo else None,
         "CamaraOrigen": {"Nombre": p.camara_origen} if p.camara_origen else None,
