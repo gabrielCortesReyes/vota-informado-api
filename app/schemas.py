@@ -571,7 +571,7 @@ class CausaIn(BaseModel):
     delitos_o_materia: Optional[str] = Field(None, max_length=300)
     rol_del_diputado: RolDiputado
     estado: EstadoCausa
-    sentencia_firme: Optional[bool] = Field(None, description="Obligatorio si el estado es terminal")
+    sentencia_firme: Optional[bool] = Field(None, description="Obligatorio para publicar un estado terminal")
     tribunal: Optional[str] = Field(None, max_length=200)
     rol_causa: Optional[str] = Field(None, max_length=100, description="ROL, RIT o RUC")
     fecha_inicio: Optional[date] = None
@@ -585,8 +585,8 @@ class CausaIn(BaseModel):
 
     @model_validator(mode="after")
     def _reglas(self):
-        if self.estado in TERMINALES and self.sentencia_firme is None:
-            raise ValueError("sentencia_firme es obligatorio cuando el estado es terminal")
+        if self.publicado and self.estado in TERMINALES and self.sentencia_firme is None:
+            raise ValueError("para publicar un estado terminal hace falta sentencia_firme")
         if self.estado not in TERMINALES and self.sentencia_firme is not None:
             raise ValueError("sentencia_firme solo aplica a estados terminales")
         oficiales = any(f.tipo == "oficial" for f in self.fuentes)
