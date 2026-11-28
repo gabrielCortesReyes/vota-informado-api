@@ -146,6 +146,7 @@ Al arrancar se crea la encuesta **"Evaluación de tu parlamentario"**: ¿Votaste
 | PATCH | `/admin/comentarios/{id}` | `{"hidden": true}` para ocultar un comentario |
 | POST | `/admin/comisiones/sincronizar?anno=` | Carga comisiones, integrantes y sesiones (también en la sincronización diaria) |
 | POST | `/admin/gastos/resumen` | Carga totales del período por diputado (JSON de Congreso Visible); reemplaza los anteriores |
+| POST | `/admin/gastos/html` | Carga una ficha de gastos operacionales guardada desde camara.cl (`text/html`) |
 | POST | `/admin/gastos/csv?fuente=` | Carga gastos desde un CSV (`text/csv`); `POST /admin/gastos` en JSON; `DELETE /admin/gastos?periodo=AAAA-MM` |
 | PATCH | `/admin/partidos/{id}/logo` | Fijar a mano `logo_url`, `logo_license`, `logo_author`, `logo_source_url` |
 
@@ -170,6 +171,13 @@ apellidos al padrón. La Cámara no publica la asistencia ni los temas de las se
 **Gastos**: la Cámara no los entrega por API (solo fichas por diputado y mes en camara.cl, que bloquean accesos
 automáticos). Se cargan desde un CSV: ver `app/gastos.py`, `deploy/gastos/plantilla.csv` y la solicitud por Ley de
 Transparencia en `docs/solicitud_transparencia_gastos.md`.
+`app/gastos_camara.py` lee las fichas de gastos operacionales (`gastosoperacionales.aspx?prmId=<Id>`, el mismo Id del
+padrón): elige cada mes con el postback de ASP.NET y guarda una fila por categoría. Uso:
+`python -m app.cli gastos-camara [--diputado 1009] [--anno 2026] [--mes 8]` (sin `--diputado`, todos los diputados en
+ejercicio; sin `--mes`, todos los meses de la ficha). Hoy Cloudflare responde 403 a accesos automáticos: el scraper se
+identifica (`GASTOS_USER_AGENT`), espera `GASTOS_PAUSA_SEGUNDOS` entre páginas y, si lo bloquean, se detiene y lo informa
+en `bloqueado`; no intenta saltarse la protección. Mientras tanto, la ficha guardada desde el navegador («Guardar
+como…», con el mes elegido) se carga con `python -m app.cli gastos-html ficha.html` o `POST /admin/gastos/html`.
 Mientras tanto se usa el total del período por diputado de **Congreso Visible** (congresovisible.cl, licencia
 CC BY 4.0: hay que citarlo): dieta, gastos operacionales, personal de apoyo y asesorías externas, sin pasajes.
 Está en `app/data/gastos_congresovisible.json` y se carga con `python -m app.cli gastos-resumen`.
@@ -233,6 +241,8 @@ app/
 ├── rut.py           # validación de RUT
 ├── sync.py          # carga del padrón (Cámara, Senado, Wikipedia)
 ├── asistencia.py    # asistencia a la Sala y justificaciones (WSSala)
+├── gastos.py        # gastos de transparencia: CSV/JSON y consultas
+├── gastos_camara.py # scraper de las fichas de gastos operacionales de camara.cl
 ├── cli.py           # python -m app.cli sincronizar | asistencia | admin
 ├── camara/
 │   ├── client.py    # única puerta hacia opendata.camara.cl (+ caché)

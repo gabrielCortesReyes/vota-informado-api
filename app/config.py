@@ -57,3 +57,9 @@ COMMONS_API = os.getenv("COMMONS_API", "https://commons.wikimedia.org/w/api.php"
 
 # Declaraciones de patrimonio (CPLT + Contraloría, CC BY 4.0)
 INFOPROBIDAD_URL = os.getenv("INFOPROBIDAD_URL", "https://www.infoprobidad.cl")
+
+# Gastos operacionales desde las fichas de camara.cl (app/gastos_camara.py). Cloudflare bloquea hoy los accesos
+# automáticos: el scraper se identifica y no intenta saltarse esa protección.
+CAMARA_WEB_URL = os.getenv("CAMARA_WEB_URL", "https://www.camara.cl")
+GASTOS_USER_AGENT = os.getenv("GASTOS_USER_AGENT", "VotaInformado/3.0 (gastos de transparencia; https://opendata.camara.cl/)")
+GASTOS_PAUSA_SEGUNDOS = float(os.getenv("GASTOS_PAUSA_SEGUNDOS", "2"))

@@ -18,7 +18,7 @@ from app.routes.patrimonio import patrimonio_out
 from app.schemas import PatrimonioOut, ResumenProyectoIn, ResumenProyectoOut
 from app.sync import sincronizar_todo
 from app.comisiones import sincronizar_comisiones
-from app import gastos
+from app import gastos, gastos_camara
 from app.schemas import GastosImportIn, GastosImportOut, GastosResumenImportOut
 from app.proyectos import sincronizar_proyectos
 
@@ -127,6 +127,23 @@ async def importar_gastos_csv(request: Request, fuente: str | None = Query(None,
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))
     return gastos.importar(db, filas, fuente=fuente)
+
+
+@router.post("/gastos/html",
+             summary="Carga una ficha de gastos operacionales guardada desde camara.cl (cuerpo text/html)",
+             openapi_extra={"requestBody": {"content": {"text/html": {"schema": {"type": "string"}}}, "required": True}})
+async def importar_gastos_html(request: Request, db: Session = Depends(get_db)):
+    crudo = await request.body()
+    if len(crudo) > 5_000_000:
+        raise HTTPException(status_code=413, detail="El HTML supera los 5 MB")
+    try:
+        texto = crudo.decode("utf-8")
+    except UnicodeDecodeError:
+        texto = crudo.decode("latin-1")
+    try:
+        return gastos_camara.importar_html(db, [texto])
+    except (ValueError, gastos_camara.CamaraBloqueada) as e:
+        raise HTTPException(status_code=422, detail=str(e))
 
 
 @router.post("/gastos/resumen", response_model=GastosResumenImportOut,

@@ -6,6 +6,9 @@
   python -m app.cli proyectos [AAAA] [--limite N]  Carga proyectos de ley con sus materias y autores
   python -m app.cli comisiones [AAAA]              Carga comisiones, integrantes y sesiones del año
   python -m app.cli gastos archivo.csv [fuente]    Carga gastos de transparencia desde un CSV (ver app/gastos.py)
+  python -m app.cli gastos-camara [--diputado ID ...] [--anno AAAA] [--mes M ...]
+                                                   Lee los gastos operacionales de las fichas de camara.cl
+  python -m app.cli gastos-html ficha.html [...]   Carga fichas de gastos guardadas desde el navegador
   python -m app.cli gastos-resumen [archivo.json]   Carga totales por diputado (Congreso Visible; por defecto
                                                    app/data/gastos_congresovisible.json)
   python -m app.cli admin correo@ejemplo.cl         Da rol de administrador a un usuario
@@ -20,7 +23,7 @@ from app.patrimonio import sincronizar_patrimonio
 from app.proyectos import sincronizar_proyectos
 from app.sync import sincronizar_todo
 from app.comisiones import sincronizar_comisiones
-from app import gastos
+from app import gastos, gastos_camara
 
 
 def main(args: list[str]) -> None:
@@ -48,6 +51,22 @@ def main(args: list[str]) -> None:
             except UnicodeDecodeError:
                 texto = crudo.decode("latin-1")
             print(gastos.importar(db, gastos.leer_csv(texto), fuente=args[2] if len(args) > 2 else args[1]))
+        elif args[:1] == ["gastos-camara"]:
+            def valores(opcion):
+                return [int(a) for i, a in enumerate(args) if i > 0 and args[i - 1] == opcion and a.isdigit()]
+            print(asyncio.run(gastos_camara.sincronizar_gastos_camara(
+                db, diputado_ids=valores("--diputado") or None, anno=(valores("--anno") or [None])[0],
+                meses=valores("--mes") or None)))
+        elif args[:1] == ["gastos-html"] and len(args) >= 2:
+            paginas = []
+            for ruta in args[1:]:
+                with open(ruta, "rb") as f:
+                    crudo = f.read()
+                try:
+                    paginas.append(crudo.decode("utf-8"))
+                except UnicodeDecodeError:
+                    paginas.append(crudo.decode("latin-1"))
+            print(gastos_camara.importar_html(db, paginas))
         elif args[:1] == ["gastos-resumen"]:
             import json
             from pathlib import Path
