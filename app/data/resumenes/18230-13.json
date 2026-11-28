@@ -1,0 +1,29 @@
+{
+  "en_una_frase": "Sube el sueldo mínimo a $546.546 desde mayo de 2026 según el IPC, y reajusta la asignación familiar y el subsidio familiar.",
+  "que_cambia": [
+    "El ingreso mínimo para trabajadores de 18 a 65 años sube a $546.546 desde el 1 de mayo de 2026, un 1,4% según la inflación de enero a marzo.",
+    "En enero de 2027 volverá a reajustarse según el IPC de abril a diciembre de 2026.",
+    "El mínimo para menores de 18 y mayores de 65 años sube a $407.711, y el mínimo para fines no remuneracionales a $352.298.",
+    "Suben los montos de la asignación familiar y maternal, por ejemplo a $22.315 por carga en el tramo más bajo, y del subsidio familiar."
+  ],
+  "a_quien_afecta": [
+    "A quienes ganan el sueldo mínimo y a sus empleadores.",
+    "A familias que reciben asignación familiar o subsidio familiar."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Nuevo ingreso mínimo",
+      "valor": "$546.546"
+    },
+    {
+      "etiqueta": "Reajuste",
+      "valor": "1,4%"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (3 jun 2026), 12 abstenciones",
+      "valor": "91 a 46"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18883&prmBOLETIN=18230-13",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2026"
+}

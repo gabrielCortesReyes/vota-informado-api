@@ -1,0 +1,21 @@
+{
+  "en_una_frase": "Permite revisar mochilas en los colegios y que la policía registre a estudiantes, y quita la gratuidad universitaria a condenados por ciertos delitos.",
+  "que_cambia": [
+    "Los colegios podrán revisar mochilas para evitar el ingreso de objetos peligrosos, con causales y resguardos de derechos.",
+    "La policía podrá ir al establecimiento para registrar vestimentas y efectos personales de un estudiante.",
+    "Ajusta las denuncias ante la Superintendencia de Educación y precisa las medidas disciplinarias que pueden aplicar los profesores.",
+    "Quienes sean condenados por delitos contra la vida, la integridad, la propiedad o la infraestructura pública no podrán acceder a la gratuidad universitaria."
+  ],
+  "a_quien_afecta": [
+    "A estudiantes, profesores y familias de los colegios.",
+    "A jóvenes condenados por delitos que quieran estudiar con gratuidad."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Aprobado en general en la Cámara (21 abr 2026), 3 abstenciones",
+      "valor": "103 a 43"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18814&prmBOLETIN=18156-04",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2026"
+}

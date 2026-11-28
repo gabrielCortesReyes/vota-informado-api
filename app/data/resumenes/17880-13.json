@@ -1,0 +1,24 @@
+{
+  "en_una_frase": "Crea un tercer Juzgado del Trabajo en Santiago y suma jueces en Antofagasta, Concepción y Punta Arenas.",
+  "que_cambia": [
+    "Santiago pasa de 38 a 57 jueces laborales, repartidos en tres juzgados de 19 jueces cada uno.",
+    "Antofagasta sube de 5 a 8 jueces, Concepción de 6 a 8 y Punta Arenas de 1 a 2, con más funcionarios.",
+    "Los aumentos se implementan de forma gradual."
+  ],
+  "a_quien_afecta": [
+    "A trabajadores y empleadores con juicios laborales, que hoy esperan mucho por una audiencia.",
+    "Al Poder Judicial."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Jueces laborales en Santiago",
+      "valor": "38 → 57"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (13 abr 2026)",
+      "valor": "140 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18539&prmBOLETIN=17880-13",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2025"
+}

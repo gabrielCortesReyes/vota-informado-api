@@ -1,0 +1,19 @@
+{
+  "en_una_frase": "Sube la pena del robo en lugar no habitado y considera robo con fuerza entrar sin permiso a un predio rural para robar.",
+  "que_cambia": [
+    "El robo en lugar no habitado tendrá siempre la pena de presidio menor en su grado máximo (3 años y 1 día a 5 años); hoy parte del grado medio.",
+    "En zonas rurales, entrar al lugar sin autorización del dueño bastará para que sea robo con fuerza."
+  ],
+  "a_quien_afecta": [
+    "A agricultores y habitantes de zonas rurales.",
+    "A quienes cometen robos en bodegas, galpones y otros lugares no habitados."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Aprobado en general en la Cámara (13 abr 2026), 8 abstenciones",
+      "valor": "131 a 1"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17793&prmBOLETIN=17170-07",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2024"
+}

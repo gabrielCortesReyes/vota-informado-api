@@ -1,0 +1,19 @@
+{
+  "en_una_frase": "Exige mayoría absoluta de los parlamentarios en ejercicio para revertir que un proyecto o indicación sea declarado inadmisible.",
+  "que_cambia": [
+    "Hoy la Sala puede revertir la inadmisibilidad declarada por su presidente, por ejemplo cuando un proyecto invade materias exclusivas del Presidente de la República.",
+    "Con el cambio, se necesitará el voto favorable de la mayoría de los diputados o senadores en ejercicio, no solo de los presentes."
+  ],
+  "a_quien_afecta": [
+    "A diputados y senadores que presentan proyectos o indicaciones.",
+    "Al Ejecutivo, cuyas materias exclusivas busca proteger."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Rechazado en general en la Cámara (6 may 2026), 1 abstención",
+      "valor": "73 a 73"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18770&prmBOLETIN=18107-07",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2026"
+}

@@ -1,0 +1,20 @@
+{
+  "en_una_frase": "Exige permiso municipal para cuidar autos o limpiar parabrisas en la calle, y castiga con cárcel a quien lo haga sin autorización.",
+  "que_cambia": [
+    "Para cuidar autos o limpiar parabrisas en la vía pública se necesitará autorización y acreditación de la municipalidad.",
+    "Cada municipio definirá zonas, requisitos y horarios.",
+    "Hacerlo sin autorización se castiga con presidio menor en su grado mínimo; si hay reincidencia, con presidio menor en su grado máximo y multa de 10 UF."
+  ],
+  "a_quien_afecta": [
+    "A cuidadores de autos y limpiaparabrisas.",
+    "A conductores y municipios."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Aprobado en general en la Cámara (5 may 2026), 17 abstenciones",
+      "valor": "82 a 46"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18040&prmBOLETIN=17405-07",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2025"
+}

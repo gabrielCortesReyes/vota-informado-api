@@ -1,0 +1,30 @@
+{
+  "en_una_frase": "Congela el precio de la parafina en el nivel previo al conflicto en Medio Oriente y da un bono de $100.000 a taxis y colectivos.",
+  "que_cambia": [
+    "Autoriza inyectar hasta US$60 millones al fondo que estabiliza el precio de la parafina, hasta fines de 2026.",
+    "Cambia transitoriamente la fórmula para que el precio de la parafina vuelva al promedio de febrero de 2026.",
+    "Entrega un bono mensual de $100.000 a los dueños de taxis y colectivos inscritos.",
+    "Reduce transitoriamente cuánto del impuesto al diésel pueden recuperar las empresas que no son transportistas."
+  ],
+  "a_quien_afecta": [
+    "A familias que se calefaccionan con parafina.",
+    "A dueños de taxis y colectivos.",
+    "A empresas que hoy recuperan el impuesto al diésel."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Aporte al fondo de la parafina",
+      "valor": "US$60 millones"
+    },
+    {
+      "etiqueta": "Bono a taxis y colectivos",
+      "valor": "$100.000 al mes"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (24 mar 2026), 37 abstenciones",
+      "valor": "109 a 3"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18800&prmBOLETIN=18137-05",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2026"
+}

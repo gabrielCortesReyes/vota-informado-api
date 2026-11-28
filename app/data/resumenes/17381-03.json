@@ -1,0 +1,23 @@
+{
+  "en_una_frase": "Multa a las empresas que contraten call centers ubicados fuera de Chile, para proteger el empleo local y prevenir estafas telefónicas.",
+  "que_cambia": [
+    "Las empresas que subcontraten servicios de atención, ventas, cobranza o reclamos operados desde fuera del país pagarán una multa de 1.000 UF.",
+    "Se aplica a la atención por teléfono, medios digitales o cualquier medio electrónico."
+  ],
+  "a_quien_afecta": [
+    "A empresas que usan call centers en el extranjero.",
+    "A teleoperadores en Chile y a consumidores que reciben llamadas."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Multa",
+      "valor": "1.000 UF"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (5 may 2026), 4 abstenciones",
+      "valor": "76 a 68"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18016&prmBOLETIN=17381-03",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2025"
+}

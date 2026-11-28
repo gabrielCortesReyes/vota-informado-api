@@ -1,0 +1,24 @@
+{
+  "en_una_frase": "Obliga a todas las municipalidades a emitir un permiso de circulación único y estandarizado, con medidas de seguridad contra falsificaciones.",
+  "que_cambia": [
+    "Todos los municipios deberán usar el mismo formato de permiso de circulación.",
+    "El permiso tendrá elementos de seguridad en papel y un código digital que Carabineros podrá verificar en línea.",
+    "Un reglamento fijará las especificaciones dentro de seis meses."
+  ],
+  "a_quien_afecta": [
+    "A dueños de vehículos.",
+    "A municipios y Carabineros, que fiscalizan los permisos."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Recaudación perdida por falsificación",
+      "valor": "≈ $15 mil millones"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (8 sep 2025), 1 abstención",
+      "valor": "114 a 9"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17862&prmBOLETIN=17234-15",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2024"
+}

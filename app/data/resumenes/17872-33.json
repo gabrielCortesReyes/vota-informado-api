@@ -1,0 +1,29 @@
+{
+  "en_una_frase": "Obliga a las sanitarias a que el agua que producen y no cobran, por fugas, robos u otras causas, sea menos del 20% del total.",
+  "que_cambia": [
+    "Las empresas sanitarias deberán mantener el agua no facturada bajo el 20% del agua producida cada año.",
+    "Esa cifra incluye fugas en las redes, pérdidas aparentes, robos y consumo de campamentos no registrados.",
+    "Si no cumplen, la multa será de 2.000 UTA.",
+    "Las empresas que ya operan tendrán 10 años de transición: no se les multa si reducen sus pérdidas cada año en los porcentajes que fija la ley."
+  ],
+  "a_quien_afecta": [
+    "A las empresas sanitarias y a la Superintendencia de Servicios Sanitarios.",
+    "A todas las personas, por el cuidado del agua en medio de la sequía."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Máximo de agua no facturada",
+      "valor": "20%"
+    },
+    {
+      "etiqueta": "Multa por incumplir",
+      "valor": "2.000 UTA"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (5 may 2026), 3 abstenciones",
+      "valor": "78 a 65"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18527&prmBOLETIN=17872-33",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2025"
+}

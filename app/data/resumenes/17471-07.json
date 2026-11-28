@@ -1,0 +1,20 @@
+{
+  "en_una_frase": "Crea un delito específico, con penas altas, para el robo de medidores de agua potable y para quien los compre o guarde sabiendo que son robados.",
+  "que_cambia": [
+    "Robar medidores de agua en una vivienda o sus dependencias se castiga con presidio mayor en su grado mínimo (5 años y 1 día a 10 años).",
+    "Si el robo es en un lugar no habitado, la pena es presidio menor en su grado máximo (3 años y 1 día a 5 años).",
+    "Quien tenga medidores robados sabiendo su origen recibe presidio menor en su grado máximo y multa de 10 a 50 UTM."
+  ],
+  "a_quien_afecta": [
+    "A familias que sufren el robo de su medidor y quedan sin agua.",
+    "A quienes roban o compran medidores robados."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Rechazado en general en la Cámara (5 may 2026), 16 abstenciones",
+      "valor": "27 a 105"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18107&prmBOLETIN=17471-07",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2025"
+}

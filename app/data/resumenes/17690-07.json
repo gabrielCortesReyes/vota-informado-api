@@ -1,0 +1,19 @@
+{
+  "en_una_frase": "Envía a la fiscalía militar las investigaciones por espionaje cuando afecten instalaciones, bienes o información militar.",
+  "que_cambia": [
+    "Cuando haya sospecha de espionaje contra instalaciones, bienes o información militar, la causa deberá remitirse a la fiscalía militar.",
+    "Lo mismo para ciertos delitos de la ley de control de armas cometidos en recintos militares."
+  ],
+  "a_quien_afecta": [
+    "A la Fiscalía, la justicia militar y las Fuerzas Armadas.",
+    "A personas investigadas por espionaje."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Rechazado en general en la Cámara (14 abr 2026), 5 abstenciones",
+      "valor": "76 a 63"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18335&prmBOLETIN=17690-07",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2025"
+}

@@ -1,0 +1,24 @@
+{
+  "en_una_frase": "Fija una jornada de 172 horas al mes para los trabajadores del cine y el audiovisual en proyectos largos, con dos domingos libres al mes.",
+  "que_cambia": [
+    "En proyectos de más de seis días, la jornada ordinaria de estos trabajadores será de 172 horas mensuales.",
+    "No podrán trabajar más de cinco días seguidos, y tendrán al menos dos domingos de descanso al mes.",
+    "Sus servicios se consideran faenas continuas, y se les aplican las reglas de subcontratación del Código del Trabajo."
+  ],
+  "a_quien_afecta": [
+    "A técnicos, actores y equipos de rodaje del cine y el audiovisual.",
+    "A productoras audiovisuales."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Jornada mensual",
+      "valor": "172 horas"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (5 may 2026), 14 abstenciones",
+      "valor": "91 a 43"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18674&prmBOLETIN=18016-13",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2025"
+}

@@ -8,4 +8,4 @@ Los resúmenes se escriben a mano leyendo el texto de ingreso de cada proyecto. 
 4. `votos.py votos.json votXXXX.xml...`: arma el mapa de resultados corregidos desde retornarVotacionesXAnno.
 5. `venv/bin/python gen.py votos.json lote.json app/data/resumenes`: agrega la votación en general, la fuente y valida contra ResumenProyectoIn.
 
-Avance al 28-11-2026: los 90 más recientes de la lista (salvo 18314-07, cuyo texto solo está escaneado), más 18576-06 y 18702-05. Los JSON van en app/data/resumenes y se publican con el job diario.
+Avance al 28-11-2026: los 120 más recientes de la lista (salvo 18314-07, cuyo texto solo está escaneado), más 18576-06 y 18702-05. Los JSON van en app/data/resumenes y se publican con el job diario.
