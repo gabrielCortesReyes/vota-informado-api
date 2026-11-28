@@ -1,0 +1,30 @@
+{
+  "en_una_frase": "Facilita abrir nuevos colegios subvencionados: permite funcionar en locales arrendados y simplifica demostrar que hay demanda.",
+  "que_cambia": [
+    "Los sostenedores podrán funcionar en inmuebles arrendados, con contratos de al menos 8 años inscritos en el Conservador.",
+    "El arriendo no podrá superar el 11% anual del avalúo fiscal, y las mejoras del inmueble corren por cuenta del dueño.",
+    "No se podrá arrendar a personas relacionadas con el sostenedor.",
+    "Para acreditar que se necesita un colegio nuevo, bastará una lista de apoderados interesados equivalente al 20% de la matrícula proyectada.",
+    "Resume el texto original de 2024. El proyecto puede haber cambiado durante su tramitación."
+  ],
+  "a_quien_afecta": [
+    "A sostenedores que quieren abrir colegios particulares subvencionados.",
+    "A familias que buscan cupos en zonas con poca oferta escolar."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Duración mínima del arriendo",
+      "valor": "8 años"
+    },
+    {
+      "etiqueta": "Arriendo máximo anual",
+      "valor": "11% del avalúo"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (7 jul 2026), 3 abstenciones",
+      "valor": "103 a 36"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17342&prmBOLETIN=16743-04",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2024"
+}

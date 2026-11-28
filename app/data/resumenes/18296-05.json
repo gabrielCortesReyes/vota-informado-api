@@ -1,0 +1,25 @@
+{
+  "en_una_frase": "Autoriza al Gobierno a endeudarse US$6.200 millones más durante 2026, por sobre lo que permitía la Ley de Presupuestos.",
+  "que_cambia": [
+    "Permite contraer deuda adicional, en Chile o el extranjero, hasta por US$6.200 millones, hasta el 31 de diciembre de 2026.",
+    "Puede hacerse emitiendo bonos. Cada decreto debe indicar el destino de la deuda y con qué recursos se pagará.",
+    "Los decretos deben enviarse a las comisiones de Hacienda del Congreso dentro de 15 días hábiles.",
+    "Según el Gobierno, se necesita para financiar gastos ya aprobados y pagar obligaciones pendientes."
+  ],
+  "a_quien_afecta": [
+    "A todas las personas, porque aumenta la deuda pública que se paga con impuestos futuros.",
+    "A proveedores del Estado con pagos pendientes."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Deuda adicional autorizada",
+      "valor": "US$6.200 millones"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (17 jun 2026), 1 abstención",
+      "valor": "94 a 52"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18974&prmBOLETIN=18296-05",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2026"
+}

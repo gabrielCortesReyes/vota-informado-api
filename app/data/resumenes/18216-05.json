@@ -1,0 +1,32 @@
+{
+  "en_una_frase": "Proyecto amplio del Gobierno que baja impuestos a las empresas, crea incentivos al empleo y a la vivienda, y destina recursos a la reconstrucción tras los incendios de 2026.",
+  "que_cambia": [
+    "Baja el impuesto de primera categoría a 23% para el régimen general y reintegra totalmente ese impuesto a los dueños de las empresas.",
+    "Crea un crédito tributario para las empresas por el pago de remuneraciones.",
+    "Exime del 100% de contribuciones la vivienda principal de personas de 65 años o más.",
+    "Crea un impuesto único de 5% al arriendo de viviendas económicas de hasta 90 m², desde la tercera propiedad.",
+    "Amplía el fondo de reconstrucción para Ñuble y Biobío tras los incendios de enero de 2026.",
+    "Cambia normas de evaluación ambiental, pesca, propiedad intelectual y contratación pública."
+  ],
+  "a_quien_afecta": [
+    "A empresas y sus dueños, y a quienes buscan empleo.",
+    "A adultos mayores dueños de su vivienda.",
+    "A las familias afectadas por los incendios en Ñuble y Biobío."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Impuesto de primera categoría",
+      "valor": "23%"
+    },
+    {
+      "etiqueta": "Contribuciones para mayores de 65",
+      "valor": "exentos"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (20 may 2026)",
+      "valor": "84 a 67"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18872&prmBOLETIN=18216-05",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2026"
+}

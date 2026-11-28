@@ -1,0 +1,33 @@
+{
+  "en_una_frase": "Amplía el subsidio a la tasa de los créditos hipotecarios para viviendas nuevas: más cupos, viviendas más caras y plazo hasta mayo de 2028.",
+  "que_cambia": [
+    "Los cupos del subsidio a la tasa de interés hipotecaria suben de 50.000 a 80.000.",
+    "El valor máximo de la vivienda sube de 4.000 a 6.000 UF.",
+    "Se podrá postular hasta el 31 de mayo de 2028.",
+    "El Fisco aportará hasta US$175 millones para financiarlo."
+  ],
+  "a_quien_afecta": [
+    "A personas que compran una vivienda nueva con crédito hipotecario.",
+    "A inmobiliarias y bancos."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Cupos del subsidio",
+      "valor": "50 mil → 80 mil"
+    },
+    {
+      "etiqueta": "Valor máximo de la vivienda",
+      "valor": "6.000 UF"
+    },
+    {
+      "etiqueta": "Aporte fiscal",
+      "valor": "US$175 millones"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (5 ago 2026)",
+      "valor": "139 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=19204&prmBOLETIN=18524-05",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2026"
+}

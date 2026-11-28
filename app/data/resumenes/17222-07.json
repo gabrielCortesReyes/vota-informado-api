@@ -1,0 +1,19 @@
+{
+  "en_una_frase": "Obliga a votar por separado las acusaciones constitucionales contra varias autoridades cuando se les imputan hechos distintos.",
+  "que_cambia": [
+    "La acusación constitucional deberá identificar a los acusados, describir los hechos imputados y su calificación jurídica, señalar las pruebas y precisar lo que se pide.",
+    "Si se acusa a varias personas por hechos distintos, se votará por separado respecto de cada una, incluida la cuestión previa."
+  ],
+  "a_quien_afecta": [
+    "A ministros, jueces y otras autoridades que pueden ser acusadas constitucionalmente.",
+    "A diputados y senadores que presentan y votan las acusaciones."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Aprobado en general en la Cámara (16 jun 2026)",
+      "valor": "146 a 1"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17849&prmBOLETIN=17222-07",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2024"
+}

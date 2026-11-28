@@ -1,0 +1,24 @@
+{
+  "en_una_frase": "Permite que la policía revise ropa, equipaje y vehículos en controles preventivos en fronteras, aeropuertos, hospitales y otras instalaciones estratégicas.",
+  "que_cambia": [
+    "En el control preventivo de identidad en lugares como plantas de agua o energía, hospitales, puertos, aeropuertos, Metro, sedes de los poderes del Estado o pasos fronterizos, la policía podrá registrar vestimentas, equipaje o vehículos.",
+    "El registro solo busca detectar armas u objetos peligrosos para las personas o las instalaciones.",
+    "En la franja de 10 km desde la frontera, el registro siempre procederá, para prevenir ingresos no autorizados."
+  ],
+  "a_quien_afecta": [
+    "A personas que transitan por zonas fronterizas e instalaciones estratégicas.",
+    "A Carabineros y la PDI."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Franja fronteriza con registro",
+      "valor": "10 km"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (13 may 2026), 23 abstenciones",
+      "valor": "105 a 14"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=15769&prmBOLETIN=15258-25",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2022"
+}

@@ -1,0 +1,30 @@
+{
+  "en_una_frase": "Prohíbe crear o difundir sin consentimiento imitaciones realistas de la imagen, el cuerpo o la voz de una persona hechas con inteligencia artificial (deepfakes).",
+  "que_cambia": [
+    "Toda persona tendrá el derecho exclusivo a autorizar copias digitales realistas de su imagen, cuerpo o voz hechas con IA. El consentimiento se puede revocar.",
+    "Se permiten la parodia, la sátira y la crítica si son claramente identificables como irreales y no causan desinformación ni daño grave.",
+    "La protección dura hasta 50 años después de la muerte de la persona.",
+    "Las plataformas deberán retirar el contenido no autorizado dentro de 72 horas desde el aviso del afectado.",
+    "Las infracciones se sancionan con multas de 100 a 1.000 UTM, además de indemnización y retiro del contenido."
+  ],
+  "a_quien_afecta": [
+    "A cualquier persona cuya imagen o voz pueda ser imitada con IA, en especial víctimas de deepfakes sexuales o fraudes.",
+    "A redes sociales, plataformas y creadores de contenido."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Plazo de retiro para plataformas",
+      "valor": "72 horas"
+    },
+    {
+      "etiqueta": "Multa",
+      "valor": "100 a 1.000 UTM"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (22 jul 2026), 5 abstenciones",
+      "valor": "128 a 2"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18447&prmBOLETIN=17795-19",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2025"
+}

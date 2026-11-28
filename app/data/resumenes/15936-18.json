@@ -1,0 +1,21 @@
+{
+  "en_una_frase": "Impide tener o portar armas de fuego a personas denunciadas o condenadas por violencia intrafamiliar.",
+  "que_cambia": [
+    "Si el denunciado por violencia intrafamiliar tiene armas inscritas, se presume que hay riesgo inminente para la víctima.",
+    "Los jueces de familia tendrán acceso al registro de armas de la Dirección General de Movilización Nacional.",
+    "En esos casos, el juez deberá prohibir la tenencia y porte de armas y ordenar su comiso, también como medida cautelar o condición de una salida alternativa.",
+    "Si el denunciado tiene armas no inscritas, el juez deberá avisar a la Fiscalía."
+  ],
+  "a_quien_afecta": [
+    "A víctimas de violencia intrafamiliar.",
+    "A personas con armas inscritas que sean denunciadas por violencia intrafamiliar."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Aprobado en general en la Cámara (22 ene 2025), 5 abstenciones",
+      "valor": "136 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=16474&prmBOLETIN=15936-18",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2023"
+}
