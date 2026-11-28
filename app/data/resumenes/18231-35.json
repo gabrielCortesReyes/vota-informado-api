@@ -1,0 +1,24 @@
+{
+  "en_una_frase": "Crea el Día Nacional de la Teletón, el primer sábado de noviembre, y el Día Nacional del Encuentro Familiar, el domingo siguiente.",
+  "que_cambia": [
+    "El primer sábado de noviembre de cada año será el Día Nacional de la Teletón.",
+    "El domingo siguiente será el Día Nacional del Encuentro Familiar.",
+    "Si el 1 de noviembre cae jueves, viernes o sábado, ambas fechas pasan al fin de semana siguiente, para no chocar con el feriado de Todos los Santos.",
+    "Son días de conmemoración, no feriados."
+  ],
+  "a_quien_afecta": [
+    "A las personas con discapacidad y sus familias, y a la Teletón."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Personas con discapacidad (Censo 2024)",
+      "valor": "1.950.388"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (30 sep 2026)",
+      "valor": "138 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18882&prmBOLETIN=18231-35",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2026"
+}

@@ -1,0 +1,28 @@
+{
+  "en_una_frase": "Aumenta las penas para los adultos que usan a niñas, niños o adolescentes para cometer delitos.",
+  "que_cambia": [
+    "Al adulto que cometa un delito con un menor de edad se le aplicará la pena más alta del rango, en vez de solo excluir la más baja.",
+    "La agravante alcanza a quien induzca, facilite, utilice, obligue, promueva o instrumentalice al menor para delinquir.",
+    "Si en el delito intervienen menores de 14 años, la pena del adulto sube en un grado."
+  ],
+  "a_quien_afecta": [
+    "A adultos que reclutan o utilizan a menores de edad para cometer delitos.",
+    "A niñas, niños y adolescentes, a quienes busca proteger de ser usados por bandas."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Menores infractores ingresados a Fiscalía (2025)",
+      "valor": "43.328"
+    },
+    {
+      "etiqueta": "Aumento desde 2021",
+      "valor": "+115%"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (4 nov 2026)",
+      "valor": "142 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18960&prmBOLETIN=18282-07",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2026"
+}

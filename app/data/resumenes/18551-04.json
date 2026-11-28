@@ -1,0 +1,29 @@
+{
+  "en_una_frase": "Permite atrasar el traspaso de los colegios municipales a los Servicios Locales de Educación Pública y facilita que los buenos municipios sigan a cargo.",
+  "que_cambia": [
+    "El Presidente podrá recalendarizar los Servicios Locales pendientes, con al menos uno nuevo cada año y como plazo máximo el 30 de junio de 2040 (hoy es 2035).",
+    "Podrá postergar hasta por tres años el traspaso de los colegios de uno o más municipios.",
+    "Bajan las exigencias para que un municipio conserve sus colegios: por ejemplo, basta con que el 50% de ellos tenga desempeño alto o medio (hoy se exige 60%).",
+    "La evaluación de esos municipios pasa a ser cada dos años en vez de anual."
+  ],
+  "a_quien_afecta": [
+    "A estudiantes, familias, profesores y asistentes de colegios municipales que aún no pasan a un Servicio Local.",
+    "A los municipios que administran educación."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Nuevo plazo máximo de traspaso",
+      "valor": "2035 → 2040"
+    },
+    {
+      "etiqueta": "Servicios Locales previstos",
+      "valor": "70"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (9 nov 2026), 1 abstención",
+      "valor": "82 a 40"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=19227&prmBOLETIN=18551-04",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2026"
+}

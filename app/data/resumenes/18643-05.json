@@ -1,0 +1,35 @@
+{
+  "en_una_frase": "Gran reforma al mercado financiero que crea un fondo estatal para abaratar los créditos hipotecarios y un ahorro con bono del Estado para juntar el pie de la primera vivienda.",
+  "que_cambia": [
+    "Crea el Fondo Nacional para la Vivienda (FONAVI), administrado por BancoEstado, que comprará créditos hipotecarios para dar más competencia y bajar las tasas. Sus bonos podrán tener garantía del Estado.",
+    "Crea el Ahorro Voluntario para la Vivienda: quien ahorre al menos el 7% del valor de su primera vivienda, durante 30 meses o más, recibe un bono estatal del 3% para completar el pie.",
+    "El bono solo se aplica a viviendas de hasta 6.000 UF.",
+    "Crea un régimen simplificado para que empresas de innovación y de exploración minera en etapa temprana puedan entrar a la bolsa.",
+    "Hace numerosos cambios tributarios y financieros: inversión extranjera, derivados, fondos, tarjetas de pago frente a fraudes, AFP, bancos, Ley Fintec y sociedades anónimas."
+  ],
+  "a_quien_afecta": [
+    "A personas y familias que buscan comprar su primera vivienda.",
+    "A bancos, AFP, aseguradoras, fondos e inversionistas.",
+    "A empresas pequeñas o nuevas que quieren financiarse en la bolsa."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Bono del Estado para el pie",
+      "valor": "3% del valor"
+    },
+    {
+      "etiqueta": "Ahorro mínimo exigido",
+      "valor": "7% del valor"
+    },
+    {
+      "etiqueta": "Valor máximo de la vivienda",
+      "valor": "6.000 UF"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (27 oct 2026), 1 abstención",
+      "valor": "102 a 35"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=19325&prmBOLETIN=18643-05",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2026"
+}

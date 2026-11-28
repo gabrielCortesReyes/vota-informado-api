@@ -1,0 +1,24 @@
+{
+  "en_una_frase": "Da más tiempo a los negocios con patente municipal provisoria para conseguir sus permisos, para que no tengan que cerrar porque el trámite se demora.",
+  "que_cambia": [
+    "La patente provisoria dura 3 años en vez de 2.",
+    "La extensión que se puede pedir una sola vez, presentando un plan de trabajo al municipio, pasa de 1 a 2 años.",
+    "El plan de trabajo se puede presentar hasta 30 días antes del vencimiento, en vez de 60.",
+    "Mientras el municipio no responda la solicitud, la patente sigue vigente. Si no responde en 30 días, la extensión queda aprobada sola.",
+    "El plazo máximo que la Dirección de Obras puede dar para corregir observaciones sube de 3 a 5 años.",
+    "Los nuevos plazos también se aplican a las patentes provisorias que ya están vigentes."
+  ],
+  "a_quien_afecta": [
+    "A dueños de locales y pequeños negocios que funcionan con patente provisoria mientras esperan permisos de obras, sanitarios u otros.",
+    "A sus trabajadores, porque hoy, si la patente vence, el local debe cerrar de inmediato aunque la demora sea del Estado.",
+    "A las municipalidades, que tendrán que responder a tiempo las solicitudes de extensión."
+  ],
+  "cifras": [
+    {"etiqueta": "Duración de la patente provisoria", "valor": "2 → 3 años"},
+    {"etiqueta": "Extensión con plan de trabajo", "valor": "1 → 2 años"},
+    {"etiqueta": "Plazo para que el municipio responda", "valor": "30 días"},
+    {"etiqueta": "Aprobado en general en la Cámara (25 nov 2026)", "valor": "131 a 1"}
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=19259&prmBOLETIN=18576-06",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2026"
+}

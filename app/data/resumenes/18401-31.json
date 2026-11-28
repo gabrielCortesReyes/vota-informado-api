@@ -1,0 +1,23 @@
+{
+  "en_una_frase": "Entrega un bono único de $30.000 por cada niño o niña de hasta 13 años del 80% de hogares más vulnerables.",
+  "que_cambia": [
+    "Paga por una sola vez $30.000 por cada niño o niña de 13 años o menos al 1 de junio de 2026.",
+    "Se aplica a hogares del 80% más vulnerable según el Registro Social de Hogares.",
+    "No paga impuestos ni tiene descuentos, y se paga en una sola cuota."
+  ],
+  "a_quien_afecta": [
+    "A familias con niños de hasta 13 años en el 80% más vulnerable."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Monto por niño",
+      "valor": "$30.000"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (15 jul 2026)",
+      "valor": "121 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=19085&prmBOLETIN=18401-31",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2026"
+}

@@ -1,0 +1,22 @@
+{
+  "en_una_frase": "Fija cuánto dinero puede gastar el Estado durante 2027 y en qué lo gastará: salud, educación, seguridad, vivienda, regiones y todo lo demás.",
+  "que_cambia": [
+    "El gasto total del Estado sube 1,5% respecto de 2026, un alza menor que en años anteriores porque el Gobierno busca ordenar las cuentas fiscales.",
+    "Las áreas que más crecen son Seguridad (+9,1%), Crecimiento y Trabajo (+8,1%), Vivienda (+5,8%), Salud (+4,7%) y Educación (+3,9%).",
+    "Bajan Cultura (−10,1%), Ciencia (−7,4%) y los gobiernos regionales (−5,1%). Algunos programas se recortan fuerte, como Liceos Bicentenario (−46,7%), y otros quedan sin fondos, como «Yo elijo mi PC».",
+    "Autoriza al Estado a endeudarse hasta por US$25 mil millones para financiar el gasto del año."
+  ],
+  "a_quien_afecta": [
+    "A todas las personas, porque define los fondos de hospitales, colegios, policías, subsidios y pensiones que paga el Estado.",
+    "Según el Gobierno, los beneficios sociales fijados por ley se mantienen completos.",
+    "Estudiantes, investigadores, el mundo de la cultura y las regiones verían menos recursos en algunos programas."
+  ],
+  "cifras": [
+    {"etiqueta": "Alza del gasto vs 2026", "valor": "+1,5%"},
+    {"etiqueta": "Deuda que autoriza", "valor": "US$25 mil millones"},
+    {"etiqueta": "Votación en general en la Cámara", "valor": "80 a 63"},
+    {"etiqueta": "Plazo para que el Congreso la despache", "valor": "29 nov"}
+  ],
+  "fuente_url": "https://www.t13.cl/noticia/politica/presupuesto-2027-las-areas-mas-suben-bajan-tras-ingreso-del-proyecto-al-congreso-5-10-2026",
+  "fuente_nombre": "T13, a partir del proyecto de Dipres"
+}

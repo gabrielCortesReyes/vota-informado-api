@@ -1,0 +1,24 @@
+{
+  "en_una_frase": "Obliga a los edificios a tener un plan para prevenir caídas desde balcones y ventanas cuando viven niños menores de 12 años o personas que requieren cuidado.",
+  "que_cambia": [
+    "Cada condominio deberá implementar un plan de prevención de accidentes en balcones y ventanas.",
+    "La obligación se aplica a los departamentos donde vivan niños menores de 12 años o personas que necesitan cuidado permanente.",
+    "En el texto original, la idea es exigir mallas u otros elementos de seguridad y su mantención periódica, según defina un reglamento."
+  ],
+  "a_quien_afecta": [
+    "A familias con niños que viven en departamentos.",
+    "A comunidades de copropietarios y administradores de edificios."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Edad de los niños protegidos",
+      "valor": "menores de 12"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (14 jul 2026)",
+      "valor": "139 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17621&prmBOLETIN=17012-14",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2024"
+}

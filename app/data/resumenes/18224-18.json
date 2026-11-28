@@ -1,0 +1,30 @@
+{
+  "en_una_frase": "Obliga a las redes sociales a verificar la edad de sus usuarios y a proteger por defecto a niñas, niños y adolescentes, sin prohibirles usarlas.",
+  "que_cambia": [
+    "Las plataformas deben verificar la edad. Los menores de 14 años solo pueden tener cuenta con autorización expresa de su madre, padre o cuidador.",
+    "En cuentas de menores de 18 años quedan apagados por defecto el scroll infinito, la reproducción automática, las rachas, los contadores de reacciones y las recomendaciones personalizadas.",
+    "Las cuentas de menores tendrán por defecto perfil privado, geolocalización apagada y no serán recomendadas a adultos.",
+    "Los datos usados para verificar la edad no se pueden usar para publicidad ni perfilamiento.",
+    "Se aplica a toda red social que funcione en Chile, aunque la empresa esté en el extranjero."
+  ],
+  "a_quien_afecta": [
+    "A niñas, niños y adolescentes que usan redes sociales, y a sus familias.",
+    "A las empresas dueñas de redes sociales, que tendrán nuevas obligaciones y sanciones."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Edad bajo la cual se pide permiso de los padres",
+      "valor": "14 años"
+    },
+    {
+      "etiqueta": "Adolescentes que usan redes más de 3 horas al día",
+      "valor": "54%"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (24 nov 2026), 1 abstención",
+      "valor": "132 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18893&prmBOLETIN=18224-18",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2026"
+}

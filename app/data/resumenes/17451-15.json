@@ -1,0 +1,24 @@
+{
+  "en_una_frase": "Permite que los autos de competencias como el Dakar o el Mundial de Rally circulen por calles chilenas con un permiso provisorio.",
+  "que_cambia": [
+    "Los vehículos de competencias autorizadas por la federación que no tengan patente chilena podrán circular con un permiso provisional.",
+    "Para estos casos no rige el límite de cinco permisos por empresa.",
+    "Los permisos duran hasta seis meses y requieren informe favorable de Carabineros."
+  ],
+  "a_quien_afecta": [
+    "A equipos y organizadores de competencias automovilísticas internacionales o federadas.",
+    "A las regiones donde se realizan estos eventos."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Duración máxima del permiso",
+      "valor": "6 meses"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (19 may 2025), 14 abstenciones",
+      "valor": "92 a 9"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18086&prmBOLETIN=17451-15",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2025"
+}

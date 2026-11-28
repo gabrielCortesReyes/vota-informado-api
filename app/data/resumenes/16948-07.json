@@ -1,0 +1,25 @@
+{
+  "en_una_frase": "Castiga a quienes recluten o transporten, en vehículos no autorizados, a migrantes que entraron al país de forma irregular.",
+  "que_cambia": [
+    "Crea un nuevo delito para quien reclute, transporte o traslade a migrantes que ingresaron irregularmente, usando transporte de pasajeros no autorizado, aunque no sea tráfico de migrantes propiamente tal.",
+    "La pena es presidio menor en su grado mínimo (61 a 540 días) y multa de 50 UTM.",
+    "La pena sube si se pone en peligro la vida o integridad del migrante o si es menor de edad.",
+    "Si lo hace un funcionario público, aunque no cobre, además queda inhabilitado para cargos públicos."
+  ],
+  "a_quien_afecta": [
+    "A conductores y organizaciones que trasladan migrantes desde la frontera.",
+    "A personas migrantes que ingresan por pasos no habilitados."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Multa",
+      "valor": "50 UTM"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (6 oct 2026)",
+      "valor": "137 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17561&prmBOLETIN=16948-07",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2024"
+}

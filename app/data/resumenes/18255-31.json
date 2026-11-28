@@ -1,0 +1,30 @@
+{
+  "en_una_frase": "Devuelve todos los meses el IVA pagado en pañales y medicamentos a los hogares del 80% más vulnerable.",
+  "que_cambia": [
+    "Crea una bonificación mensual equivalente al IVA de las compras de pañales y medicamentos, con un tope según una canasta de referencia.",
+    "Cubre pañales para guaguas y, con condiciones médicas, para personas mayores, además de una canasta de medicamentos.",
+    "Las compras se validan con las boletas electrónicas que informa el SII.",
+    "El IPS paga el beneficio a través de un medio de pago electrónico, según la nómina que valida Desarrollo Social.",
+    "Los precios y canastas de referencia se fijarán por reglamento."
+  ],
+  "a_quien_afecta": [
+    "A hogares del 80% más vulnerable según el Registro Social de Hogares que compran pañales o medicamentos.",
+    "A familias con hijos pequeños y a quienes cuidan a personas mayores."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Monto que se devuelve",
+      "valor": "IVA (19%)"
+    },
+    {
+      "etiqueta": "Hogares beneficiados",
+      "valor": "80% más vulnerable"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (29 sep 2026), 5 abstenciones",
+      "valor": "132 a 5"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18918&prmBOLETIN=18255-31",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2026"
+}

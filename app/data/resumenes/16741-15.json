@@ -1,0 +1,19 @@
+{
+  "en_una_frase": "Deja en reserva los datos del registro de vehículos de Carabineros y la PDI, para que no se pueda saber qué autos usan las policías.",
+  "que_cambia": [
+    "Hoy cualquiera puede consultar al Registro Civil los datos de un vehículo, y existen aplicaciones que lo hacen con la patente.",
+    "Con el cambio, la información de los vehículos de las policías será reservada: no se podrá informar que pertenecen a ellas ni sus características."
+  ],
+  "a_quien_afecta": [
+    "A Carabineros y la PDI, sobre todo en vehículos sin distintivos.",
+    "Al Registro Civil y a las plataformas que consultan patentes."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Aprobado en general en la Cámara (9 sep 2026)",
+      "valor": "135 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17322&prmBOLETIN=16741-15",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2024"
+}

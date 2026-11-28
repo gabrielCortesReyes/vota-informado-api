@@ -26,6 +26,7 @@ from app.camara.client import consultar
 from app import nombres
 from app.identificar import norm
 from app.nombres import corregir_diputado
+from app.resumenes import importar_resumenes
 from app.config import COMMONS_API, SENADO_SENADORES_URL, WIKIDATA_API, WIKIPEDIA_API, WIKIPEDIA_USER_AGENT
 from app.distritos import DISTRITOS_VIGENTES, diputados_distrito
 from app.models import Parliamentarian, Party
@@ -379,6 +380,11 @@ async def sincronizar_todo(db: Session, wikipedia: bool = True) -> dict:
             db.rollback()
             logger.error(f"Error sincronizando {nombre}: {e}")
             resultado[nombre] = f"error: {e}"
+    try:  # archivo local, no depende de fuentes externas
+        resultado["resumenes"] = importar_resumenes(db)
+    except Exception as e:
+        db.rollback()
+        resultado["resumenes"] = f"error: {e}"
     if wikipedia:
         try:
             resultado["wikipedia"] = await sincronizar_wikipedia(db)

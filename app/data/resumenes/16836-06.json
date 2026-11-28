@@ -1,0 +1,25 @@
+{
+  "en_una_frase": "Da más herramientas para ejecutar las expulsiones administrativas de extranjeros, incluida la posibilidad de que la PDI entre a un domicilio para detener a la persona.",
+  "que_cambia": [
+    "Agrega las razones de orden público a las causales por las que el Subsecretario del Interior puede expulsar a un extranjero.",
+    "Para ciertas expulsiones, el Subsecretario podrá autorizar a la PDI a entrar al domicilio de la persona expulsada para detenerla.",
+    "La resolución debe indicar a quién se busca y en qué domicilio, y solo permite entrar y detener a esa persona.",
+    "La Corte de Apelaciones revisará la legalidad de la detención: la PDI debe avisarle dentro de 48 horas y llevar a la persona ante ella dentro de 24 horas."
+  ],
+  "a_quien_afecta": [
+    "A personas extranjeras con una orden de expulsión ejecutoriada.",
+    "A la PDI, al Servicio Nacional de Migraciones y a las Cortes de Apelaciones."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Plazo para avisar a la Corte",
+      "valor": "48 horas"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (10 dic 2024), 12 abstenciones",
+      "valor": "118 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17445&prmBOLETIN=16836-06",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2024"
+}

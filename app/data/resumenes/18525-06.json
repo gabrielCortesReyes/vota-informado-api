@@ -1,0 +1,25 @@
+{
+  "en_una_frase": "Ajusta la Ley de Seguridad Municipal para que los municipios puedan contratar inspectores de seguridad sin chocar con su límite de gasto en personal.",
+  "que_cambia": [
+    "Los inspectores de seguridad municipal podrán contratarse por Código del Trabajo, pero con responsabilidad de funcionario público y despido solo tras un sumario.",
+    "Sus sueldos no cuentan para el límite de gasto en personal de los municipios, aunque tienen un tope del 4% de los ingresos propios.",
+    "Los exámenes físicos y psicológicos pueden hacerse en clínicas públicas o privadas, y el personal actual tiene un año para acreditarlos.",
+    "Los cambios a la Ley de Tránsito sobre licencia de conducir para estos inspectores empezarán a regir 36 meses después de publicada la ley."
+  ],
+  "a_quien_afecta": [
+    "A las municipalidades y a sus equipos de seguridad.",
+    "A los vecinos de comunas con patrullaje municipal."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Tope de gasto en inspectores",
+      "valor": "4% de ingresos propios"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (18 ago 2026), 2 abstenciones",
+      "valor": "132 a 1"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=19205&prmBOLETIN=18525-06",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2026"
+}

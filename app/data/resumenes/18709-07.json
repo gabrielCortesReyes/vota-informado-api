@@ -1,0 +1,29 @@
+{
+  "en_una_frase": "Atrasa la puesta en marcha del nuevo Servicio de Acceso a la Justicia y Defensoría de Víctimas y simplifica su instalación.",
+  "que_cambia": [
+    "Las primeras regiones (de Arica a Valparaíso) empezarán a operar el 1 de enero de 2028, en vez de mayo de 2027.",
+    "El resto del país, incluida la Región Metropolitana, empezará el 1 de enero de 2029, en una sola etapa en vez de dos.",
+    "El programa de atención a víctimas pasa directo de la Subsecretaría de Prevención del Delito al nuevo Servicio, sin una etapa intermedia en Justicia.",
+    "Los primeros directores regionales asumirán un mes antes de que parta su región, en vez de seis meses antes."
+  ],
+  "a_quien_afecta": [
+    "A personas que necesitan orientación o defensa legal gratuita y a víctimas de delitos.",
+    "A trabajadores de las Corporaciones de Asistencia Judicial y del programa de apoyo a víctimas, que se integrarán al nuevo Servicio."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Inicio en las primeras regiones",
+      "valor": "1 ene 2028"
+    },
+    {
+      "etiqueta": "Inicio en el resto del país",
+      "valor": "1 ene 2029"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (21 oct 2026)",
+      "valor": "122 a 13"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=19390&prmBOLETIN=18709-07",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2026"
+}

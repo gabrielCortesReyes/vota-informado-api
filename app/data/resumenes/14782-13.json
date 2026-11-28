@@ -1,0 +1,32 @@
+{
+  "en_una_frase": "Garantiza el derecho a sala cuna a todas las madres trabajadoras, sin importar cuántas mujeres trabajen en la empresa, y crea un fondo para pagarlo.",
+  "que_cambia": [
+    "Elimina la regla que hoy obliga a dar sala cuna solo a empresas con 20 o más trabajadoras.",
+    "Crea un Fondo de Sala Cuna que entrega un aporte a los empleadores para pagar la sala cuna, con montos según el tamaño de la empresa.",
+    "Las trabajadoras independientes y las trabajadoras de casa particular también podrán recibir el aporte.",
+    "El IPS revisará los requisitos y que la sala cuna tenga autorización o reconocimiento del Estado.",
+    "En el texto original, el fondo se financia con una cotización de 0,1% de las remuneraciones imponibles del sector privado.",
+    "Resume el texto original de 2022. El proyecto ha cambiado bastante durante su tramitación."
+  ],
+  "a_quien_afecta": [
+    "A madres trabajadoras con hijos menores de dos años.",
+    "A empleadores, que deberán garantizar la sala cuna y cotizar al fondo.",
+    "A salas cuna y jardines infantiles."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Trabajadoras desde las que hoy es obligatoria",
+      "valor": "20"
+    },
+    {
+      "etiqueta": "Cotización al fondo (texto original)",
+      "valor": "0,1%"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (18 nov 2026), 29 abstenciones",
+      "valor": "114 a 1"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=15274&prmBOLETIN=14782-13",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2022"
+}

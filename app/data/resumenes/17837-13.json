@@ -1,0 +1,24 @@
+{
+  "en_una_frase": "Refuerza la seguridad laboral: obliga a designar un encargado de salud y seguridad y aumenta las indemnizaciones por accidentes graves.",
+  "que_cambia": [
+    "Cada empresa debe designar un encargado de salud y seguridad, y responder en 10 días las consultas y denuncias de los sindicatos sobre esas materias.",
+    "Si un accidente laboral grave causa incapacidad permanente o la muerte, las indemnizaciones por años de servicio se pagan con un recargo de 200%.",
+    "La empresa principal deberá exigir a sus contratistas que acrediten el cumplimiento en salud y seguridad, y responderá solidariamente por sus incumplimientos."
+  ],
+  "a_quien_afecta": [
+    "A trabajadores, en especial de contratistas y subcontratistas.",
+    "A empleadores y empresas que subcontratan."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Recargo en indemnización por accidente grave",
+      "valor": "200%"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (17 ago 2026), 8 abstenciones",
+      "valor": "79 a 45"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18491&prmBOLETIN=17837-13",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2025"
+}
