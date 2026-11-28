@@ -1,0 +1,113 @@
+"""Confianza en la participación: opinión «del distrito», filtro previo e historial de ediciones."""
+import pytest
+
+from app.database import SessionLocal
+from app.filtro import dato_prohibido, requiere_revision
+from app.models import CommentEdit, Parliamentarian, User
+from app.security import limiter
+
+
+def _rut(n: int) -> str:
+    s, m = 0, 2
+    for d in reversed(str(n)):
+        s += int(d) * m
+        m = 2 if m == 7 else m + 1
+    dv = 11 - s % 11
+    return f"{n}-{'0' if dv == 11 else 'K' if dv == 10 else dv}"
+
+
+def _registrar(api, n: int, nombre: str, comuna: int):
+    limiter.reset()
+    r = api.post("/auth/register", json={"fiscal_id": _rut(n), "names": nombre, "last_names": "Prueba",
+                                         "email": f"{nombre.lower()}@confianza.cl", "password": "clave-segura-1",
+                                         "commune_id": comuna})
+    assert r.status_code == 201, r.text
+    return {"Authorization": f"Bearer {r.json()['access_token']}"}
+
+
+@pytest.fixture()
+def escenario(api):
+    db = SessionLocal()
+    p = Parliamentarian(chamber="diputado", external_id=990101, first_name="Diputada", last_name="Confianza",
+                        district="10")
+    db.add(p)
+    db.commit()
+    pid = p.id
+    db.close()
+    # Ñuñoa (13120) es del distrito 10; Maipú (13101), del 8
+    u = {"vecina": _registrar(api, 31_000_001, "Vecina", 13120), "lejana": _registrar(api, 31_000_002, "Lejana", 13101),
+         "admin": _registrar(api, 31_000_003, "Admin", 13101)}
+    db = SessionLocal()
+    db.query(User).filter_by(email="admin@confianza.cl").update({"is_admin": True})
+    db.commit()
+    db.close()
+    yield pid, u
+    db = SessionLocal()
+    from app.routes.usuario import borrar_usuario
+    for uid in [x.id for x in db.query(User).filter(User.email.like("%@confianza.cl"))]:
+        borrar_usuario(db, uid)
+    db.query(Parliamentarian).filter_by(id=pid).delete()
+    db.commit()
+    db.close()
+
+
+def test_nota_y_comentarios_del_distrito(api, escenario):
+    pid, u = escenario
+    r = api.put(f"/parlamentarios/{pid}/calificacion", json={"score": 5}, headers=u["vecina"]).json()
+    assert r["resumen_distrito"]["cantidad"] == 1
+    api.put(f"/parlamentarios/{pid}/calificacion", json={"score": 1}, headers=u["lejana"])
+    ficha = api.get(f"/parlamentarios/{pid}").json()
+    assert ficha["calificacion"]["cantidad"] == 2 and ficha["calificacion"]["promedio"] == 3.0
+    assert ficha["calificacion_distrito"]["cantidad"] == 1 and ficha["calificacion_distrito"]["promedio"] == 5.0
+
+    api.post(f"/parlamentarios/{pid}/comentarios", json={"text": "Vivo en Ñuñoa"}, headers=u["vecina"])
+    api.post(f"/parlamentarios/{pid}/comentarios", json={"text": "Vivo en Maipú"}, headers=u["lejana"])
+    sellos = {c["text"]: c["del_distrito"] for c in api.get(f"/parlamentarios/{pid}/comentarios").json()}
+    assert sellos == {"Vivo en Ñuñoa": True, "Vivo en Maipú": False}
+
+
+def test_filtro_previo(api, escenario):
+    pid, u = escenario
+    for texto, motivo in (("Mira www.spam.cl", "enlaces"), ("Llámalo al +56 9 8765 4321", "teléfono"),
+                          ("Su RUT es 12.345.678-5", "RUT"), ("Escríbele a x@y.cl", "correos")):
+        r = api.post(f"/parlamentarios/{pid}/comentarios", json={"text": texto}, headers=u["vecina"])
+        assert r.status_code == 422 and motivo in r.json()["detail"], texto
+
+    # un insulto queda en revisión: solo lo ve su autora
+    c = api.post(f"/parlamentarios/{pid}/comentarios", json={"text": "Es un weoooon"}, headers=u["vecina"]).json()
+    assert c["en_revision"]
+    assert api.get(f"/parlamentarios/{pid}/comentarios").json() == []
+    assert api.get(f"/parlamentarios/{pid}/comentarios", headers=u["lejana"]).json() == []
+    assert [x["id"] for x in api.get(f"/parlamentarios/{pid}/comentarios", headers=u["vecina"]).json()] == [c["id"]]
+    assert api.get(f"/parlamentarios/{pid}").json()["comentarios"] == 0
+
+    # el admin lo ve en la cola y lo aprueba
+    assert api.get("/admin/comentarios/en-revision", headers=u["vecina"]).status_code == 403
+    cola = api.get("/admin/comentarios/en-revision", headers=u["admin"]).json()
+    assert [x["id"] for x in cola] == [c["id"]] and cola[0]["parlamentario"] == "Diputada Confianza"
+    api.patch(f"/admin/comentarios/{c['id']}", json={"hidden": False}, headers=u["admin"])
+    publico = api.get(f"/parlamentarios/{pid}/comentarios").json()
+    assert [x["id"] for x in publico] == [c["id"]] and not publico[0]["en_revision"]
+    assert api.get("/admin/comentarios/en-revision", headers=u["admin"]).json() == []
+
+
+def test_editar_guarda_historial_y_no_si_esta_reportado(api, escenario):
+    pid, u = escenario
+    c = api.post(f"/parlamentarios/{pid}/comentarios", json={"text": "Primera versión"}, headers=u["vecina"]).json()
+    r = api.put(f"/comentarios/{c['id']}", json={"text": "Segunda versión"}, headers=u["vecina"])
+    assert r.status_code == 200 and r.json()["text"] == "Segunda versión"
+    db = SessionLocal()
+    assert [e.previous_text for e in db.query(CommentEdit).filter_by(comment_id=c["id"])] == ["Primera versión"]
+    db.close()
+    # editar con enlaces también se rechaza
+    assert api.put(f"/comentarios/{c['id']}", json={"text": "ver bit.ly/x"}, headers=u["vecina"]).status_code == 422
+
+    api.post(f"/comentarios/{c['id']}/reportar", json={"motivo": "ofensivo"}, headers=u["lejana"])
+    r = api.put(f"/comentarios/{c['id']}", json={"text": "Tercera versión"}, headers=u["vecina"])
+    assert r.status_code == 409 and "reportado" in r.json()["detail"]
+
+
+def test_filtro_sin_falsos_positivos():
+    for texto in ("El boletín 12345-07 es bueno", "En 2025 votó 1234 veces", "Una disputa legítima",
+                  "Debería asistir más a la comisión de Hacienda"):
+        assert dato_prohibido(texto) is None and not requiere_revision(texto), texto

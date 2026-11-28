@@ -132,6 +132,8 @@ class ParliamentarianDetail(ParliamentarianOut):
     wikipedia_url: Optional[str] = None
     licencia_descripcion: Optional[str] = None
     calificacion: RatingSummary = RatingSummary()
+    calificacion_distrito: Optional[RatingSummary] = Field(
+        None, description="Solo diputados: notas de quienes viven en su distrito (según la comuna de su cuenta)")
     comentarios: int = 0
     asistencia: Optional[AsistenciaResumen] = Field(None, description="Solo diputados; detalle en /parlamentarios/{id}/asistencia")
     causas: Optional["CausasConteo"] = Field(None, description="Causas publicadas por grupo; detalle en /parlamentarios/{id}/causas")
@@ -182,6 +184,8 @@ class CommentOut(BaseModel):
     text: str
     created_at: datetime
     updated_at: Optional[datetime] = None
+    del_distrito: bool = Field(False, description="El autor vive en el distrito del diputado (según su comuna)")
+    en_revision: bool = Field(False, description="Retenido por el filtro: solo lo ve su autor hasta que se apruebe")
 
 
 ReportReason = Literal["spam", "ofensivo", "acoso", "otro"]
@@ -229,6 +233,7 @@ class RatingOut(BaseModel):
     parliamentarian_id: int
     score: int
     resumen: RatingSummary
+    resumen_distrito: Optional[RatingSummary] = None
 
 
 # --- Encuestas ---------------------------------------------------------------------
@@ -427,7 +432,7 @@ class RankingNotaItem(BaseModel):
     parlamentario: ParliamentarianOut
     promedio: float
     cantidad: int
-    nota_ajustada: float = Field(description="Compatibilidad: igual al promedio (ya no se ajusta)")
+    nota_ajustada: float = Field(description="Promedio bayesiano: acerca al promedio general a quien tiene pocas notas; el ranking se ordena por esta")
 
 
 class RankingComentariosItem(BaseModel):

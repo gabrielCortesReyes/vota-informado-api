@@ -5,6 +5,7 @@
 - En la base: usuarios, padrón de diputados/senadores y partidos (Cámara, Senado y Wikipedia),
   comentarios, calificaciones y encuestas.
 """
+import asyncio
 import logging
 from contextlib import asynccontextmanager
 
@@ -22,6 +23,19 @@ from app.security import admin_user, limiter
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
 
+async def _completar_distritos() -> None:
+    """En segundo plano: la Cámara puede tardar o no responder, y eso no debe frenar el arranque."""
+    db = SessionLocal()
+    try:
+        n = await usuario.completar_distritos(db)
+        if n:
+            logging.getLogger(__name__).info("Distrito completado en %s preferencias", n)
+    except Exception:
+        logging.getLogger(__name__).exception("No se pudo completar el distrito de las preferencias")
+    finally:
+        db.close()
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     init_db()  # crea las tablas que falten
@@ -30,7 +44,9 @@ async def lifespan(app: FastAPI):
         encuestas.asegurar_encuesta_por_defecto(db)
     finally:
         db.close()
+    tarea = asyncio.create_task(_completar_distritos())
     yield
+    tarea.cancel()
     await client.cerrar()
 
 

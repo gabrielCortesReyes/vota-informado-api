@@ -67,6 +67,7 @@ class UserPreferences(Base):
     id = Column(Integer, primary_key=True)
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False, unique=True)
     commune_id = Column(Integer, nullable=True)  # "Numero" de /catalogos/comunas
+    district = Column(Integer, nullable=True)  # distrito de esa comuna (1-28), para la opinión «del distrito»
     # A quién votó en la última elección de diputados de su distrito
     district_vote = Column(String(20), nullable=True)  # "diputado" | "otro" | "no_voto" | "no_responde"
     voted_parliamentarian_id = Column(Integer, ForeignKey("parliamentarians.id"), nullable=True)
@@ -255,12 +256,24 @@ class Comment(Base):
     parliamentarian_id = Column(Integer, ForeignKey("parliamentarians.id"), nullable=False, index=True)
     text = Column(Text, nullable=False)
     hidden = Column(Boolean, nullable=False, default=False)  # moderado por un admin
+    # El filtro previo lo retuvo (insultos): oculto para los demás hasta que un admin lo apruebe
+    en_revision = Column(Boolean, nullable=True, default=False)
     created_at = Column(TIMESTAMP, server_default=func.current_timestamp(), nullable=False)
     updated_at = Column(TIMESTAMP, nullable=True, onupdate=func.current_timestamp())
     deleted_at = Column(TIMESTAMP, nullable=True)
 
     user = relationship("User")
     parliamentarian = relationship("Parliamentarian")
+
+
+class CommentEdit(Base):
+    """Texto anterior de un comentario editado (para moderar lo que se reportó antes de editarse)."""
+    __tablename__ = "comment_edits"
+
+    id = Column(Integer, primary_key=True)
+    comment_id = Column(Integer, ForeignKey("comments.id"), nullable=False, index=True)
+    previous_text = Column(Text, nullable=False)
+    edited_at = Column(TIMESTAMP, server_default=func.current_timestamp(), nullable=False)
 
 
 class Rating(Base):

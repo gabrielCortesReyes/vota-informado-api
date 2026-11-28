@@ -1,13 +1,14 @@
 """Rankings de participación ciudadana de los diputados: mejor y peor nota, y más y menos comentados.
 
-- Nota: aparecen todos los diputados con al menos una calificación, ordenados por su promedio
-  (a igual promedio, primero quien tiene más calificaciones).
+- Nota: aparecen todos los diputados con al menos una calificación, ordenados por su nota ajustada: un
+  promedio bayesiano que acerca al promedio general a quien tiene pocas notas (con una sola nota 5 ya no se
+  queda primero). Solo cuentan cuentas activas creadas hace más de 24 horas.
 - Comentarios: aparecen todos los diputados con al menos un comentario visible (ni borrado ni oculto por
   moderación), ordenados por personas distintas que comentaron y luego por número de comentarios, para
   que una sola cuenta no infle el ranking.
 Sin límite de filas: entran todos los diputados en ejercicio que cumplan eso.
 """
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
 from typing import Literal, Optional
 
 from fastapi import APIRouter, Depends, Query
@@ -15,10 +16,15 @@ from sqlalchemy import func
 from sqlalchemy.orm import Session, joinedload
 
 from app.database import get_db
-from app.models import Comment, Parliamentarian, Rating
+from app.models import Comment, Parliamentarian, Rating, User
 from app.schemas import RankingComentariosItem, RankingComentariosOut, RankingNotaItem, RankingNotaOut
 
 router = APIRouter(prefix="/ranking", tags=["Ranking"])
+
+# Peso del promedio general en la nota ajustada: equivale a sumar estas notas "promedio" a cada diputado
+PESO_PROMEDIO_GENERAL = 5
+# Una cuenta recién creada califica, pero su nota no cuenta en el ranking hasta pasado este tiempo
+ANTIGUEDAD_MINIMA = timedelta(hours=24)
 
 Camara = Optional[Literal["diputado", "senador"]]  # compatibilidad: con "senador" la lista sale vacía
 
@@ -44,16 +50,25 @@ def ranking_calificaciones(orden: Literal["desc", "asc"] = "desc", partido_id: O
     if camara == "senador":  # el ranking es solo de diputados (la app publicada aún puede pedir senadores)
         return RankingNotaOut(items=[])
     dip = _diputados(db, partido_id, distrito)
-    filas = (db.query(Rating.parliamentarian_id, func.count(Rating.id), func.sum(Rating.score))
-             .group_by(Rating.parliamentarian_id).all())
-    items = [(round(s / n, 2), n, dip[pid]) for pid, n, s in filas if pid in dip]
-    total = sum(n for _, n, _ in items)
-    promedio_general = round(sum(p * n for p, n, _ in items) / total, 2) if total else None
+    filas = [(pid, n, s) for pid, n, s in _notas_validas(db) if pid in dip]
+    total = sum(n for _, n, _ in filas)
+    general = sum(s for _, _, s in filas) / total if total else None
+    m = PESO_PROMEDIO_GENERAL
+    items = [(round((m * general + s) / (m + n), 2), round(s / n, 2), n, dip[pid]) for pid, n, s in filas]
     signo = -1 if orden == "desc" else 1
-    items.sort(key=lambda x: (signo * x[0], -x[1], _nombre(x[2])))
-    return RankingNotaOut(promedio_general=promedio_general, items=[
-        RankingNotaItem(posicion=i + 1, parlamentario=p, promedio=prom, cantidad=n, nota_ajustada=prom)
-        for i, (prom, n, p) in enumerate(items)])
+    items.sort(key=lambda x: (signo * x[0], -x[2], _nombre(x[3])))
+    return RankingNotaOut(promedio_general=round(general, 2) if general is not None else None, items=[
+        RankingNotaItem(posicion=i + 1, parlamentario=p, promedio=prom, cantidad=n, nota_ajustada=ajustada)
+        for i, (ajustada, prom, n, p) in enumerate(items)])
+
+
+def _notas_validas(db: Session) -> list[tuple[int, int, int]]:
+    """(parlamentario, cantidad, suma) de notas de cuentas activas con más de ANTIGUEDAD_MINIMA."""
+    limite = datetime.now(timezone.utc).replace(tzinfo=None) - ANTIGUEDAD_MINIMA
+    return (db.query(Rating.parliamentarian_id, func.count(Rating.id), func.sum(Rating.score))
+            .join(User, User.id == Rating.user_id)
+            .filter(User.enabled.is_(True), User.deleted_at.is_(None), User.created_at <= limite)
+            .group_by(Rating.parliamentarian_id).all())
 
 
 @router.get("/comentarios", response_model=RankingComentariosOut,
