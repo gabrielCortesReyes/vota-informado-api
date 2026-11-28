@@ -1,0 +1,72 @@
+{
+  "diputado_id": 1570,
+  "nombre": "Jaime Mulet",
+  "_por_verificar": [
+    "Buscar en pjud.cl o fiscaliadechile.cl la formalización (fecha exacta, 2022) y el fallo de la Corte de Copiapó; hoy solo hay prensa.",
+    "Confirmar el estado actual en la Consulta Unificada de Causas: si la Fiscalía cerró la investigación respecto de él, cambiar el estado.",
+    "Revisar el texto con cuidado: está formalizado, pero sin desafuero no puede ser acusado mientras sea diputado. Decidir si se muestra, porque los hechos son de un período anterior.",
+    "La nota de Cooperativa (4-10-2022) no la leí completa; confirmar que dice lo que indica respalda."
+  ],
+  "causas": [
+    {
+      "clave": "caso-candelaria-cohecho-2022",
+      "ambito": "penal",
+      "titulo": "Formalización por presunto cohecho pasivo (caso Minera Candelaria)",
+      "resumen": "La Fiscalía de Atacama formalizó al diputado en 2022 por presunto cohecho pasivo, por su rol como asesor del entonces alcalde de Tierra Amarilla en el acuerdo con Minera Candelaria. La Corte de Apelaciones de Copiapó rechazó en fallo dividido el desafuero que la Fiscalía pidió para acusarlo. La Fiscalía y el Consejo de Defensa del Estado apelaron, y el Tribunal Constitucional declaró inaplicable esa apelación en 2023. Sin desafuero, no puede ser acusado mientras sea diputado.",
+      "delitos_o_materia": "Presunto cohecho pasivo",
+      "rol_del_diputado": "formalizado",
+      "estado": "formalizado",
+      "tribunal": "Corte de Apelaciones de Copiapó",
+      "fecha_inicio": "2022-10-04",
+      "fecha_estado": "2023-07-18",
+      "verificado_at": "2026-11-28",
+      "publicado": false,
+      "fuentes": [
+        {
+          "url": "https://www.biobiochile.cl/noticias/nacional/chile/2022/12/09/rechazan-solicitud-de-desafuero-del-diputado-jaime-mulet-frvs-fiscalia-lo-formalizo-por-cohecho.shtml",
+          "emisor": "BioBioChile",
+          "tipo": "prensa",
+          "titulo": "Rechazan solicitud de desafuero del diputado Jaime Mulet (FRVS): Fiscalía lo formalizó por cohecho",
+          "fecha_publicacion": "2022-12-09",
+          "respalda": "Formalización y rechazo del desafuero en fallo dividido"
+        },
+        {
+          "url": "https://cooperativa.cl/noticias/pais/judicial/corrupcion/fiscalia-pidio-desafuero-del-diputado-jaime-mulet-por-cohecho-pasivo/2022-10-04/193522.html",
+          "emisor": "Cooperativa",
+          "tipo": "prensa",
+          "titulo": "Fiscalía pidió desafuero del diputado Jaime Mulet por cohecho pasivo",
+          "fecha_publicacion": "2022-10-04",
+          "respalda": "Solicitud de desafuero de la Fiscalía"
+        },
+        {
+          "url": "https://www.diarioconstitucional.cl/2023/07/18/norma-del-codigo-procesal-penal-que-permite-la-apelacion-en-contra-de-una-sentencia-que-rechaza-la-solicitud-de-desafuero-se-declara-inaplicable-por-el-tribunal-constitucional/",
+          "emisor": "Diario Constitucional",
+          "tipo": "prensa",
+          "titulo": "Norma que permite apelar contra el rechazo de un desafuero se declara inaplicable por el Tribunal Constitucional",
+          "fecha_publicacion": "2023-07-18",
+          "respalda": "Fallo del Tribunal Constitucional"
+        }
+      ],
+      "eventos": [
+        {
+          "fecha": "2022-10-04",
+          "estado": "desafuero_solicitado",
+          "descripcion": "La Fiscalía de Atacama pide el desafuero del diputado para acusarlo por cohecho pasivo.",
+          "fuente": 1
+        },
+        {
+          "fecha": "2022-12-09",
+          "estado": "desafuero_rechazado",
+          "descripcion": "La Corte de Apelaciones de Copiapó rechaza en fallo dividido el desafuero; la Fiscalía y el CDE apelan.",
+          "fuente": 0
+        },
+        {
+          "fecha": "2023-07-18",
+          "estado": "desafuero_rechazado",
+          "descripcion": "El Tribunal Constitucional declara inaplicable la apelación contra el rechazo del desafuero.",
+          "fuente": 2
+        }
+      ]
+    }
+  ]
+}

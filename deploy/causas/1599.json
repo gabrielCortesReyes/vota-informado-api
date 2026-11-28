@@ -2,19 +2,21 @@
   "diputado_id": 1599,
   "nombre": "Alejandro Riquelme",
   "_por_verificar": [
-    "Abrir la noticia oficial de pjud.cl y confirmar que se refiere a este diputado; completar quién pidió el desafuero, el delito invocado y la votación (no pude leer la noticia ni la nota de ITV Patagonia, que bloquea lectores automáticos).",
-    "Confirmar si el rechazo fue apelado ante la Corte Suprema; con eso fijar sentencia_firme.",
-    "El resumen está escrito solo con lo que ya está confirmado; ampliarlo con lo que diga la noticia oficial."
+    "Caso 1: abrir la noticia oficial de pjud.cl (rol 244-2026) y confirmar nombre, fecha y votación. Un rechazo de desafuero no es apelable según el criterio del Tribunal Constitucional (art. 418 CPP), pero eso se resuelve caso a caso: confirmar si hubo recurso antes de fijar sentencia_firme.",
+    "Caso 2: confirmar en la Consulta Unificada de Causas (RIT O-2011-2026, Juzgado de Garantía de Punta Arenas) el delito invocado y el estado. La nota no dice el delito en el texto; no escribirlo hasta verificarlo.",
+    "Confirmar si los dos casos son la misma causa: las notas dan roles y delitos distintos."
   ],
   "causas": [
     {
-      "clave": "desafuero-punta-arenas-2026",
+      "clave": "desafuero-injurias-punta-arenas-2026",
       "ambito": "penal",
-      "titulo": "Solicitud de desafuero ante la Corte de Apelaciones de Punta Arenas",
-      "resumen": "Se pidió el desafuero del diputado para seguir una causa penal en su contra. La Corte de Apelaciones de Punta Arenas rechazó la solicitud el 2 de noviembre de 2026.",
+      "titulo": "Solicitud de desafuero por querella de injurias graves",
+      "resumen": "Un profesional de las comunicaciones presentó una querella por presuntas injurias graves a través de medios de comunicación y pidió el desafuero del diputado. El pleno de la Corte de Apelaciones de Punta Arenas rechazó la solicitud por unanimidad: estimó que no había mérito suficiente para quitarle el fuero.",
+      "delitos_o_materia": "Presuntas injurias graves por medios de comunicación social (querella de un particular)",
       "rol_del_diputado": "querellado",
       "estado": "desafuero_rechazado",
       "tribunal": "Corte de Apelaciones de Punta Arenas",
+      "rol_causa": "Rol 244-2026",
       "fecha_estado": "2026-11-02",
       "verificado_at": "2026-11-28",
       "publicado": false,
@@ -22,14 +24,37 @@
         {"url": "https://www.pjud.cl/prensa-y-comunicaciones/noticias-del-poder-judicial/149893", "emisor": "Poder Judicial",
          "tipo": "oficial", "titulo": "Corte de Apelaciones de Punta Arenas rechaza solicitud de desafuero de diputado",
          "fecha_publicacion": "2026-11-02", "respalda": "Rechazo del desafuero (confirmar nombre)"},
-        {"url": "https://www.itvpatagonia.com/noticias/policial-tribunales/02-11-2026/corte-de-apelaciones-de-punta-arenas-rechazo-desafuero-del-diputado-alejandro-riquelme/",
-         "emisor": "ITV Patagonia", "tipo": "prensa",
-         "titulo": "Corte de Apelaciones de Punta Arenas rechazó desafuero del diputado Alejandro Riquelme",
-         "fecha_publicacion": "2026-11-02", "respalda": "Identifica al diputado"}
+        {"url": "https://www.elpinguino.com/tribunales/corte-de-apelaciones-de-punta-arenas-rechaza-desafuero-del-diputado-alejandro-riquelme-tras-querella-por-injurias/",
+         "emisor": "El Pingüino", "tipo": "prensa",
+         "titulo": "Corte de Apelaciones de Punta Arenas rechaza desafuero del diputado Alejandro Riquelme tras querella por injurias",
+         "fecha_publicacion": "2026-11-02", "respalda": "Identifica al diputado, rol, delito y votación unánime"}
       ],
       "eventos": [
         {"fecha": "2026-11-02", "estado": "desafuero_rechazado",
-         "descripcion": "La Corte de Apelaciones de Punta Arenas rechaza la solicitud de desafuero.", "fuente": 0}
+         "descripcion": "El pleno de la Corte de Apelaciones de Punta Arenas rechaza el desafuero por unanimidad.", "fuente": 0}
+      ]
+    },
+    {
+      "clave": "querella-garantia-punta-arenas-2026",
+      "ambito": "penal",
+      "titulo": "Querella criminal admitida a trámite en el Juzgado de Garantía de Punta Arenas",
+      "resumen": "El Juzgado de Garantía de Punta Arenas declaró admisible una querella criminal contra el diputado y otra persona, y remitió los antecedentes al Ministerio Público. Admitir una querella solo permite que se investigue: para formalizarlo o llevarlo a juicio haría falta su desafuero.",
+      "rol_del_diputado": "querellado",
+      "estado": "denuncia_o_querella",
+      "tribunal": "Juzgado de Garantía de Punta Arenas",
+      "rol_causa": "RIT O-2011-2026 · RUC 2618017329-2",
+      "fecha_estado": "2026-06-12",
+      "verificado_at": "2026-11-28",
+      "publicado": false,
+      "fuentes": [
+        {"url": "https://zonazero.cl/2026/06/admisible-justicia-da-luz-verde-a-querella-criminal-contra-diputado-alejandro-riquelme/",
+         "emisor": "Zona Zero", "tipo": "prensa",
+         "titulo": "Admisible: Justicia da luz verde a querella criminal contra diputado Alejandro Riquelme",
+         "fecha_publicacion": "2026-06-12", "respalda": "Admisibilidad de la querella, RIT y RUC"}
+      ],
+      "eventos": [
+        {"fecha": "2026-06-12", "estado": "denuncia_o_querella",
+         "descripcion": "El Juzgado de Garantía declara admisible la querella y remite los antecedentes a la Fiscalía.", "fuente": 0}
       ]
     }
   ]
