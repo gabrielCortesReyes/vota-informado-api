@@ -168,3 +168,34 @@ def test_seguir_proyectos(api, escenario):
     assert api.get("/user/me/seguidos", headers=h).json()["con_novedades"] == 0
     assert api.delete(f"/proyectos/{BOLETIN}/seguir", headers=h).status_code == 204
     assert api.get("/user/me/seguidos", headers=h).json()["proyectos"] == []
+
+
+def test_representacion_del_distrito(api, escenario, monkeypatch):
+    h = escenario["vecina"]
+    r = api.get("/distritos/10/representacion").json()
+    assert r["proyectos"] == [] and r["minimo"] == opinion.MINIMO_RESULTADOS
+    api.put(f"/proyectos/{BOLETIN}/postura", json={"valor": "a_favor"}, headers=h)
+    # bajo el mínimo: aparece «en camino», sin porcentajes
+    r = api.get("/distritos/10/representacion").json()
+    assert r["proyectos"] == [] and r["en_camino"][0] == {"boletin": BOLETIN, "titulo": r["en_camino"][0]["titulo"], "respuestas": 1}
+    monkeypatch.setattr(opinion, "MINIMO_RESULTADOS", 1)
+    r = api.get("/distritos/10/representacion").json()
+    p = r["proyectos"][0]
+    assert p["boletin"] == BOLETIN and p["distrito"]["mayoria"] == "a_favor" and p["distrito"]["porcentaje_a_favor"] == 100.0
+    assert p["votacion_id"] == 77001 and p["diputados"]["a_favor"] == 1 and p["diputados"]["en_contra"] == 1
+    assert p["votaron_como_el_distrito"] is None  # empate entre los diputados
+    por = {d["diputado"]["external_id"]: d for d in r["diputados"]}
+    assert (por[990201]["coinciden"], por[990201]["comparados"], por[990201]["porcentaje"]) == (1, 1, 100.0)
+    assert por[990202]["porcentaje"] == 0.0
+    # otro distrito no ve las respuestas de este
+    assert api.get("/distritos/11/representacion").json()["proyectos"] == []
+    assert api.get("/distritos/99/representacion").status_code == 422
+
+
+def test_preguntas_rapidas(api, escenario):
+    h = escenario["vecina"]
+    r = api.get("/preguntas").json()
+    assert r[0]["boletin"] == BOLETIN and r[0]["fecha"] == "2026-10-01" and r[0]["resultado"] == "Aprobado"
+    assert [x["boletin"] for x in api.get("/preguntas", headers=h).json()] == [BOLETIN]
+    api.put(f"/proyectos/{BOLETIN}/postura", json={"valor": "no_se"}, headers=h)
+    assert api.get("/preguntas", headers=h).json() == []
