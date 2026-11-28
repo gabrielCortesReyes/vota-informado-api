@@ -2,8 +2,7 @@
   "diputado_id": 1636,
   "nombre": "Sebastián Videla",
   "_por_verificar": [
-    "Abrir la noticia oficial de pjud.cl (17-11-2025) y confirmar que se refiere a este diputado, el delito invocado, la fecha y el rol.",
-    "Confirmar si hubo recurso antes de fijar sentencia_firme."
+    "Confirmar si el rechazo quedó firme y cambiar sentencia_firme."
   ],
   "causas": [
     {
@@ -17,7 +16,7 @@
       "tribunal": "Corte de Apelaciones de Antofagasta",
       "fecha_estado": "2025-11-17",
       "verificado_at": "2026-11-28",
-      "publicado": false,
+      "publicado": true,
       "fuentes": [
         {
           "url": "https://www.pjud.cl/prensa-y-comunicaciones/noticias-del-poder-judicial/136338",
@@ -25,7 +24,7 @@
           "tipo": "oficial",
           "titulo": "Corte de Apelaciones de Antofagasta rechaza solicitud de desafuero de diputado",
           "fecha_publicacion": "2025-11-17",
-          "respalda": "Rechazo del desafuero (confirmar nombre)"
+          "respalda": "Rechazo unánime del desafuero (rol 726-2025), pedido por el ex seremi Eduardo König"
         },
         {
           "url": "https://www.diarioconstitucional.cl/2025/11/19/desafuero-contra-el-diputado-sebastian-videla-se-rechaza-por-corte-de-antofagasta/",
@@ -43,7 +42,9 @@
           "descripcion": "El pleno de la Corte de Apelaciones de Antofagasta rechaza el desafuero por unanimidad.",
           "fuente": 0
         }
-      ]
+      ],
+      "revisado_por": "Gabriel Cortes",
+      "sentencia_firme": false
     }
   ]
 }

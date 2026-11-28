@@ -2,9 +2,8 @@
   "diputado_id": 1599,
   "nombre": "Alejandro Riquelme",
   "_por_verificar": [
-    "Caso 1: abrir la noticia oficial de pjud.cl (rol 244-2026) y confirmar nombre, fecha y votación. Un rechazo de desafuero no es apelable según el criterio del Tribunal Constitucional (art. 418 CPP), pero eso se resuelve caso a caso: confirmar si hubo recurso antes de fijar sentencia_firme.",
-    "Caso 2: confirmar en la Consulta Unificada de Causas (RIT O-2011-2026, Juzgado de Garantía de Punta Arenas) el delito invocado y el estado. La nota no dice el delito en el texto; no escribirlo hasta verificarlo.",
-    "Confirmar si los dos casos son la misma causa: las notas dan roles y delitos distintos."
+    "Caso 2 (querella en Garantía de Punta Arenas) sin publicar: falta fuente oficial.",
+    "Confirmar si el rechazo del caso 1 quedó firme."
   ],
   "causas": [
     {
@@ -19,20 +18,35 @@
       "rol_causa": "Rol 244-2026",
       "fecha_estado": "2026-11-02",
       "verificado_at": "2026-11-28",
-      "publicado": false,
+      "publicado": true,
       "fuentes": [
-        {"url": "https://www.pjud.cl/prensa-y-comunicaciones/noticias-del-poder-judicial/149893", "emisor": "Poder Judicial",
-         "tipo": "oficial", "titulo": "Corte de Apelaciones de Punta Arenas rechaza solicitud de desafuero de diputado",
-         "fecha_publicacion": "2026-11-02", "respalda": "Rechazo del desafuero (confirmar nombre)"},
-        {"url": "https://www.elpinguino.com/tribunales/corte-de-apelaciones-de-punta-arenas-rechaza-desafuero-del-diputado-alejandro-riquelme-tras-querella-por-injurias/",
-         "emisor": "El Pingüino", "tipo": "prensa",
-         "titulo": "Corte de Apelaciones de Punta Arenas rechaza desafuero del diputado Alejandro Riquelme tras querella por injurias",
-         "fecha_publicacion": "2026-11-02", "respalda": "Identifica al diputado, rol, delito y votación unánime"}
+        {
+          "url": "https://www.pjud.cl/prensa-y-comunicaciones/noticias-del-poder-judicial/149893",
+          "emisor": "Poder Judicial",
+          "tipo": "oficial",
+          "titulo": "Corte de Apelaciones de Punta Arenas rechaza solicitud de desafuero de diputado",
+          "fecha_publicacion": "2026-11-02",
+          "respalda": "Rechazo unánime del desafuero (rol 244-2026) por injurias graves, pedido por un periodista de Magallanes"
+        },
+        {
+          "url": "https://www.elpinguino.com/tribunales/corte-de-apelaciones-de-punta-arenas-rechaza-desafuero-del-diputado-alejandro-riquelme-tras-querella-por-injurias/",
+          "emisor": "El Pingüino",
+          "tipo": "prensa",
+          "titulo": "Corte de Apelaciones de Punta Arenas rechaza desafuero del diputado Alejandro Riquelme tras querella por injurias",
+          "fecha_publicacion": "2026-11-02",
+          "respalda": "Identifica al diputado, rol, delito y votación unánime"
+        }
       ],
       "eventos": [
-        {"fecha": "2026-11-02", "estado": "desafuero_rechazado",
-         "descripcion": "El pleno de la Corte de Apelaciones de Punta Arenas rechaza el desafuero por unanimidad.", "fuente": 0}
-      ]
+        {
+          "fecha": "2026-11-02",
+          "estado": "desafuero_rechazado",
+          "descripcion": "El pleno de la Corte de Apelaciones de Punta Arenas rechaza el desafuero por unanimidad.",
+          "fuente": 0
+        }
+      ],
+      "revisado_por": "Gabriel Cortes",
+      "sentencia_firme": false
     },
     {
       "clave": "querella-garantia-punta-arenas-2026",
@@ -47,14 +61,22 @@
       "verificado_at": "2026-11-28",
       "publicado": false,
       "fuentes": [
-        {"url": "https://zonazero.cl/2026/06/admisible-justicia-da-luz-verde-a-querella-criminal-contra-diputado-alejandro-riquelme/",
-         "emisor": "Zona Zero", "tipo": "prensa",
-         "titulo": "Admisible: Justicia da luz verde a querella criminal contra diputado Alejandro Riquelme",
-         "fecha_publicacion": "2026-06-12", "respalda": "Admisibilidad de la querella, RIT y RUC"}
+        {
+          "url": "https://zonazero.cl/2026/06/admisible-justicia-da-luz-verde-a-querella-criminal-contra-diputado-alejandro-riquelme/",
+          "emisor": "Zona Zero",
+          "tipo": "prensa",
+          "titulo": "Admisible: Justicia da luz verde a querella criminal contra diputado Alejandro Riquelme",
+          "fecha_publicacion": "2026-06-12",
+          "respalda": "Admisibilidad de la querella, RIT y RUC"
+        }
       ],
       "eventos": [
-        {"fecha": "2026-06-12", "estado": "denuncia_o_querella",
-         "descripcion": "El Juzgado de Garantía declara admisible la querella y remite los antecedentes a la Fiscalía.", "fuente": 0}
+        {
+          "fecha": "2026-06-12",
+          "estado": "denuncia_o_querella",
+          "descripcion": "El Juzgado de Garantía declara admisible la querella y remite los antecedentes a la Fiscalía.",
+          "fuente": 0
+        }
       ]
     }
   ]

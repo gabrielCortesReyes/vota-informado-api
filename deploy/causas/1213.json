@@ -1,0 +1,50 @@
+{
+  "diputado_id": 1213,
+  "nombre": "Irací Hassler",
+  "_por_verificar": [
+    "Falta fuente oficial: buscar la resolución del 7° Juzgado de Garantía de Santiago (junio 2026) en la Consulta Unificada de Causas.",
+    "Las fuentes dicen que la misma materia fue sobreseída definitivamente en 2025 y confirmada por la Corte Suprema; confirmarlo y mencionarlo con el mismo peso.",
+    "La querella fue presentada por la Municipalidad de Santiago (alcalde Mario Desbordes); el mismo tribunal admitió la querella de Hassler contra Desbordes por denuncia calumniosa."
+  ],
+  "causas": [
+    {
+      "clave": "querella-sierra-bella-2026",
+      "ambito": "penal",
+      "titulo": "Querella de la Municipalidad de Santiago por presunto fraude al fisco (compra de Sierra Bella)",
+      "resumen": "El 7° Juzgado de Garantía de Santiago declaró admisible en junio de 2026 una querella de la Municipalidad de Santiago contra la diputada, exalcaldesa, por presunto fraude al fisco en la fallida compra de la exclínica Sierra Bella. Admitir una querella no significa que los hechos estén acreditados. La diputada sostiene que los mismos hechos ya fueron investigados y sobreseídos.",
+      "delitos_o_materia": "Presunto fraude al fisco",
+      "rol_del_diputado": "querellado",
+      "estado": "denuncia_o_querella",
+      "tribunal": "7° Juzgado de Garantía de Santiago",
+      "fecha_inicio": "2026-06-04",
+      "fecha_estado": "2026-06-04",
+      "verificado_at": "2026-11-28",
+      "publicado": false,
+      "fuentes": [
+        {
+          "url": "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/06/04/declaran-admisible-querella-por-fraude-al-fisco-contra-hassler-por-fallida-compra-de-sierra-bella.shtml",
+          "emisor": "BioBioChile",
+          "tipo": "prensa",
+          "titulo": "Declaran admisible querella por fraude al fisco contra Hassler por fallida compra de Sierra Bella",
+          "fecha_publicacion": "2026-06-04",
+          "respalda": "Admisibilidad de la querella"
+        },
+        {
+          "url": "https://www.cnnchile.com/pais/hassler-tras-querella-por-sierra-bella-desbordes-busca-utilizar-la-justicia-para-generar-un-punto-politico-sobre-hechos-ya-investigados/",
+          "emisor": "CNN Chile",
+          "tipo": "prensa",
+          "titulo": "Hassler tras querella por Sierra Bella",
+          "fecha_publicacion": "2026-06-04",
+          "respalda": "Respuesta de la diputada y sobreseimiento previo"
+        }
+      ],
+      "eventos": [
+        {
+          "fecha": "2026-06-04",
+          "estado": "denuncia_o_querella",
+          "descripcion": "El 7° Juzgado de Garantía de Santiago declara admisible la querella."
+        }
+      ]
+    }
+  ]
+}

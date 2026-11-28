@@ -2,9 +2,7 @@
   "diputado_id": 1570,
   "nombre": "Jaime Mulet",
   "_por_verificar": [
-    "Buscar en pjud.cl o fiscaliadechile.cl la formalización (fecha exacta, 2022) y el fallo de la Corte de Copiapó; hoy solo hay prensa.",
-    "Confirmar el estado actual en la Consulta Unificada de Causas: si la Fiscalía cerró la investigación respecto de él, cambiar el estado.",
-    "La nota de Cooperativa (4-10-2022) no la leí completa; confirmar que dice lo que indica respalda."
+    "Revisar en la Consulta Unificada de Causas (RIT 6.553-2019, Juzgado de Garantía de Copiapó) si la investigación sigue abierta."
   ],
   "causas": [
     {
@@ -16,11 +14,27 @@
       "rol_del_diputado": "formalizado",
       "estado": "formalizado",
       "tribunal": "Corte de Apelaciones de Copiapó",
-      "fecha_inicio": "2022-10-04",
+      "fecha_inicio": "2022-10-06",
       "fecha_estado": "2023-07-18",
       "verificado_at": "2026-11-28",
-      "publicado": false,
+      "publicado": true,
       "fuentes": [
+        {
+          "url": "https://www.pjud.cl/prensa-y-comunicaciones/noticias-del-poder-judicial/79802",
+          "emisor": "Poder Judicial",
+          "tipo": "oficial",
+          "titulo": "Juzgado de Garantía de Copiapó fija en 2 meses el plazo de investigación contra diputado por cohecho",
+          "fecha_publicacion": "2022-10-06",
+          "respalda": "Formalización por cohecho pasivo el 6-10-2022 (causa rol 6.553-2019)"
+        },
+        {
+          "url": "https://www.pjud.cl/prensa-y-comunicaciones/noticias-del-poder-judicial/83992",
+          "emisor": "Poder Judicial",
+          "tipo": "oficial",
+          "titulo": "Corte de Apelaciones de Copiapó rechaza solicitud de desafuero de diputado",
+          "fecha_publicacion": "2022-12-09",
+          "respalda": "Rechazo del desafuero en fallo dividido (rol 411-2022)"
+        },
         {
           "url": "https://www.biobiochile.cl/noticias/nacional/chile/2022/12/09/rechazan-solicitud-de-desafuero-del-diputado-jaime-mulet-frvs-fiscalia-lo-formalizo-por-cohecho.shtml",
           "emisor": "BioBioChile",
@@ -65,7 +79,8 @@
           "descripcion": "El Tribunal Constitucional declara inaplicable la apelación contra el rechazo del desafuero.",
           "fuente": 2
         }
-      ]
+      ],
+      "revisado_por": "Gabriel Cortes"
     }
   ]
 }

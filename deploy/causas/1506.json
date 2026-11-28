@@ -2,8 +2,7 @@
   "diputado_id": 1506,
   "nombre": "Sergio Bobadilla",
   "_por_verificar": [
-    "Buscar la noticia oficial de la Corte Suprema (3-11-2025) en pjud.cl y agregarla como fuente; hoy el fallo final solo está respaldado por prensa.",
-    "Confirmar la fecha exacta del fallo de Valparaíso (pjud.cl lo publica el 4-9-2025; CNN Chile dice 9 de septiembre)."
+    "El fallo final de la Corte Suprema solo tiene respaldo de prensa; la fuente oficial es el fallo de Valparaíso (rol 883-2025, 4-9-2025)."
   ],
   "causas": [
     {
@@ -19,7 +18,7 @@
       "fecha_inicio": "2025-09-04",
       "fecha_estado": "2025-11-03",
       "verificado_at": "2026-11-28",
-      "publicado": false,
+      "publicado": true,
       "fuentes": [
         {
           "url": "https://www.pjud.cl/prensa-y-comunicaciones/noticias-del-poder-judicial/131803",
@@ -44,6 +43,14 @@
           "titulo": "Diputado Sergio Bobadilla no será desaforado: Suprema cierra proceso penal por injurias a periodista",
           "fecha_publicacion": "2025-11-03",
           "respalda": "Fallo de la Corte Suprema"
+        },
+        {
+          "url": "https://www.pauta.cl/actualidad/2025/11/03/corte-suprema-rechaza-solicitud-de-desafuero-del-diputado-sergio-bobadilla-udi.html",
+          "emisor": "Pauta",
+          "tipo": "prensa",
+          "titulo": "Corte Suprema rechaza solicitud de desafuero del diputado Sergio Bobadilla (UDI)",
+          "fecha_publicacion": "2025-11-03",
+          "respalda": "Fallo de la Corte Suprema (8 votos contra 5)"
         }
       ],
       "eventos": [
@@ -59,7 +66,8 @@
           "descripcion": "La Corte Suprema acoge la apelación del diputado y rechaza el desafuero por 8 votos contra 5.",
           "fuente": 1
         }
-      ]
+      ],
+      "revisado_por": "Gabriel Cortes"
     }
   ]
 }
