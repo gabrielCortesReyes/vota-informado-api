@@ -3,7 +3,7 @@ from datetime import date, datetime, timezone
 from typing import Literal, Optional
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Path, Query, Request, Response
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy import func
 from sqlalchemy.orm import Session, joinedload
 
@@ -219,13 +219,19 @@ def moderar(comment_id: int, body: Moderation, db: Session = Depends(get_db)):
 
 class ComentarioEnRevision(BaseModel):
     id: int
-    parliamentarian_id: int
-    parlamentario: str
+    parliamentarian_id: Optional[int] = None
+    parlamentario: str = Field(description="Sobre qué es: el parlamentario, «Boletín …» o «Votación …»")
     autor: str
     autor_id: int
     text: str
     created_at: datetime
     ediciones: list[str] = []  # textos anteriores, del más antiguo al más nuevo
+
+
+def _sobre(c: Comment) -> str:
+    if c.parliamentarian:
+        return c.parliamentarian.full_name
+    return f"Boletín {c.boletin}" if c.boletin else f"Votación {c.votacion_id}"
 
 
 @router.get("/comentarios/en-revision", response_model=list[ComentarioEnRevision],
@@ -238,7 +244,7 @@ def en_revision(limit: int = Query(100, le=500), offset: int = 0, db: Session = 
     for e in (db.query(CommentEdit).filter(CommentEdit.comment_id.in_([c.id for c in rows]))
               .order_by(CommentEdit.edited_at, CommentEdit.id)):
         ediciones.setdefault(e.comment_id, []).append(e.previous_text)
-    return [ComentarioEnRevision(id=c.id, parliamentarian_id=c.parliamentarian_id, parlamentario=c.parliamentarian.full_name,
+    return [ComentarioEnRevision(id=c.id, parliamentarian_id=c.parliamentarian_id, parlamentario=_sobre(c),
                                  autor=c.user.display_name, autor_id=c.user_id, text=c.text, created_at=c.created_at,
                                  ediciones=ediciones.get(c.id, [])) for c in rows]
 

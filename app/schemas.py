@@ -177,7 +177,9 @@ class CommentIn(BaseModel):
 
 class CommentOut(BaseModel):
     id: int
-    parliamentarian_id: int
+    parliamentarian_id: Optional[int] = Field(None, description="Comentario sobre un parlamentario")
+    boletin: Optional[str] = Field(None, description="Comentario sobre un proyecto de ley")
+    votacion_id: Optional[int] = Field(None, description="Comentario sobre una votación de Sala")
     autor: str
     autor_id: int  # para bloquearlo: POST /usuarios/{autor_id}/bloquear
     es_mio: bool = False
