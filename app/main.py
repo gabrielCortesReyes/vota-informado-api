@@ -15,7 +15,7 @@ from slowapi.errors import RateLimitExceeded
 
 from app.camara import client
 from app.database import SessionLocal, init_db
-from app.routes import (admin, asistencia, auth, catalogos, comisiones, diputados, encuestas, gastos, legislativo, materias,
+from app.routes import (admin, asistencia, auth, catalogos, comisiones, compartir, diputados, encuestas, gastos, legislativo, materias,
                         moderacion, parlamentarios, patrimonio, ranking, sala, usuario)
 from app.security import admin_user, limiter
 
@@ -50,7 +50,7 @@ app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 for r in (materias, legislativo, diputados, sala, asistencia, catalogos, parlamentarios, comisiones, ranking, gastos, moderacion,
-          patrimonio, encuestas, auth, usuario, admin):
+          patrimonio, encuestas, auth, usuario, admin, compartir):
     app.include_router(r.router)
 
 
