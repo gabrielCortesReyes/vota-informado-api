@@ -3,8 +3,7 @@
   "nombre": "Sebastián Videla",
   "_por_verificar": [
     "Abrir la noticia oficial de pjud.cl (17-11-2025) y confirmar que se refiere a este diputado, el delito invocado, la fecha y el rol.",
-    "Confirmar si hubo recurso antes de fijar sentencia_firme.",
-    "Decidir si se muestra: el caso terminó en noviembre de 2025, antes del período actual (el diputado ya ejercía el cargo)."
+    "Confirmar si hubo recurso antes de fijar sentencia_firme."
   ],
   "causas": [
     {
@@ -20,17 +19,30 @@
       "verificado_at": "2026-11-28",
       "publicado": false,
       "fuentes": [
-        {"url": "https://www.pjud.cl/prensa-y-comunicaciones/noticias-del-poder-judicial/136338", "emisor": "Poder Judicial",
-         "tipo": "oficial", "titulo": "Corte de Apelaciones de Antofagasta rechaza solicitud de desafuero de diputado",
-         "fecha_publicacion": "2025-11-17", "respalda": "Rechazo del desafuero (confirmar nombre)"},
-        {"url": "https://www.diarioconstitucional.cl/2025/11/19/desafuero-contra-el-diputado-sebastian-videla-se-rechaza-por-corte-de-antofagasta/",
-         "emisor": "Diario Constitucional", "tipo": "prensa",
-         "titulo": "Desafuero contra el diputado Sebastián Videla se rechaza por Corte de Antofagasta",
-         "fecha_publicacion": "2025-11-19", "respalda": "Identifica al diputado, al solicitante y los fundamentos"}
+        {
+          "url": "https://www.pjud.cl/prensa-y-comunicaciones/noticias-del-poder-judicial/136338",
+          "emisor": "Poder Judicial",
+          "tipo": "oficial",
+          "titulo": "Corte de Apelaciones de Antofagasta rechaza solicitud de desafuero de diputado",
+          "fecha_publicacion": "2025-11-17",
+          "respalda": "Rechazo del desafuero (confirmar nombre)"
+        },
+        {
+          "url": "https://www.diarioconstitucional.cl/2025/11/19/desafuero-contra-el-diputado-sebastian-videla-se-rechaza-por-corte-de-antofagasta/",
+          "emisor": "Diario Constitucional",
+          "tipo": "prensa",
+          "titulo": "Desafuero contra el diputado Sebastián Videla se rechaza por Corte de Antofagasta",
+          "fecha_publicacion": "2025-11-19",
+          "respalda": "Identifica al diputado, al solicitante y los fundamentos"
+        }
       ],
       "eventos": [
-        {"fecha": "2025-11-17", "estado": "desafuero_rechazado",
-         "descripcion": "El pleno de la Corte de Apelaciones de Antofagasta rechaza el desafuero por unanimidad.", "fuente": 0}
+        {
+          "fecha": "2025-11-17",
+          "estado": "desafuero_rechazado",
+          "descripcion": "El pleno de la Corte de Apelaciones de Antofagasta rechaza el desafuero por unanimidad.",
+          "fuente": 0
+        }
       ]
     }
   ]

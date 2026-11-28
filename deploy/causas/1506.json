@@ -3,8 +3,7 @@
   "nombre": "Sergio Bobadilla",
   "_por_verificar": [
     "Buscar la noticia oficial de la Corte Suprema (3-11-2025) en pjud.cl y agregarla como fuente; hoy el fallo final solo está respaldado por prensa.",
-    "Confirmar la fecha exacta del fallo de Valparaíso (pjud.cl lo publica el 4-9-2025; CNN Chile dice 9 de septiembre).",
-    "Decidir si se muestra: el caso terminó en noviembre de 2025, antes del período actual (el diputado ya ejercía el cargo)."
+    "Confirmar la fecha exacta del fallo de Valparaíso (pjud.cl lo publica el 4-9-2025; CNN Chile dice 9 de septiembre)."
   ],
   "causas": [
     {
@@ -22,23 +21,44 @@
       "verificado_at": "2026-11-28",
       "publicado": false,
       "fuentes": [
-        {"url": "https://www.pjud.cl/prensa-y-comunicaciones/noticias-del-poder-judicial/131803", "emisor": "Poder Judicial",
-         "tipo": "oficial",
-         "titulo": "Corte de Valparaíso acoge desafuero de diputado Sergio Bobadilla y ordena formación de causa por injurias graves con publicidad",
-         "fecha_publicacion": "2025-09-04", "respalda": "Desafuero acogido en primera instancia"},
-        {"url": "https://www.cnnchile.com/pais/corte-suprema-revoca-desafuero-de-diputado-sergio-bobadilla/",
-         "emisor": "CNN Chile", "tipo": "prensa", "titulo": "Corte Suprema revoca desafuero de diputado Sergio Bobadilla",
-         "fecha_publicacion": "2025-11-03", "respalda": "Fallo de la Corte Suprema, 8 votos contra 5"},
-        {"url": "https://www.biobiochile.cl/noticias/nacional/chile/2025/11/03/diputado-udi-sergio-bobadilla-no-sera-desaforado-suprema-cierra-proceso-penal-por-injurias.shtml",
-         "emisor": "BioBioChile", "tipo": "prensa",
-         "titulo": "Diputado Sergio Bobadilla no será desaforado: Suprema cierra proceso penal por injurias a periodista",
-         "fecha_publicacion": "2025-11-03", "respalda": "Fallo de la Corte Suprema"}
+        {
+          "url": "https://www.pjud.cl/prensa-y-comunicaciones/noticias-del-poder-judicial/131803",
+          "emisor": "Poder Judicial",
+          "tipo": "oficial",
+          "titulo": "Corte de Valparaíso acoge desafuero de diputado Sergio Bobadilla y ordena formación de causa por injurias graves con publicidad",
+          "fecha_publicacion": "2025-09-04",
+          "respalda": "Desafuero acogido en primera instancia"
+        },
+        {
+          "url": "https://www.cnnchile.com/pais/corte-suprema-revoca-desafuero-de-diputado-sergio-bobadilla/",
+          "emisor": "CNN Chile",
+          "tipo": "prensa",
+          "titulo": "Corte Suprema revoca desafuero de diputado Sergio Bobadilla",
+          "fecha_publicacion": "2025-11-03",
+          "respalda": "Fallo de la Corte Suprema, 8 votos contra 5"
+        },
+        {
+          "url": "https://www.biobiochile.cl/noticias/nacional/chile/2025/11/03/diputado-udi-sergio-bobadilla-no-sera-desaforado-suprema-cierra-proceso-penal-por-injurias.shtml",
+          "emisor": "BioBioChile",
+          "tipo": "prensa",
+          "titulo": "Diputado Sergio Bobadilla no será desaforado: Suprema cierra proceso penal por injurias a periodista",
+          "fecha_publicacion": "2025-11-03",
+          "respalda": "Fallo de la Corte Suprema"
+        }
       ],
       "eventos": [
-        {"fecha": "2025-09-04", "estado": "desafuero_aprobado",
-         "descripcion": "La Corte de Apelaciones de Valparaíso acoge el desafuero en fallo dividido y ordena formar causa.", "fuente": 0},
-        {"fecha": "2025-11-03", "estado": "desafuero_rechazado",
-         "descripcion": "La Corte Suprema acoge la apelación del diputado y rechaza el desafuero por 8 votos contra 5.", "fuente": 1}
+        {
+          "fecha": "2025-09-04",
+          "estado": "desafuero_aprobado",
+          "descripcion": "La Corte de Apelaciones de Valparaíso acoge el desafuero en fallo dividido y ordena formar causa.",
+          "fuente": 0
+        },
+        {
+          "fecha": "2025-11-03",
+          "estado": "desafuero_rechazado",
+          "descripcion": "La Corte Suprema acoge la apelación del diputado y rechaza el desafuero por 8 votos contra 5.",
+          "fuente": 1
+        }
       ]
     }
   ]
