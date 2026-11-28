@@ -1,0 +1,22 @@
+{
+  "en_una_frase": "Da un día de permiso laboral a quienes trabajan como vocales de mesa en elecciones y plebiscitos.",
+  "que_cambia": [
+    "Los vocales de mesa tendrán un día de permiso en su trabajo después de cumplir esa función."
+  ],
+  "a_quien_afecta": [
+    "A los vocales de mesa.",
+    "A sus empleadores."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Vocales en la elección de 2024",
+      "valor": "116.012"
+    },
+    {
+      "etiqueta": "Rechazado en general en la Cámara (21 abr 2025), 6 abstenciones",
+      "valor": "55 a 56"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17848&prmBOLETIN=17221-13",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2024"
+}

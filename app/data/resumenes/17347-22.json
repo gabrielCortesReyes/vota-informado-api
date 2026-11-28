@@ -1,0 +1,24 @@
+{
+  "en_una_frase": "Multa a excursionistas que, por imprudencia, deban ser rescatados por Carabineros, Socorro Andino o Bomberos.",
+  "que_cambia": [
+    "Quienes hagan excursiones deberán usar senderos autorizados, llevar vestuario y equipo adecuado, botiquín, agua y comunicación, y avisar en áreas protegidas.",
+    "Si incumplen y deben ser rescatados, el juzgado de policía local podrá multarlos con 1 a 10 UTM.",
+    "Si son menores de edad, responderán sus padres o adultos a cargo."
+  ],
+  "a_quien_afecta": [
+    "A excursionistas y senderistas.",
+    "A equipos de rescate."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Multa",
+      "valor": "1 a 10 UTM"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (2 jul 2025), 5 abstenciones",
+      "valor": "120 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17977&prmBOLETIN=17347-22",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2025"
+}

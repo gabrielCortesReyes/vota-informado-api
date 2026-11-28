@@ -1,0 +1,23 @@
+{
+  "en_una_frase": "Mejora el registro de mascotas: microchip obligatorio en un sistema único y plazos para inscribirlas.",
+  "que_cambia": [
+    "Perros y gatos se identificarán con un dispositivo interno permanente en un sistema único, salvo que un veterinario indique otro.",
+    "Deberán inscribirse en 15 días hábiles desde que el veterinario emite el comprobante.",
+    "Amplía la definición de mascota potencialmente peligrosa a ataques contra otros animales o especies nativas."
+  ],
+  "a_quien_afecta": [
+    "A dueños de perros y gatos, veterinarios y municipios."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Plazo para inscribir",
+      "valor": "15 días hábiles"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (10 jun 2025), 19 abstenciones",
+      "valor": "106 a 16"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17878&prmBOLETIN=17245-12",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2024"
+}

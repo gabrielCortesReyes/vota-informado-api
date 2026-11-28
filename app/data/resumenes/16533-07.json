@@ -1,0 +1,20 @@
+{
+  "en_una_frase": "Permite que la Fiscalía investigue de oficio delitos tributarios, sin esperar la denuncia o querella del SII.",
+  "que_cambia": [
+    "Hoy las investigaciones por delitos tributarios solo pueden iniciarse por denuncia o querella del SII.",
+    "Con el cambio, la Fiscalía también podrá iniciarlas por su cuenta.",
+    "El SII podrá pedir los antecedentes al fiscal para decidir si presenta querella."
+  ],
+  "a_quien_afecta": [
+    "A la Fiscalía y el SII.",
+    "A contribuyentes investigados por delitos tributarios."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Aprobado en general en la Cámara (14 abr 2025), 29 abstenciones",
+      "valor": "93 a 3"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17101&prmBOLETIN=16533-07",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2023"
+}

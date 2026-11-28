@@ -1,0 +1,19 @@
+{
+  "en_una_frase": "Impide que los deudores de pensión de alimentos ganen fondos de investigación de la ANID.",
+  "que_cambia": [
+    "Quienes estén inscritos en el Registro Nacional de Deudores de Pensiones de Alimentos no podrán adjudicarse programas ni instrumentos de la ANID.",
+    "La ANID deberá consultar el registro al momento de adjudicar."
+  ],
+  "a_quien_afecta": [
+    "A investigadores deudores de pensiones.",
+    "A niños que deben recibir esas pensiones."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Rechazado en general en la Cámara (21 abr 2025), 57 abstenciones",
+      "valor": "24 a 39"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17362&prmBOLETIN=16762-34",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2024"
+}
