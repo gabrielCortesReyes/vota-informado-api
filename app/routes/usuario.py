@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.distritos import diputados_del_distrito, distrito_de_comuna, ultima_votacion_id, votos_del_distrito
-from app.models import (Comment, CommentReport, Parliamentarian, Rating, SurveyAnswer, User, UserBlock, UserCredentials,
+from app.models import (Comment, CommentEdit, CommentReport, Parliamentarian, Rating, SurveyAnswer, User, UserBlock, UserCredentials,
                         UserMateria, UserPreferences)
 from app.schemas import DeleteAccountIn, MiDistritoOut, UserPreferencesSchema, UserSchema
 from app.security import current_user, pwd_context
@@ -29,6 +29,8 @@ async def aplicar_preferencias(db: Session, prefs: UserPreferences, cambios: dic
         cambios["district_vote"] = "diputado"
     for key, value in cambios.items():
         setattr(prefs, key, value)
+    if "commune_id" in cambios or (prefs.commune_id and not prefs.district):
+        prefs.district = await _distrito_seguro(prefs.commune_id)
     if prefs.district_vote != "diputado":
         prefs.voted_parliamentarian_id = None
         return
@@ -38,11 +40,23 @@ async def aplicar_preferencias(db: Session, prefs: UserPreferences, cambios: dic
     dip = db.get(Parliamentarian, prefs.voted_parliamentarian_id)
     if not dip or dip.chamber != "diputado":
         raise HTTPException(status_code=422, detail="El diputado elegido no existe")
-    distrito = await _distrito_seguro(prefs.commune_id)
+    distrito = prefs.district
     if distrito and dip.district and dip.district != str(distrito):
         if toca_voto:
             raise HTTPException(status_code=422, detail=f"{dip.full_name} no es diputado del distrito {distrito}")
         prefs.district_vote, prefs.voted_parliamentarian_id = None, None  # cambió de comuna: se borra
+
+
+async def completar_distritos(db: Session) -> int:
+    """Llena el distrito de las preferencias con comuna y sin distrito (cuentas anteriores a la columna)."""
+    pendientes = db.query(UserPreferences).filter(UserPreferences.commune_id.isnot(None),
+                                                  UserPreferences.district.is_(None)).all()
+    n = 0
+    for prefs in pendientes:
+        prefs.district = await _distrito_seguro(prefs.commune_id)
+        n += prefs.district is not None
+    db.commit()
+    return n
 
 
 @router.get("/me", response_model=UserSchema)
@@ -66,6 +80,7 @@ def borrar_usuario(db: Session, user_id: int) -> None:
     mis_comentarios = db.query(Comment.id).filter(Comment.user_id == user_id)
     db.query(CommentReport).filter((CommentReport.reporter_id == user_id)
                                    | CommentReport.comment_id.in_(mis_comentarios)).delete(synchronize_session=False)
+    db.query(CommentEdit).filter(CommentEdit.comment_id.in_(mis_comentarios)).delete(synchronize_session=False)
     db.query(UserBlock).filter((UserBlock.blocker_id == user_id)
                                | (UserBlock.blocked_id == user_id)).delete(synchronize_session=False)
     for modelo in (Comment, Rating, SurveyAnswer, UserMateria, UserPreferences, UserCredentials):

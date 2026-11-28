@@ -1,4 +1,6 @@
 """(Corre después de test_participacion.) Rankings de notas y comentarios, y límite de comentarios por día."""
+from datetime import datetime, timedelta
+
 from app.database import SessionLocal
 from app.models import Comment, Parliamentarian, Rating, User
 from app.routes import parlamentarios
@@ -45,20 +47,24 @@ def test_ranking_calificaciones(api):
             db.add(Rating(user_id=u, parliamentarian_id=luis, score=5))
         db.add(Rating(user_id=usuarios[0], parliamentarian_id=juan, score=5))
         db.commit()
+        # recién creadas: sus notas aún no cuentan en el ranking
+        assert api.get("/ranking/calificaciones").json()["items"] == []
+        db.query(User).filter(User.id.in_(usuarios)).update(
+            {"created_at": datetime.utcnow() - timedelta(days=2)}, synchronize_session=False)
+        db.commit()
     finally:
         db.close()
 
-    # sin mínimo: entra todo diputado con al menos una nota, ordenado por promedio, desde la posición 1
+    # sin mínimo: entra todo diputado con al menos una nota, ordenado por nota ajustada (bayesiana)
     r = api.get("/ranking/calificaciones").json()
-    assert [(i["posicion"], i["parlamentario"]["external_id"], i["promedio"], i["cantidad"]) for i in r["items"]] == [
-        (1, 1010, 5.0, 2), (2, 1009, 4.5, 12), (3, 1011, 2.0, 12)]
+    assert [(i["posicion"], i["parlamentario"]["external_id"], i["promedio"], i["cantidad"], i["nota_ajustada"])
+            for i in r["items"]] == [(1, 1009, 4.5, 12, 4.17), (2, 1010, 5.0, 2, 3.85), (3, 1011, 2.0, 12, 2.41)]
     assert r["promedio_general"] == 3.38  # solo diputados
-    # campos que ya leía la app publicada
-    assert r["minimo_calificaciones"] == 1 and r["items"][0]["nota_ajustada"] == 5.0
+    assert r["minimo_calificaciones"] == 1  # campo que ya leía la app publicada
     assert api.get("/ranking/calificaciones", params={"camara": "senador"}).json()["items"] == []
     assert len(api.get("/ranking/calificaciones", params={"camara": "diputado", "limit": 5}).json()["items"]) == 3
     asc = api.get("/ranking/calificaciones", params={"orden": "asc"}).json()["items"]
-    assert [(i["posicion"], i["parlamentario"]["external_id"]) for i in asc] == [(1, 1011), (2, 1009), (3, 1010)]
+    assert [(i["posicion"], i["parlamentario"]["external_id"]) for i in asc] == [(1, 1011), (2, 1010), (3, 1009)]
 
 
 def test_ranking_comentarios(api):

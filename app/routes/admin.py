@@ -8,7 +8,7 @@ from sqlalchemy import func
 from sqlalchemy.orm import Session, joinedload
 
 from app.database import SessionLocal, get_db
-from app.models import Comment, CommentReport, GastoParlamentario, Parliamentarian, Party, ProyectoResumen, Survey
+from app.models import Comment, CommentEdit, CommentReport, GastoParlamentario, Parliamentarian, Party, ProyectoResumen, Survey
 from app.routes.encuestas import crear_encuesta
 from app.schemas import CommentReportOut, PartyLogoIn, PartyOut, ReportDecisionIn, SurveyIn, SurveyOut
 from app.security import admin_user
@@ -212,8 +212,35 @@ def moderar(comment_id: int, body: Moderation, db: Session = Depends(get_db)):
     if not c:
         raise HTTPException(status_code=404, detail="Comentario no encontrado")
     c.hidden = body.hidden
+    c.en_revision = False  # aprobado (hidden=false) o rechazado (hidden=true): sale de revisión
     db.commit()
     return {"id": c.id, "hidden": c.hidden}
+
+
+class ComentarioEnRevision(BaseModel):
+    id: int
+    parliamentarian_id: int
+    parlamentario: str
+    autor: str
+    autor_id: int
+    text: str
+    created_at: datetime
+    ediciones: list[str] = []  # textos anteriores, del más antiguo al más nuevo
+
+
+@router.get("/comentarios/en-revision", response_model=list[ComentarioEnRevision],
+            summary="Comentarios retenidos por el filtro (insultos): aprobar o rechazar con PATCH /admin/comentarios/{id}")
+def en_revision(limit: int = Query(100, le=500), offset: int = 0, db: Session = Depends(get_db)):
+    rows = (db.query(Comment).options(joinedload(Comment.user), joinedload(Comment.parliamentarian))
+            .filter(Comment.en_revision.is_(True), Comment.deleted_at.is_(None))
+            .order_by(Comment.created_at, Comment.id).offset(offset).limit(limit).all())
+    ediciones: dict[int, list[str]] = {}
+    for e in (db.query(CommentEdit).filter(CommentEdit.comment_id.in_([c.id for c in rows]))
+              .order_by(CommentEdit.edited_at, CommentEdit.id)):
+        ediciones.setdefault(e.comment_id, []).append(e.previous_text)
+    return [ComentarioEnRevision(id=c.id, parliamentarian_id=c.parliamentarian_id, parlamentario=c.parliamentarian.full_name,
+                                 autor=c.user.display_name, autor_id=c.user_id, text=c.text, created_at=c.created_at,
+                                 ediciones=ediciones.get(c.id, [])) for c in rows]
 
 
 @router.delete("/comentarios/{comment_id}", status_code=204, summary="Eliminar un comentario (moderación)")
