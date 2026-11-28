@@ -12,12 +12,14 @@ from app.database import get_db
 from app.routes.causas import conteo as conteo_causas
 from app.distritos import diputados_del_distrito
 from app.filtro import dato_prohibido, requiere_revision
-from app.models import (Comment, CommentEdit, CommentReport, Parliamentarian, Party, Rating, User, UserBlock,
+from app.models import (Comment, CommentEdit, CommentReport, CommentUseful, Parliamentarian, Party, Rating, User, UserBlock,
                         UserPreferences)
 from app.schemas import (AsistenciaResumen, CommentIn, CommentOut, ParliamentarianDetail, ParliamentarianOut, PartyWithCount,
                          RatingIn, RatingOut, RatingSummary)
 from app.security import current_user, decode, get_active_user, limiter
 
+OrdenComentarios = Literal["recientes", "utiles"]
+RESPUESTAS_POR_COMENTARIO = 50
 COMENTARIOS_POR_DIA = 20  # por cuenta: frena el spam y la manipulación del ranking de comentarios
 
 router = APIRouter(tags=["Parlamentarios"])
@@ -138,7 +140,7 @@ def _comment_out(c: Comment, viewer: Optional[User]) -> CommentOut:
                       es_mio=bool(viewer and viewer.id == c.user_id), text=c.text,
                       created_at=c.created_at, updated_at=c.updated_at,
                       del_distrito=bool(distrito and prefs and prefs.district == distrito),
-                      en_revision=bool(c.en_revision))
+                      en_revision=bool(c.en_revision), parent_id=c.parent_id)
 
 
 def _filtrar(texto: str) -> bool:
@@ -150,24 +152,65 @@ def _filtrar(texto: str) -> bool:
 
 @router.get("/parlamentarios/{parl_id}/comentarios", response_model=list[CommentOut], tags=["Comentarios"])
 def ver_comentarios(parl_id: int, limit: int = Query(50, le=200), offset: int = 0,
+                    orden: OrdenComentarios = "recientes",
                     db: Session = Depends(get_db), viewer: Optional[User] = Depends(_optional_user)):
     _get(db, parl_id)
-    return listar_comentarios(db, Comment.parliamentarian_id == parl_id, viewer, limit, offset)
+    return listar_comentarios(db, Comment.parliamentarian_id == parl_id, viewer, limit, offset, orden)
 
 
-def listar_comentarios(db: Session, sobre, viewer: Optional[User], limit: int, offset: int) -> list[CommentOut]:
-    """Comentarios visibles de un tema (`sobre` = filtro de SQLAlchemy), los más nuevos primero."""
+
+
+def _visibles(db: Session, viewer: Optional[User]):
+    """Comentarios que puede ver quien consulta: no borrados ni ocultos (salvo los suyos en revisión)
+    y sin los de quienes bloqueó."""
     visible = Comment.hidden.is_(False)
-    if viewer:  # su autor ve sus comentarios en revisión
+    if viewer:
         visible = or_(visible, (Comment.user_id == viewer.id) & Comment.en_revision.is_(True))
     query = (db.query(Comment).options(joinedload(Comment.user).joinedload(User.preferences),
                                        joinedload(Comment.parliamentarian))
-             .filter(sobre, Comment.deleted_at.is_(None), visible))
-    if viewer:  # sin los comentarios de quienes bloqueó
+             .filter(Comment.deleted_at.is_(None), visible))
+    if viewer:
         bloqueados = db.query(UserBlock.blocked_id).filter(UserBlock.blocker_id == viewer.id)
         query = query.filter(Comment.user_id.not_in(bloqueados))
-    rows = query.order_by(Comment.created_at.desc(), Comment.id.desc()).offset(offset).limit(limit).all()
-    return [_comment_out(c, viewer) for c in rows]
+    return query
+
+
+def listar_comentarios(db: Session, sobre, viewer: Optional[User], limit: int, offset: int,
+                       orden: OrdenComentarios = "recientes") -> list[CommentOut]:
+    """Comentarios visibles de un tema (`sobre` = filtro de SQLAlchemy), con sus respuestas y «me sirve»."""
+    utiles = (db.query(CommentUseful.comment_id, func.count().label("n"))
+              .group_by(CommentUseful.comment_id).subquery())
+    query = (_visibles(db, viewer).filter(sobre, Comment.parent_id.is_(None))
+             .outerjoin(utiles, utiles.c.comment_id == Comment.id))
+    if orden == "utiles":
+        query = query.order_by(func.coalesce(utiles.c.n, 0).desc(), Comment.created_at.desc(), Comment.id.desc())
+    else:
+        query = query.order_by(Comment.created_at.desc(), Comment.id.desc())
+    rows = query.offset(offset).limit(limit).all()
+    respuestas: dict[int, list[Comment]] = {}
+    if rows:
+        for r in (_visibles(db, viewer).filter(Comment.parent_id.in_([c.id for c in rows]))
+                  .order_by(Comment.created_at, Comment.id)):
+            lista = respuestas.setdefault(r.parent_id, [])
+            if len(lista) < RESPUESTAS_POR_COMENTARIO:
+                lista.append(r)
+    ids = [c.id for c in rows] + [r.id for l in respuestas.values() for r in l]
+    conteo = dict(db.query(CommentUseful.comment_id, func.count()).filter(CommentUseful.comment_id.in_(ids))
+                  .group_by(CommentUseful.comment_id).all()) if ids else {}
+    mios = {x for (x,) in db.query(CommentUseful.comment_id).filter(
+        CommentUseful.comment_id.in_(ids), CommentUseful.user_id == viewer.id)} if viewer and ids else set()
+
+    def out(c: Comment) -> CommentOut:
+        o = _comment_out(c, viewer)
+        o.utiles, o.me_sirve = conteo.get(c.id, 0), c.id in mios
+        return o
+
+    salida = []
+    for c in rows:
+        o = out(c)
+        o.respuestas = [out(r) for r in respuestas.get(c.id, [])]
+        salida.append(o)
+    return salida
 
 
 @router.post("/parlamentarios/{parl_id}/comentarios", response_model=CommentOut, status_code=201, tags=["Comentarios"])
@@ -226,6 +269,43 @@ def editar_comentario(comment_id: int, body: CommentIn, user: User = Depends(cur
 def borrar_comentario(comment_id: int, user: User = Depends(current_user), db: Session = Depends(get_db)):
     c = _own_comment(db, comment_id, user)
     c.deleted_at = datetime.now(timezone.utc)
+    db.commit()
+    return Response(status_code=204)
+
+
+@router.post("/comentarios/{comment_id}/respuestas", response_model=CommentOut, status_code=201, tags=["Comentarios"],
+             summary="Responder un comentario (un solo nivel: no se responde a una respuesta)")
+@limiter.limit("10/minute")
+def responder(comment_id: int, body: CommentIn, request: Request, user: User = Depends(current_user),
+              db: Session = Depends(get_db)):
+    padre = db.get(Comment, comment_id)
+    if not padre or padre.deleted_at is not None or (padre.hidden and padre.user_id != user.id):
+        raise HTTPException(status_code=404, detail="Comentario no encontrado")
+    if padre.parent_id is not None:
+        raise HTTPException(status_code=422, detail="Responde al comentario original, no a una respuesta")
+    if padre.hidden:
+        raise HTTPException(status_code=409, detail="Este comentario aún no está publicado")
+    return crear_comentario(db, user, body.text, parent_id=padre.id, parliamentarian_id=padre.parliamentarian_id,
+                            boletin=padre.boletin, votacion_id=padre.votacion_id)
+
+
+@router.put("/comentarios/{comment_id}/util", status_code=204, tags=["Comentarios"], summary="Marcar «me sirve»")
+@limiter.limit("60/minute")
+def marcar_util(comment_id: int, request: Request, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    c = db.get(Comment, comment_id)
+    if not c or c.deleted_at is not None or c.hidden:
+        raise HTTPException(status_code=404, detail="Comentario no encontrado")
+    if c.user_id == user.id:
+        raise HTTPException(status_code=422, detail="No puedes marcar tu propio comentario")
+    if not db.query(CommentUseful).filter_by(comment_id=c.id, user_id=user.id).first():
+        db.add(CommentUseful(comment_id=c.id, user_id=user.id))
+        db.commit()
+    return Response(status_code=204)
+
+
+@router.delete("/comentarios/{comment_id}/util", status_code=204, tags=["Comentarios"], summary="Quitar «me sirve»")
+def quitar_util(comment_id: int, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    db.query(CommentUseful).filter_by(comment_id=comment_id, user_id=user.id).delete()
     db.commit()
     return Response(status_code=204)
 

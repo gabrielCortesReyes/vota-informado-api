@@ -2,11 +2,12 @@
 from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Response
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.distritos import diputados_del_distrito, distrito_de_comuna, ultima_votacion_id, votos_del_distrito
-from app.models import (Comment, CommentEdit, CommentReport, Parliamentarian, Postura, Rating, SurveyAnswer, User, UserBlock, UserCredentials,
+from app.models import (Comment, CommentEdit, CommentReport, CommentUseful, Parliamentarian, Postura, Rating, SurveyAnswer, User, UserBlock, UserCredentials,
                         UserMateria, UserPreferences)
 from app.schemas import DeleteAccountIn, MiDistritoOut, UserPreferencesSchema, UserSchema
 from app.security import current_user, pwd_context
@@ -81,6 +82,11 @@ def borrar_usuario(db: Session, user_id: int) -> None:
     db.query(CommentReport).filter((CommentReport.reporter_id == user_id)
                                    | CommentReport.comment_id.in_(mis_comentarios)).delete(synchronize_session=False)
     db.query(CommentEdit).filter(CommentEdit.comment_id.in_(mis_comentarios)).delete(synchronize_session=False)
+    db.query(CommentUseful).filter((CommentUseful.user_id == user_id)
+                                   | CommentUseful.comment_id.in_(mis_comentarios)).delete(synchronize_session=False)
+    # las respuestas de otros a sus comentarios quedan sin contexto: se marcan borradas
+    db.query(Comment).filter(Comment.parent_id.in_(mis_comentarios), Comment.user_id != user_id).update(
+        {"deleted_at": func.now()}, synchronize_session=False)
     db.query(UserBlock).filter((UserBlock.blocker_id == user_id)
                                | (UserBlock.blocked_id == user_id)).delete(synchronize_session=False)
     for modelo in (Comment, Postura, Rating, SurveyAnswer, UserMateria, UserPreferences, UserCredentials):

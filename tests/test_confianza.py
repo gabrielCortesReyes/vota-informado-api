@@ -111,3 +111,30 @@ def test_filtro_sin_falsos_positivos():
     for texto in ("El boletín 12345-07 es bueno", "En 2025 votó 1234 veces", "Una disputa legítima",
                   "Debería asistir más a la comisión de Hacienda"):
         assert dato_prohibido(texto) is None and not requiere_revision(texto), texto
+
+
+def test_respuestas_y_me_sirve(api, escenario):
+    pid, u = escenario
+    c = api.post(f"/parlamentarios/{pid}/comentarios", json={"text": "Faltó a la comisión"}, headers=u["vecina"]).json()
+    otro = api.post(f"/parlamentarios/{pid}/comentarios", json={"text": "Votó bien"}, headers=u["vecina"]).json()
+    r = api.post(f"/comentarios/{c['id']}/respuestas", json={"text": "Tenía licencia"}, headers=u["lejana"])
+    assert r.status_code == 201 and r.json()["parent_id"] == c["id"] and r.json()["parliamentarian_id"] == pid
+    # un solo nivel, y el filtro también aplica a las respuestas
+    assert api.post(f"/comentarios/{r.json()['id']}/respuestas", json={"text": "Ok"}, headers=u["vecina"]).status_code == 422
+    assert api.post(f"/comentarios/{c['id']}/respuestas", json={"text": "ver www.x.cl"}, headers=u["lejana"]).status_code == 422
+
+    # «me sirve»: no el propio, una por persona
+    assert api.put(f"/comentarios/{c['id']}/util", headers=u["vecina"]).status_code == 422
+    assert api.put(f"/comentarios/{c['id']}/util", headers=u["lejana"]).status_code == 204
+    assert api.put(f"/comentarios/{c['id']}/util", headers=u["lejana"]).status_code == 204
+    api.put(f"/comentarios/{c['id']}/util", headers=u["admin"])
+
+    lista = api.get(f"/parlamentarios/{pid}/comentarios", params={"orden": "utiles"}, headers=u["lejana"]).json()
+    assert [x["id"] for x in lista] == [c["id"], otro["id"]]  # las respuestas no van sueltas
+    assert lista[0]["utiles"] == 2 and lista[0]["me_sirve"] and not lista[1]["me_sirve"]
+    assert [x["text"] for x in lista[0]["respuestas"]] == ["Tenía licencia"]
+    recientes = api.get(f"/parlamentarios/{pid}/comentarios").json()
+    assert [x["id"] for x in recientes] == [otro["id"], c["id"]]
+
+    assert api.delete(f"/comentarios/{c['id']}/util", headers=u["lejana"]).status_code == 204
+    assert api.get(f"/parlamentarios/{pid}/comentarios").json()[1]["utiles"] == 1
