@@ -1,5 +1,5 @@
 {
-  "diputado_id": 1498,
+  "diputado_id": 1189,
   "nombre": "Jaime Bassa",
   "_por_verificar": [
     "Falta una fuente oficial (Poder Judicial: noticia o causa en la Consulta Unificada) que confirme que la solicitud está en trámite, y su ROL.",
@@ -19,14 +19,22 @@
       "verificado_at": "2026-11-28",
       "publicado": false,
       "fuentes": [
-        {"url": "https://www.diarioconstitucional.cl/judicial/javier-macaya-solicita-desafuero-del-diputado-jaime-bassa-por-acusaciones-sobre-uso-de-bots",
-         "emisor": "Diario Constitucional", "tipo": "prensa",
-         "titulo": "Javier Macaya solicita desafuero del diputado Jaime Bassa por acusaciones sobre uso de bots electorales",
-         "fecha_publicacion": "2026-11-24", "respalda": "Solicitud de desafuero, hechos y delito invocado"}
+        {
+          "url": "https://www.diarioconstitucional.cl/judicial/javier-macaya-solicita-desafuero-del-diputado-jaime-bassa-por-acusaciones-sobre-uso-de-bots",
+          "emisor": "Diario Constitucional",
+          "tipo": "prensa",
+          "titulo": "Javier Macaya solicita desafuero del diputado Jaime Bassa por acusaciones sobre uso de bots electorales",
+          "fecha_publicacion": "2026-11-24",
+          "respalda": "Solicitud de desafuero, hechos y delito invocado"
+        }
       ],
       "eventos": [
-        {"fecha": "2026-11-24", "estado": "desafuero_solicitado",
-         "descripcion": "El senador Javier Macaya solicita el desafuero ante la Corte de Apelaciones de Valparaíso.", "fuente": 0}
+        {
+          "fecha": "2026-11-24",
+          "estado": "desafuero_solicitado",
+          "descripcion": "El senador Javier Macaya solicita el desafuero ante la Corte de Apelaciones de Valparaíso.",
+          "fuente": 0
+        }
       ]
     }
   ]

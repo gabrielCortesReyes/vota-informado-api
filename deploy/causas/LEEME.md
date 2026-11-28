@@ -1,6 +1,6 @@
 # Causas judiciales: archivos para revisar y subir
 
-Un archivo por diputado: `<Id Cámara>.json` (el `diputado_id` de la Cámara, no el id de la base).
+Un archivo por diputado: `<external_id>.json`, con el `external_id` de su ficha **vigente** (`GET /parlamentarios?q=<apellido>`, el registro con `current: true`). Ojo: la base también tiene registros antiguos del mismo diputado con otro Id (de autores de proyectos, nombre en mayúsculas); si se usa ese Id la causa queda en un registro que la app no muestra. `subir.py` lo revisa antes de subir.
 Formato: esquema `CausasDiputadoIn` en `app/schemas.py`. Reglas en `docs/causas_judiciales_propuesta.md`.
 
 Todos los casos se escriben con `"publicado": false`. Para publicar uno:
