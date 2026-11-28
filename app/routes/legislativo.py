@@ -4,6 +4,7 @@ from datetime import date
 from fastapi import APIRouter, Depends, HTTPException, Path, Query
 from sqlalchemy.orm import Session
 
+from app.titulos import con_titulo, con_titulos
 from app.camara.client import consultar, consultar_o_404
 from app.database import get_db
 from app.distritos import votos_del_distrito
@@ -26,12 +27,12 @@ AnnoQuery = Query(None, ge=1990, le=2100, description="Año (por defecto, el act
 
 @router.get("/proyectos/mensajes", summary="Mensajes (proyectos del Ejecutivo) ingresados en un año")
 async def mensajes(anno: int | None = AnnoQuery):
-    return await consultar(WS, "retornarMensajesXAnno", prmAnno=_anno(anno))
+    return con_titulos(await consultar(WS, "retornarMensajesXAnno", prmAnno=_anno(anno)))
 
 
 @router.get("/proyectos/mociones", summary="Mociones (proyectos de parlamentarios) ingresadas en un año")
 async def mociones(anno: int | None = AnnoQuery):
-    return await consultar(WS, "retornarMocionesXAnno", prmAnno=_anno(anno))
+    return con_titulos(await consultar(WS, "retornarMocionesXAnno", prmAnno=_anno(anno)))
 
 
 @router.get("/proyectos/ley/{numero_ley}", summary="Proyectos asociados a un número de ley")
@@ -41,7 +42,7 @@ async def proyectos_por_numero_ley(numero_ley: str = Path(..., examples=["21000"
 
 @router.get("/proyectos/{boletin}", summary="Detalle de un proyecto de ley por número de boletín")
 async def proyecto(boletin: str = Path(..., examples=["11144-07"])):
-    return await consultar_o_404(WS, "retornarProyectoLey", "Proyecto no encontrado", prmNumeroBoletin=boletin)
+    return con_titulo(await consultar_o_404(WS, "retornarProyectoLey", "Proyecto no encontrado", prmNumeroBoletin=boletin))
 
 
 @router.get("/proyectos/{boletin}/votaciones",
@@ -49,7 +50,7 @@ async def proyecto(boletin: str = Path(..., examples=["11144-07"])):
                     "y el resultado corregido")
 async def votaciones_proyecto(boletin: str = Path(..., examples=["11144-07"])):
     data = await consultar_o_404(WS, "retornarVotacionesXProyectoLey", "Proyecto no encontrado", prmNumeroBoletin=boletin)
-    return sin_marcas(await enriquecer_proyecto(data))
+    return con_titulo(sin_marcas(await enriquecer_proyecto(data)))
 
 
 @router.get("/proyectos/{boletin}/documento", summary="Documento de ingreso del proyecto de ley")
