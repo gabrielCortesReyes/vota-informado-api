@@ -1,0 +1,25 @@
+{
+  "en_una_frase": "Cambia la ley de sociedades anónimas deportivas: más fiscalización, límites a la propiedad de un mismo dueño y la opción de que los hinchas tengan la mayoría del club.",
+  "que_cambia": [
+    "Todos los clubes que sean sociedades anónimas serán fiscalizados como sociedades abiertas por la CMF.",
+    "Nadie, ni sus familiares ni empresas relacionadas, podrá tener 20% o más de las acciones de un club, ni ser accionista de más de un club.",
+    "Los clubes podrán emitir o traspasar al menos el 51% de sus acciones a los socios de la corporación original, sin que ninguno tenga más de 3%.",
+    "Resume el texto original de 2016. El proyecto puede haber cambiado durante su tramitación."
+  ],
+  "a_quien_afecta": [
+    "A clubes de fútbol profesional, sus dueños y sus hinchas.",
+    "A la Comisión para el Mercado Financiero y al Ministerio del Deporte."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Propiedad máxima por accionista",
+      "valor": "menos de 20%"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (15 mar 2018)",
+      "valor": "132 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=11062&prmBOLETIN=10634-29",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2016"
+}

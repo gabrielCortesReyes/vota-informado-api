@@ -1,0 +1,20 @@
+{
+  "en_una_frase": "Prohíbe cobrar estacionamiento en clínicas y hospitales a pacientes y familiares durante urgencias, consultas, tratamientos u hospitalizaciones.",
+  "que_cambia": [
+    "Los prestadores de salud, públicos o privados, no podrán cobrar estacionamiento durante una urgencia, mientras dure.",
+    "Tampoco a pacientes o familiares mientras el paciente esté en consulta, tratamiento, hospitalización o controles indicados por el médico.",
+    "Cada centro deberá implementar un sistema de control en tres meses; si no, arriesga multas de 100 a 150 UTM."
+  ],
+  "a_quien_afecta": [
+    "A pacientes y familiares que van en auto a clínicas y hospitales.",
+    "A los prestadores de salud y empresas de estacionamiento."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Aprobado en general en la Cámara (28 ene 2026), 19 abstenciones",
+      "valor": "91 a 13"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18559&prmBOLETIN=17903-03",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2025"
+}

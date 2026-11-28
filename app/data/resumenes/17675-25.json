@@ -1,0 +1,24 @@
+{
+  "en_una_frase": "Refuerza la seguridad del Metro de Santiago: castiga interrumpir su funcionamiento y permite a sus guardias denunciar faltas.",
+  "que_cambia": [
+    "Interrumpir sin autorización la circulación o causar daños en estaciones, trenes o vías del Metro se castiga como el delito de interrupción del transporte.",
+    "Los guardias de Metro podrán constatar y denunciar al juzgado de policía local faltas como evadir el pasaje, el comercio ambulante, la mendicidad o bajar a las vías.",
+    "Solo Carabineros y los guardias de Metro podrán hacer esas denuncias."
+  ],
+  "a_quien_afecta": [
+    "A los usuarios del Metro de Santiago.",
+    "A vendedores ambulantes, evasores y a Metro S.A."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Viajes en Metro en 2024",
+      "valor": "640 millones"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (5 mar 2026), 1 abstención",
+      "valor": "119 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18319&prmBOLETIN=17675-25",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2025"
+}

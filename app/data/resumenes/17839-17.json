@@ -1,0 +1,28 @@
+{
+  "en_una_frase": "Da rango de ley al Plan Nacional de Búsqueda de las víctimas de desaparición forzada en dictadura, que hoy existe solo por decreto.",
+  "que_cambia": [
+    "El Plan Nacional de Búsqueda de Verdad y Justicia, creado por decreto en 2023, pasa a estar en una ley.",
+    "Su objetivo es esclarecer el destino de las víctimas de desaparición forzada entre 1973 y 1990 y garantizar el derecho a la verdad de sus familias.",
+    "Un reglamento definirá qué organismo lo ejecuta, las instancias de participación de familiares y los informes periódicos de avance."
+  ],
+  "a_quien_afecta": [
+    "A familiares de detenidos desaparecidos y organizaciones de derechos humanos.",
+    "Al Ministerio de Justicia y Derechos Humanos."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Víctimas calificadas de desaparición forzada",
+      "valor": "1.469"
+    },
+    {
+      "etiqueta": "Identificadas (a 2010)",
+      "valor": "307"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (3 mar 2026), 16 abstenciones",
+      "valor": "79 a 41"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18493&prmBOLETIN=17839-17",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2025"
+}

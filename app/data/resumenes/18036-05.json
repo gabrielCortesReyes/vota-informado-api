@@ -1,0 +1,25 @@
+{
+  "en_una_frase": "Reajusta los sueldos del sector público en 3,428% en total, en dos etapas, y entrega aguinaldos y otros beneficios.",
+  "que_cambia": [
+    "Los sueldos públicos suben 2% desde diciembre de 2025 y 1,4% más desde junio de 2026.",
+    "El reajuste también alcanza a educadoras y asistentes de jardines infantiles financiados por la Junji y a asistentes de la educación pública.",
+    "Entrega aguinaldos y otros beneficios a los funcionarios.",
+    "Precisa cómo se calculan los sueldos que la ley vincula a los de ministros y subsecretarios."
+  ],
+  "a_quien_afecta": [
+    "A trabajadores del sector público.",
+    "Al Fisco, que financia el reajuste."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Reajuste total",
+      "valor": "3,428%"
+    },
+    {
+      "etiqueta": "Rechazado en general en la Cámara (14 ene 2026), 4 abstenciones",
+      "valor": "68 a 59"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18696&prmBOLETIN=18036-05",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2026"
+}

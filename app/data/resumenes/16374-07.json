@@ -1,0 +1,24 @@
+{
+  "en_una_frase": "Fortalece la Fiscalía con más fiscales y funcionarios y nuevas divisiones de análisis de datos y control de gestión.",
+  "que_cambia": [
+    "Aumenta gradualmente la planta del Ministerio Público: 87 fiscales adjuntos, 143 profesionales y otros cargos más.",
+    "Crea divisiones de análisis avanzado de datos y de planificación y control de gestión.",
+    "Los fiscales regionales podrán volver a ser fiscales adjuntos al terminar su período, en otra región."
+  ],
+  "a_quien_afecta": [
+    "A víctimas e imputados, por la capacidad de investigación de la Fiscalía.",
+    "A fiscales y funcionarios del Ministerio Público."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Nuevos fiscales adjuntos",
+      "valor": "87"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (16 dic 2025)",
+      "valor": "137 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=16933&prmBOLETIN=16374-07",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2023"
+}

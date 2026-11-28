@@ -1,0 +1,25 @@
+{
+  "en_una_frase": "Ordena al Servicio Médico Legal identificar, sin esperar orden judicial, los restos humanos que guarda, priorizando a víctimas de violaciones a los derechos humanos.",
+  "que_cambia": [
+    "El Servicio Médico Legal hará exámenes para identificar los restos bajo su custodia aunque no haya orden judicial.",
+    "Dará prioridad a los casos de detenidos desaparecidos y ejecutados políticos.",
+    "Enviará informes cada seis meses a las comisiones de Derechos Humanos de la Cámara y el Senado.",
+    "El proceso no podrá durar más de dos años."
+  ],
+  "a_quien_afecta": [
+    "A familiares de detenidos desaparecidos y ejecutados políticos.",
+    "Al Servicio Médico Legal."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Plazo máximo",
+      "valor": "2 años"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (30 sep 2025), 4 abstenciones",
+      "valor": "71 a 62"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17713&prmBOLETIN=17095-17",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2024"
+}
