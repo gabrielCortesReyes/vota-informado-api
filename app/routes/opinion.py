@@ -21,7 +21,7 @@ from app.camara.client import consultar, consultar_o_404
 from app.database import get_db
 from app.distritos import diputados_del_distrito
 from app.models import Comment, Postura, User, UserPreferences
-from app.routes.parlamentarios import _optional_user, crear_comentario, listar_comentarios
+from app.routes.parlamentarios import OrdenComentarios, _optional_user, crear_comentario, listar_comentarios
 from app.schemas import CommentIn, CommentOut, ParliamentarianOut
 from app.security import current_user, limiter
 
@@ -147,8 +147,9 @@ def resultados_postura(boletin: str, distrito: Optional[int] = Query(None, ge=1,
 
 @router.get("/proyectos/{boletin}/comentarios", response_model=list[CommentOut], tags=["Comentarios"])
 def comentarios_proyecto(boletin: str, limit: int = Query(50, le=200), offset: int = 0,
+                         orden: OrdenComentarios = "recientes",
                          db: Session = Depends(get_db), viewer: Optional[User] = Depends(_optional_user)):
-    return listar_comentarios(db, Comment.boletin == _boletin(boletin), viewer, limit, offset)
+    return listar_comentarios(db, Comment.boletin == _boletin(boletin), viewer, limit, offset, orden)
 
 
 @router.post("/proyectos/{boletin}/comentarios", response_model=CommentOut, status_code=201, tags=["Comentarios"])
@@ -162,8 +163,9 @@ async def comentar_proyecto(boletin: str, body: CommentIn, request: Request, use
 
 @router.get("/votaciones/{votacion_id}/comentarios", response_model=list[CommentOut], tags=["Comentarios"])
 def comentarios_votacion(votacion_id: int, limit: int = Query(50, le=200), offset: int = 0,
+                         orden: OrdenComentarios = "recientes",
                          db: Session = Depends(get_db), viewer: Optional[User] = Depends(_optional_user)):
-    return listar_comentarios(db, Comment.votacion_id == votacion_id, viewer, limit, offset)
+    return listar_comentarios(db, Comment.votacion_id == votacion_id, viewer, limit, offset, orden)
 
 
 @router.post("/votaciones/{votacion_id}/comentarios", response_model=CommentOut, status_code=201, tags=["Comentarios"])

@@ -257,6 +257,9 @@ class Comment(Base):
     parliamentarian_id = Column(Integer, ForeignKey("parliamentarians.id"), nullable=True, index=True)
     boletin = Column(String(20), nullable=True, index=True)
     votacion_id = Column(Integer, nullable=True, index=True)
+    # Respuesta a otro comentario (un solo nivel). Sin FK: si se borra la cuenta del autor original,
+    # las respuestas se marcan borradas en vez de bloquear el borrado.
+    parent_id = Column(Integer, nullable=True, index=True)
     text = Column(Text, nullable=False)
     hidden = Column(Boolean, nullable=False, default=False)  # moderado por un admin
     # El filtro previo lo retuvo (insultos): oculto para los demás hasta que un admin lo apruebe
@@ -280,6 +283,17 @@ class Postura(Base):
     valor = Column(String(10), nullable=False)  # a_favor | en_contra | no_se
     created_at = Column(TIMESTAMP, server_default=func.current_timestamp(), nullable=False)
     updated_at = Column(TIMESTAMP, nullable=True, onupdate=func.current_timestamp())
+
+
+class CommentUseful(Base):
+    """«Me sirve»: una por usuario y comentario."""
+    __tablename__ = "comment_useful"
+    __table_args__ = (UniqueConstraint("comment_id", "user_id"),)
+
+    id = Column(Integer, primary_key=True)
+    comment_id = Column(Integer, ForeignKey("comments.id"), nullable=False, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False, index=True)
+    created_at = Column(TIMESTAMP, server_default=func.current_timestamp(), nullable=False)
 
 
 class CommentEdit(Base):

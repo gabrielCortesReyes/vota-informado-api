@@ -188,6 +188,10 @@ class CommentOut(BaseModel):
     updated_at: Optional[datetime] = None
     del_distrito: bool = Field(False, description="El autor vive en el distrito del diputado (según su comuna)")
     en_revision: bool = Field(False, description="Retenido por el filtro: solo lo ve su autor hasta que se apruebe")
+    parent_id: Optional[int] = Field(None, description="Si es una respuesta: el comentario al que responde")
+    utiles: int = Field(0, description="Personas a las que les sirvió («me sirve»)")
+    me_sirve: bool = Field(False, description="Si quien consulta marcó «me sirve»")
+    respuestas: list["CommentOut"] = Field([], description="Respuestas visibles, las más antiguas primero")
 
 
 ReportReason = Literal["spam", "ofensivo", "acoso", "otro"]
