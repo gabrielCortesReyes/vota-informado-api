@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session, selectinload
 
+from app.temas import es_tema, solo_temas
 from app.database import get_db
 from app.models import Materia, Parliamentarian, ProyectoAutor, ProyectoLey, ProyectoMateria, User, UserMateria
 from app.proyectos import materias_con_proyectos, materias_de_diputado, materias_de_votaciones, proyectos_de_materias
@@ -38,7 +39,7 @@ def proyecto_json(p: ProyectoLey) -> dict:
         "FechaIngreso": p.fecha_ingreso.isoformat() if p.fecha_ingreso else None,
         "TipoIniciativa": {"Nombre": p.tipo} if p.tipo else None,
         "CamaraOrigen": {"Nombre": p.camara_origen} if p.camara_origen else None,
-        "Materias": [{"Id": m.id, "Nombre": m.nombre} for m in p.materias],
+        "Materias": [{"Id": m.id, "Nombre": m.nombre} for m in solo_temas(p.materias)],
         "Autores": [{"Orden": a.orden, "Diputado": {"Id": a.diputado_id}} for a in p.autores],
     }
 
@@ -51,6 +52,9 @@ def _con_relaciones(proyectos: list[ProyectoLey]) -> list[dict]:
             summary="Materias que tienen proyectos, con cuántos (de la más a la menos usada)")
 def categorias(db: Session = Depends(get_db)):
     filas = materias_con_proyectos(db)
+    temas = [f for f in filas if es_tema(f["id"])]
+    if temas:  # la Cámara ya casi no asigna materias: las categorías son los temas (comisión de ingreso)
+        return temas
     if filas:
         return filas
     # aún sin proyectos cargados: el catálogo completo

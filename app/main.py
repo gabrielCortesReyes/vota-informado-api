@@ -19,6 +19,7 @@ from app.database import SessionLocal, init_db
 from app.routes import (admin, asistencia, auth, catalogos, causas, comisiones, compartir, diputados, encuestas, gastos, legislativo, materias,
                         moderacion, opinion, parlamentarios, patrimonio, ranking, sala, sanciones, usuario)
 from app.security import admin_user, limiter
+from app.temas import asignar_temas
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
@@ -42,6 +43,13 @@ async def lifespan(app: FastAPI):
     db = SessionLocal()
     try:
         encuestas.asegurar_encuesta_por_defecto(db)
+        try:
+            n = asignar_temas(db)  # temas de los proyectos ya guardados (solo base de datos, rápido)
+            if n:
+                logging.getLogger(__name__).info("Tema asignado a %s proyectos", n)
+        except Exception:
+            db.rollback()
+            logging.getLogger(__name__).exception("No se pudieron asignar los temas de los proyectos")
     finally:
         db.close()
     tarea = asyncio.create_task(_completar_distritos())

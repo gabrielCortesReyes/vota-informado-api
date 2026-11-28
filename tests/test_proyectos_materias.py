@@ -89,9 +89,11 @@ def test_materias(api):
     luis = db.query(Parliamentarian).filter_by(chamber="diputado", external_id=1010).one().id
     db.close()
 
+    # categorías = temas por la comisión de ingreso (sufijo del boletín): la Cámara ya casi no asigna materias
     cats = api.get("/materias/categorias").json()
-    assert cats == [{"id": 10, "nombre": "EDUCACION", "proyectos": 2}, {"id": 30, "nombre": "PESCA", "proyectos": 1},
-                    {"id": 20, "nombre": "SALUD", "proyectos": 1}]
+    assert cats == [{"id": 9_000_007, "nombre": "Constitución y justicia", "proyectos": 2},
+                    {"id": 9_000_004, "nombre": "Educación", "proyectos": 1},
+                    {"id": 9_000_011, "nombre": "Salud", "proyectos": 1}]
 
     # materias de cada votación (por el boletín); sin materia o sin boletín no aparecen
     anterior = camara._client
@@ -102,19 +104,22 @@ def test_materias(api):
     finally:
         camara._client = anterior
         camara.limpiar_cache()
-    assert mv == {"70001": [{"id": 10, "nombre": "EDUCACION"}, {"id": 20, "nombre": "SALUD"}],
-                  "70002": [{"id": 30, "nombre": "PESCA"}]}
+    assert mv == {"70001": [{"id": 9_000_011, "nombre": "Salud"}],
+                  "70002": [{"id": 9_000_007, "nombre": "Constitución y justicia"}],
+                  "70004": [{"id": 9_000_007, "nombre": "Constitución y justicia"}]}
     l = api.get("/materias/10/proyectos").json()
     assert [p["NumeroBoletin"] for p in l] == ["18002-11", "18001-04"]
-    assert l[0]["Materias"] == [{"Id": 10, "Nombre": "EDUCACION"}, {"Id": 20, "Nombre": "SALUD"}]
+    assert l[0]["Materias"] == [{"Id": 9_000_011, "Nombre": "Salud"}]
+    assert [p["NumeroBoletin"] for p in api.get("/materias/9000007/proyectos").json()] == ["18003-07", "9999-07"]
     assert l[0]["TipoIniciativa"] == {"Nombre": "Moción"}
     assert api.get("/materias/999/proyectos").status_code == 404
 
     m = api.get(f"/parlamentarios/{ana}/materias").json()
     assert m["mociones"] == 2 and m["con_materia"] == 2
-    assert m["materias"] == [{"id": 10, "nombre": "EDUCACION", "proyectos": 2}, {"id": 20, "nombre": "SALUD", "proyectos": 1}]
+    assert m["materias"] == [{"id": 9_000_004, "nombre": "Educación", "proyectos": 1},
+                             {"id": 9_000_011, "nombre": "Salud", "proyectos": 1}]
     m = api.get(f"/parlamentarios/{luis}/materias").json()
-    assert m["mociones"] == 2 and m["con_materia"] == 1 and [x["id"] for x in m["materias"]] == [10, 20]
+    assert m["mociones"] == 2 and m["con_materia"] == 2 and [x["id"] for x in m["materias"]] == [9_000_007, 9_000_011]
     assert api.get(f"/parlamentarios/{luis}/materias", params={"desde": "2026-06-01"}).json()["mociones"] == 1
     assert [p["Id"] for p in api.get(f"/parlamentarios/{luis}/mociones").json()] == [503, 502]
     assert [p["Id"] for p in api.get(f"/parlamentarios/{luis}/mociones", params={"materia": 20}).json()] == [502]
@@ -137,3 +142,10 @@ def test_materias(api):
     assert db.query(UserMateria).count() == 0
     db.close()
     assert api.get("/user/me/materias").status_code in (401, 403)
+
+
+def test_tema_por_boletin():
+    from app.temas import tema_id
+    assert tema_id("18576-06") == 9_000_006 and tema_id("18224-18") == 9_000_018
+    assert tema_id("18100-36") == 9_000_018  # 36 y 18: familia e infancia
+    assert tema_id("18100-20") is None and tema_id("sin boletín") is None
