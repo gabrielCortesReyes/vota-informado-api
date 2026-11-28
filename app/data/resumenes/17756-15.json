@@ -1,0 +1,22 @@
+{
+  "en_una_frase": "Extiende a doce años el congelamiento de nuevas inscripciones de taxis y colectivos.",
+  "que_cambia": [
+    "La suspensión de nuevas inscripciones de taxis y taxis colectivos en el registro de transporte se extiende de cinco a doce años."
+  ],
+  "a_quien_afecta": [
+    "A dueños y conductores de taxis y colectivos.",
+    "A quienes quieren ingresar al rubro y a los usuarios."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Plazo del congelamiento",
+      "valor": "5 → 12 años"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (4 nov 2025), 2 abstenciones",
+      "valor": "113 a 13"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18414&prmBOLETIN=17756-15",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2025"
+}

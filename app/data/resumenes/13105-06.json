@@ -1,0 +1,24 @@
+{
+  "en_una_frase": "Restablece multas para quienes no voten en elecciones y plebiscitos, con excepciones justificadas.",
+  "que_cambia": [
+    "Quien no vote sin causa justificada pagará una multa de 0,5 a 3 UTM a beneficio municipal.",
+    "No se multará a quien esté enfermo, fuera del país, a más de 200 km de su lugar de votación u otro impedimento grave comprobado.",
+    "Quienes cumplan funciones electorales quedan exentos.",
+    "Resume el texto original de 2019. El proyecto puede haber cambiado durante su tramitación."
+  ],
+  "a_quien_afecta": [
+    "A todos los electores."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Multa por no votar",
+      "valor": "0,5 a 3 UTM"
+    },
+    {
+      "etiqueta": "Rechazado en general en la Cámara (14 jul 2025), 3 abstenciones",
+      "valor": "73 a 65"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=13649&prmBOLETIN=13105-06",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2019"
+}

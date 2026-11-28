@@ -1,0 +1,23 @@
+{
+  "en_una_frase": "Reforma la Constitución para que los extranjeros puedan votar solo si llevan más de 10 años con residencia definitiva en Chile.",
+  "que_cambia": [
+    "Los extranjeros podrán votar si llevan más de 10 años avecindados en Chile, contados desde que obtienen residencia definitiva (hoy son 5 años).",
+    "Durante ese período no podrán haber salido del país por más de 90 días en un año.",
+    "Regiría desde 2026."
+  ],
+  "a_quien_afecta": [
+    "A personas extranjeras residentes en Chile."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Años de residencia para votar",
+      "valor": "5 → 10"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (29 sep 2025), 4 abstenciones",
+      "valor": "142 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18477&prmBOLETIN=17823-07",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2025"
+}
