@@ -1,0 +1,21 @@
+{
+  "en_una_frase": "Obliga a informar al Registro Civil los autos importados y los declarados pérdida total, para evitar la clonación de patentes.",
+  "que_cambia": [
+    "Si un auto es declarado pérdida total, el dueño o la aseguradora deberán avisar al Registro Civil en 15 días; se cancelará su inscripción y sus patentes.",
+    "Las placas deberán devolverse en 10 días, y el registro público mostrará que el auto es pérdida total.",
+    "Los importadores deberán informar los datos del vehículo, como el número de chasis, en 15 días desde su ingreso.",
+    "Las multas por incumplir van de 10 a 50 UTM para dueños y de 100 a 500 UTM para aseguradoras."
+  ],
+  "a_quien_afecta": [
+    "A dueños de vehículos, aseguradoras e importadores.",
+    "A víctimas de autos clonados."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Aprobado en general en la Cámara (9 sep 2025)",
+      "valor": "132 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18022&prmBOLETIN=17387-25",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2025"
+}

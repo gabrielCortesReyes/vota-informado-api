@@ -1,0 +1,19 @@
+{
+  "en_una_frase": "Obliga a las aerolíneas a entregar la información de sus pasajeros a la PDI, Carabineros y la Fiscalía tras cada embarque.",
+  "que_cambia": [
+    "Al terminar el embarque, las aerolíneas deberán enviar la información anticipada de pasajeros (API) y el registro de nombres (PNR) a la PDI, Carabineros y la Fiscalía.",
+    "También deberán informar en cualquier momento, a requerimiento de esas autoridades, la identidad, origen y destino de sus pasajeros."
+  ],
+  "a_quien_afecta": [
+    "A pasajeros de vuelos que operan en Chile.",
+    "A las aerolíneas y a las policías."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Aprobado en general en la Cámara (12 ago 2025), 4 abstenciones",
+      "valor": "133 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17827&prmBOLETIN=17203-15",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2024"
+}

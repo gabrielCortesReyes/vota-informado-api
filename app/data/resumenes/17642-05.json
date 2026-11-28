@@ -1,0 +1,23 @@
+{
+  "en_una_frase": "Crea una bonificación para que suboficiales y gendarmes con 25 a 28 años de servicio se retiren voluntariamente.",
+  "que_cambia": [
+    "Los suboficiales y gendarmes titulares con entre 25 y 28 años de servicio podrán recibir una bonificación si renuncian voluntariamente.",
+    "El monto equivale a 1.100 unidades de fomento.",
+    "Hasta la mitad podrá retenerse si el beneficiario está en el registro de deudores de pensiones de alimentos."
+  ],
+  "a_quien_afecta": [
+    "A suboficiales y gendarmes de Gendarmería."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Bonificación por retiro",
+      "valor": "1.100 UF"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (12 ago 2025)",
+      "valor": "139 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18287&prmBOLETIN=17642-05",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2025"
+}
