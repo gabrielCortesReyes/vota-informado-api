@@ -82,8 +82,17 @@ class PartyOut(BaseModel):
     logo_license: Optional[str] = None
     logo_author: Optional[str] = None
     logo_source_url: Optional[str] = Field(None, description="Página del archivo en Commons (autor y licencia)")
+    bloque: Optional[Literal["oficialismo", "oposicion", "independiente"]] = Field(
+        None, description="Frente al gobierno actual (app/data/bloques.json, con su criterio y fuentes); null: sin clasificar")
 
     model_config = ConfigDict(from_attributes=True)
+
+    @model_validator(mode="after")
+    def _con_bloque(self):
+        if self.bloque is None:
+            from app.bloques import bloque_de
+            self.bloque = bloque_de(self.alias)
+        return self
 
 
 class PartyWithCount(PartyOut):

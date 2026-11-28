@@ -1,0 +1,28 @@
+{
+  "_criterio": "Oficialismo: partidos con ministros en el gobierno de José Antonio Kast. Oposición: partidos que se declaran de oposición. Independiente del gobierno: partidos sin ministros que votan caso a caso. Los diputados sin partido no se clasifican. Revisar después de cada cambio de gabinete.",
+  "actualizado": "2026-11-28",
+  "fuentes": [
+    {"titulo": "¿Cómo quedaron distribuidos los partidos en el gabinete de Kast?", "url": "https://www.t13.cl/amp/noticia/politica/como-quedaron-distribuidos-partidos-gabinete-kast-20-1-2026"},
+    {"titulo": "Anexo: Gabinetes ministeriales del gobierno de José Antonio Kast", "url": "https://es.wikipedia.org/wiki/Anexo:Gabinetes_ministeriales_del_gobierno_de_Jos%C3%A9_Antonio_Kast"},
+    {"titulo": "Oficialismo apuesta a negociaciones con el PDG (The Clinic, 27-1-2026)", "url": "https://www.theclinic.cl/2026/01/27/oficialismo-apuesta-a-negociaciones-con-el-pdg-y-agenda-cita-para-llegar-a-un-acuerdo-por-la-presidencia-de-la-camara-de-diputados/"}
+  ],
+  "partidos": {
+    "PREP": "oficialismo",
+    "UDI": "oficialismo",
+    "RN": "oficialismo",
+    "EVOP": "oficialismo",
+    "DEM": "oficialismo",
+    "PCCH": "oficialismo",
+    "PR": "oficialismo",
+    "PNL": "independiente",
+    "PDG": "independiente",
+    "FA": "oposicion",
+    "PS": "oposicion",
+    "PC": "oposicion",
+    "PPD": "oposicion",
+    "DC": "oposicion",
+    "PL": "oposicion",
+    "FRVS": "oposicion",
+    "PAH": "oposicion"
+  }
+}

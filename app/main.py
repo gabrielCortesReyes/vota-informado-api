@@ -16,6 +16,7 @@ from slowapi.errors import RateLimitExceeded
 
 from app.camara import client
 from app.database import SessionLocal, init_db
+from app import bloques
 from app.routes import (admin, asistencia, auth, catalogos, causas, comisiones, compartir, diputados, encuestas, gastos, legislativo, materias,
                         moderacion, opinion, parlamentarios, patrimonio, ranking, representacion, sala, sanciones, seguir, usuario)
 from app.security import admin_user, limiter
@@ -85,6 +86,7 @@ for r in (materias, legislativo, diputados, sala, asistencia, catalogos, parlame
           patrimonio, causas, encuestas, auth, usuario, admin, compartir, opinion, sanciones, seguir, representacion):
     app.include_router(r.router)
 app.include_router(sanciones.admin_router)
+app.include_router(bloques.router)
 
 
 @app.get("/", tags=["General"])

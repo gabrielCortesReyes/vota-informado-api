@@ -199,3 +199,11 @@ def test_preguntas_rapidas(api, escenario):
     assert [x["boletin"] for x in api.get("/preguntas", headers=h).json()] == [BOLETIN]
     api.put(f"/proyectos/{BOLETIN}/postura", json={"valor": "no_se"}, headers=h)
     assert api.get("/preguntas", headers=h).json() == []
+
+
+def test_bloques(api):
+    r = api.get("/bloques").json()
+    assert r["partidos"]["PREP"] == "oficialismo" and r["fuentes"]
+    from app.schemas import PartyOut
+    assert PartyOut(id=1, name="Partido Socialista", alias="PS").bloque == "oposicion"
+    assert PartyOut(id=2, name="Independientes", alias="IND").bloque is None
