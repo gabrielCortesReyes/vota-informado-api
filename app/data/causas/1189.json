@@ -2,22 +2,21 @@
   "diputado_id": 1189,
   "nombre": "Jaime Bassa",
   "_por_verificar": [
-    "Falta una fuente oficial (Poder Judicial: noticia o causa en la Consulta Unificada) que confirme que la solicitud está en trámite, y su ROL.",
-    "Antes de publicar, revisar si la Corte ya resolvió: la nota es del 24-11-2026."
+    "Sin fuente oficial: publicado con 4 medios (regla del 28-11-2026). Reemplazar por la noticia de pjud.cl cuando la Corte resuelva (audiencia esperada en diciembre de 2026 o enero de 2027)."
   ],
   "causas": [
     {
       "clave": "desafuero-querella-macaya-2026",
       "ambito": "penal",
       "titulo": "Solicitud de desafuero por querella de injurias del senador Javier Macaya",
-      "resumen": "El senador Javier Macaya pidió a la Corte de Apelaciones de Valparaíso autorizar una querella contra el diputado por presuntas injurias graves con publicidad, por un video de Instagram del 3 de septiembre de 2026 en que el diputado lo vinculó con «granjas de votos». La Corte aún no ha resuelto.",
+      "resumen": "El senador Javier Macaya presentó el 19 de octubre de 2026 una querella por presuntas injurias graves con publicidad, por un video de Instagram del 3 de septiembre en que el diputado lo vinculó con «granjas de bots», y pidió su desafuero a la Corte de Apelaciones de Valparaíso. El pleno de la Corte admitió a trámite la solicitud; el diputado tiene diez días hábiles para presentar sus descargos antes de que se fije la audiencia. La Corte aún no ha resuelto si lo desafuera.",
       "delitos_o_materia": "Presuntas injurias graves por escrito y con publicidad (querella de un particular)",
       "rol_del_diputado": "querellado",
       "estado": "desafuero_solicitado",
       "tribunal": "Corte de Apelaciones de Valparaíso",
-      "fecha_estado": "2026-11-24",
+      "fecha_estado": "2026-11-21",
       "verificado_at": "2026-11-28",
-      "publicado": false,
+      "publicado": true,
       "fuentes": [
         {
           "url": "https://www.diarioconstitucional.cl/judicial/javier-macaya-solicita-desafuero-del-diputado-jaime-bassa-por-acusaciones-sobre-uso-de-bots",
@@ -26,16 +25,54 @@
           "titulo": "Javier Macaya solicita desafuero del diputado Jaime Bassa por acusaciones sobre uso de bots electorales",
           "fecha_publicacion": "2026-11-24",
           "respalda": "Solicitud de desafuero, hechos y delito invocado"
+        },
+        {
+          "url": "https://www.biobiochile.cl/noticias/nacional/chile/2026/11/12/macaya-udi-pide-desaforar-a-bassa-fa-y-llevarlo-a-juicio-por-acusarlo-de-contratar-granja-de-bots.shtml",
+          "emisor": "BioBioChile",
+          "tipo": "prensa",
+          "titulo": "Macaya (UDI) pide desaforar a Bassa (FA) y llevarlo a juicio por acusarlo de contratar granja de bots",
+          "fecha_publicacion": "2026-11-12",
+          "respalda": "Querella del 19-10-2026 y solicitud de desafuero"
+        },
+        {
+          "url": "https://www.emol.com/noticias/Nacional/2026/11/21/1217770/bassa-macaya-desafuero-granjas-bots.html",
+          "emisor": "Emol",
+          "tipo": "prensa",
+          "titulo": "Admiten a tramitación solicitud de Macaya (UDI) para desaforar a Bassa (FA) por «injurias» graves",
+          "fecha_publicacion": "2026-11-21",
+          "respalda": "Admisión a trámite por el pleno de la Corte"
+        },
+        {
+          "url": "https://www.eldinamo.cl/pais/2026/11/21/el-camino-judicial-que-se-le-abrio-a-jaime-bassa-y-que-podria-terminar-con-su-desafuero/",
+          "emisor": "El Dínamo",
+          "tipo": "prensa",
+          "titulo": "El camino judicial que se le abrió a Jaime Bassa y que podría terminar con su desafuero",
+          "fecha_publicacion": "2026-11-21",
+          "respalda": "Admisión a trámite y plazo para descargos"
         }
       ],
       "eventos": [
         {
-          "fecha": "2026-11-24",
+          "fecha": "2026-10-19",
+          "estado": "denuncia_o_querella",
+          "descripcion": "El senador Macaya presenta una querella por injurias graves ante el Juzgado de Garantía de Valparaíso.",
+          "fuente": 1
+        },
+        {
+          "fecha": "2026-11-12",
           "estado": "desafuero_solicitado",
-          "descripcion": "El senador Javier Macaya solicita el desafuero ante la Corte de Apelaciones de Valparaíso.",
-          "fuente": 0
+          "descripcion": "Se informa la solicitud de desafuero ante la Corte de Apelaciones de Valparaíso.",
+          "fuente": 1
+        },
+        {
+          "fecha": "2026-11-21",
+          "estado": "desafuero_solicitado",
+          "descripcion": "El pleno de la Corte admite a trámite la solicitud; el diputado tiene diez días hábiles para sus descargos.",
+          "fuente": 2
         }
-      ]
+      ],
+      "fecha_inicio": "2026-10-19",
+      "revisado_por": "Gabriel Cortes"
     }
   ]
 }

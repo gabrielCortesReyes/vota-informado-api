@@ -619,8 +619,9 @@ class CausaIn(BaseModel):
         oficiales = any(f.tipo == "oficial" for f in self.fuentes)
         if _grupo_estado(self.estado) == "condena" and not oficiales:
             raise ValueError("una condena o sanción necesita al menos una fuente oficial")
-        if self.publicado and not oficiales:
-            raise ValueError("para publicar hace falta al menos una fuente oficial")
+        medios = {f.emisor.strip().lower() for f in self.fuentes if f.tipo == "prensa"}
+        if self.publicado and not oficiales and len(medios) < 2:
+            raise ValueError("para publicar hace falta una fuente oficial o dos medios de prensa distintos")
         if self.publicado and not self.revisado_por:
             raise ValueError("para publicar hace falta revisado_por")
         for e in self.eventos:

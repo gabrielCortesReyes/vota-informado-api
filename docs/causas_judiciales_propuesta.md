@@ -41,7 +41,7 @@ Redes sociales, Wikipedia (como fuente del estado), denuncias sin acción judici
 - Causas **penales** donde el diputado es investigado, querellado, formalizado o acusado, incluidos los desafueros.
 - **Sanciones electorales** del SERVEL/TRICEL contra el diputado como candidato.
 - **Requerimientos ante el Tribunal Constitucional** de cesación en el cargo.
-- Diputados en ejercicio. Decidido (28-11-2026): se muestran los casos cerrados sin condena; los hechos anteriores al cargo solo si la causa siguió abierta o se resolvió durante el período; y los casos de un período parlamentario anterior del mismo diputado se muestran igual, porque son de su función parlamentaria.
+- Diputados en ejercicio. Decidido (28-11-2026): se muestran los casos cerrados sin condena; los hechos anteriores al cargo solo si la causa siguió abierta o se resolvió durante el período; y los casos de un período parlamentario anterior del mismo diputado se muestran igual, porque son de su función parlamentaria. También decidido (28-11-2026): un caso sin fuente oficial se puede publicar si lo respaldan al menos dos medios distintos; la app lo marca «sin confirmación oficial». Las condenas y sanciones siguen exigiendo fuente oficial.
 - Se excluyen: causas civiles entre privados, de familia, laborales, y causas en que el diputado es solo querellante o víctima.
 
 ## 4. Modelo de datos

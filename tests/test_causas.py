@@ -51,7 +51,8 @@ def test_causas(api):
     def rechaza(c):
         r = api.put(url, json={"causas": [c]}, headers=h)
         assert r.status_code == 422, r.text
-    rechaza(causa(fuentes=[PRENSA]))                                            # publicar sin fuente oficial
+    rechaza(causa(fuentes=[PRENSA]))                                            # publicar con un solo medio
+    rechaza(causa(fuentes=[PRENSA, {**PRENSA, "url": "https://www.ciperchile.cl/otra"}]))  # dos notas del mismo medio
     rechaza(causa(revisado_por=None))                                           # publicar sin revisión
     rechaza(causa(estado="absuelto"))                                           # terminal sin sentencia_firme
     rechaza(causa(sentencia_firme=True))                                        # en curso con sentencia_firme
@@ -70,23 +71,26 @@ def test_causas(api):
         causa(clave="desafuero-2023", estado="desafuero_rechazado", sentencia_firme=True, fecha_estado="2023-06-01",
               fecha_inicio="2023-01-01", verificado_at=viejo, eventos=[]),
         causa(clave="borrador", publicado=False, revisado_por=None, fuentes=[PRENSA]),
+        causa(clave="solo-prensa", fecha_estado="2024-01-01", fecha_inicio="2024-01-01", eventos=[],
+              fuentes=[PRENSA, {"url": "https://www.biobiochile.cl/nota", "emisor": "BioBioChile", "tipo": "prensa"}]),
     ]}
     r = api.put(url, json=datos, headers=h)
     assert r.status_code == 200, r.text
-    assert r.json() == {"parliamentarian_id": pid, "guardadas": 3, "publicadas": 2}
+    assert r.json() == {"parliamentarian_id": pid, "guardadas": 4, "publicadas": 3}
 
     leido = api.get(f"/parlamentarios/{pid}/causas").json()
     assert "presume inocente" in leido["aviso"]
-    assert leido["conteo"] == {"en_curso": 1, "sin_condena": 1, "salida_alternativa": 0, "condena": 0}
-    assert [c["clave"] for c in leido["items"]] == ["caso-prueba-2025", "desafuero-2023"]
-    actual, cerrado = leido["items"]
+    assert leido["conteo"] == {"en_curso": 2, "sin_condena": 1, "salida_alternativa": 0, "condena": 0}
+    assert [c["clave"] for c in leido["items"]] == ["caso-prueba-2025", "solo-prensa", "desafuero-2023"]
+    actual, prensa, cerrado = leido["items"]
+    assert prensa["sin_confirmacion_oficial"] is True
     assert actual["grupo"] == "en_curso" and actual["estado_texto"] == "Formalizado"
     assert actual["fuentes"][0]["emisor"] == "Fiscalía de Chile" and not actual["sin_confirmacion_oficial"]
     assert actual["eventos"] == [{"fecha": "2025-03-12", "estado": "formalizado", "estado_texto": "Formalizado",
                                   "descripcion": "Audiencia de formalización", "fuente": 0}]
     assert not actual["verificacion_vencida"]
     assert cerrado["grupo"] == "sin_condena" and cerrado["sentencia_firme"] is True and cerrado["verificacion_vencida"]
-    assert api.get(f"/parlamentarios/{pid}").json()["causas"]["en_curso"] == 1
+    assert api.get(f"/parlamentarios/{pid}").json()["causas"]["en_curso"] == 2
 
     # volver a subir reemplaza todo
     assert api.put(url, json={"causas": []}, headers=h).status_code == 200
