@@ -1,0 +1,19 @@
+{
+  "en_una_frase": "Regula los talleres que convierten autos de combustión a eléctricos: necesitarán autorización del Ministerio de Transportes.",
+  "que_cambia": [
+    "Solo talleres autorizados por el Ministerio de Transportes podrán convertir autos a propulsión eléctrica u otras adaptaciones relevantes para la seguridad.",
+    "Las conversiones deberán seguir un reglamento técnico.",
+    "Los talleres sin autorización serán multados, y los vehículos convertidos sin certificado podrán ser retirados de circulación."
+  ],
+  "a_quien_afecta": [
+    "A dueños de vehículos que quieren convertirlos y a talleres mecánicos."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Aprobado en general en la Cámara (3 mar 2025), 4 abstenciones",
+      "valor": "129 a 4"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17872&prmBOLETIN=17242-15",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2024"
+}

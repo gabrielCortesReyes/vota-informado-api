@@ -1,0 +1,30 @@
+{
+  "en_una_frase": "Crea un subsidio a la tasa de interés de los créditos hipotecarios para comprar viviendas nuevas de hasta 4.000 UF.",
+  "que_cambia": [
+    "Se entregarán 50.000 subsidios a la tasa de interés para viviendas nuevas de hasta 4.000 UF, con 10% reservado para primeras viviendas.",
+    "Renueva el FOGAES Construcción y crea un programa de garantías para la compra de viviendas nuevas.",
+    "Crea un programa de garantías para la recuperación productiva de regiones rezagadas, partiendo por el Biobío.",
+    "Ajusta la ley del leasing habitacional.",
+    "Este proyecto se convirtió en la ley 21.748, que luego fue ampliada."
+  ],
+  "a_quien_afecta": [
+    "A personas que compran vivienda nueva con crédito hipotecario.",
+    "A inmobiliarias, constructoras y bancos."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Subsidios",
+      "valor": "50.000"
+    },
+    {
+      "etiqueta": "Valor máximo de la vivienda",
+      "valor": "4.000 UF"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (24 mar 2025), 8 abstenciones",
+      "valor": "115 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=18002&prmBOLETIN=17368-05",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2025"
+}

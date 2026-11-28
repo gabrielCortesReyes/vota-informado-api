@@ -1,0 +1,25 @@
+{
+  "en_una_frase": "Crea un impuesto simplificado de 1,5% para las ventas con tarjeta o medios electrónicos de los feriantes, en reemplazo del IVA.",
+  "que_cambia": [
+    "Los feriantes inscritos en su municipio podrán pagar un impuesto de 1,5% sobre sus ventas con medios de pago electrónicos, en vez del IVA.",
+    "La suma del impuesto y la comisión del medio de pago no podrá superar el 3,5% de la venta.",
+    "El operador del medio de pago retendrá el impuesto en cada transacción.",
+    "Para acogerse deberán tener giro exclusivo de feriante e iniciar actividades en el SII."
+  ],
+  "a_quien_afecta": [
+    "A comerciantes de ferias libres y sus clientes.",
+    "A empresas de medios de pago y al SII."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Impuesto sustitutivo",
+      "valor": "1,5%"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (9 abr 2025), 11 abstenciones",
+      "valor": "92 a 25"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17654&prmBOLETIN=17040-05",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2024"
+}

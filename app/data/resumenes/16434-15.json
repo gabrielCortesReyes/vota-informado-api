@@ -1,0 +1,19 @@
+{
+  "en_una_frase": "Autoriza el control biométrico de pasajeros (rostro, huella o iris) en aeropuertos y pasos de frontera.",
+  "que_cambia": [
+    "La PDI podrá usar autentificación biométrica para identificar a quienes entran y salen del país.",
+    "Los servicios de seguridad aeroportuaria podrán hacerlo con los pasajeros de vuelos nacionales e internacionales.",
+    "Podrán firmar convenios con el Registro Civil y Migraciones, respetando la ley de datos personales."
+  ],
+  "a_quien_afecta": [
+    "A pasajeros de vuelos y viajeros que cruzan la frontera."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Aprobado en general en la Cámara (5 jun 2024), 5 abstenciones",
+      "valor": "123 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17001&prmBOLETIN=16434-15",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2023"
+}

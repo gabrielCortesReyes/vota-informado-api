@@ -1,0 +1,23 @@
+{
+  "en_una_frase": "Obliga a las compañías de telefonía e internet a entregar registros de llamadas y datos en 24 horas en investigaciones de crimen organizado, secuestros e incendios.",
+  "que_cambia": [
+    "En investigaciones por crimen organizado, secuestro, sustracción de menores o incendios, las empresas tendrán máximo 24 horas para entregar a la Fiscalía los registros de llamadas y tráfico de datos.",
+    "El mismo plazo regirá para los datos de suscriptores y direcciones IP."
+  ],
+  "a_quien_afecta": [
+    "A empresas de telecomunicaciones.",
+    "A la Fiscalía y víctimas de estos delitos."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Plazo de entrega",
+      "valor": "24 horas"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (18 mar 2025)",
+      "valor": "136 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17589&prmBOLETIN=16974-07",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2024"
+}

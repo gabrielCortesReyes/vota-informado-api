@@ -1,0 +1,20 @@
+{
+  "en_una_frase": "Permite a los municipios retirar los cables aéreos en desuso cuando las empresas no lo hacen, cobrándoles los costos.",
+  "que_cambia": [
+    "Si las empresas de telecomunicaciones no retiran cables en desuso en el plazo, el municipio podrá hacerlo a costa de ellas.",
+    "El certificado municipal del costo servirá como título para cobrarlo.",
+    "El dueño del poste deberá dar apoyo técnico, y el municipio no responderá por cortes de servicio."
+  ],
+  "a_quien_afecta": [
+    "A vecinos afectados por el exceso de cables en las calles.",
+    "A municipios y empresas de telecomunicaciones."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Aprobado en general en la Cámara (7 abr 2025), 5 abstenciones",
+      "valor": "122 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17656&prmBOLETIN=17042-15",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2024"
+}

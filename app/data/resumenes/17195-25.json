@@ -1,0 +1,23 @@
+{
+  "en_una_frase": "Moderniza la carrera de los agentes policiales de la PDI, con más cargos y un nuevo escalafón de agentes estudiantes.",
+  "que_cambia": [
+    "Crea 1.233 nuevos cargos de agente policial y aumenta cargos en grados superiores.",
+    "Suprime el grado de entrada actual y crea un escalafón de agente policial estudiante con 250 plazas.",
+    "Ajusta el estatuto del personal de la PDI."
+  ],
+  "a_quien_afecta": [
+    "A los agentes y postulantes de la PDI."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Nuevos cargos de agente",
+      "valor": "1.233"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (22 ene 2025)",
+      "valor": "142 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=17822&prmBOLETIN=17195-25",
+  "fuente_nombre": "Mensaje del Ejecutivo, texto original de 2024"
+}

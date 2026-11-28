@@ -1,0 +1,21 @@
+{
+  "en_una_frase": "Permite regularizar la propiedad de más casas urbanas al subir el límite de avalúo fiscal para acceder al trámite.",
+  "que_cambia": [
+    "El avalúo máximo de los inmuebles urbanos que pueden regularizarse por el procedimiento de pequeña propiedad sube de 380 a 800 UTM."
+  ],
+  "a_quien_afecta": [
+    "A familias que viven en propiedades urbanas sin título de dominio."
+  ],
+  "cifras": [
+    {
+      "etiqueta": "Avalúo máximo",
+      "valor": "380 → 800 UTM"
+    },
+    {
+      "etiqueta": "Aprobado en general en la Cámara (19 mar 2025), 1 abstención",
+      "valor": "132 a 0"
+    }
+  ],
+  "fuente_url": "https://www.camara.cl/legislacion/ProyectosDeLey/tramitacion.aspx?prmID=16829&prmBOLETIN=16270-14",
+  "fuente_nombre": "Moción parlamentaria, texto original de 2023"
+}
