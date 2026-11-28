@@ -1,0 +1,38 @@
+{
+  "_criterio": "Solo partidos con fuente clara. Oficialismo: partidos con ministros en el gobierno de José Antonio Kast. Oposición: partidos que las fuentes identifican como oposición al gobierno. Los demás partidos y los diputados sin partido no se clasifican. Revisar después de cada cambio de gabinete.",
+  "actualizado": "2026-11-28",
+  "fuentes": [
+    {
+      "titulo": "¿Cómo quedaron distribuidos los partidos en el gabinete de Kast?",
+      "url": "https://www.t13.cl/amp/noticia/politica/como-quedaron-distribuidos-partidos-gabinete-kast-20-1-2026"
+    },
+    {
+      "titulo": "Anexo: Gabinetes ministeriales del gobierno de José Antonio Kast",
+      "url": "https://es.wikipedia.org/wiki/Anexo:Gabinetes_ministeriales_del_gobierno_de_Jos%C3%A9_Antonio_Kast"
+    },
+    {
+      "titulo": "Oficialismo apuesta a negociaciones con el PDG (The Clinic, 27-1-2026)",
+      "url": "https://www.theclinic.cl/2026/01/27/oficialismo-apuesta-a-negociaciones-con-el-pdg-y-agenda-cita-para-llegar-a-un-acuerdo-por-la-presidencia-de-la-camara-de-diputados/"
+    },
+    {
+      "titulo": "Oposición se prepara para enfrentar dividida la gran reforma de Kast (El Dínamo, 13-4-2026)",
+      "url": "https://www.eldinamo.cl/politica/2026/04/13/oposicion-se-prepara-para-enfrentar-divida-la-gran-reforma-de-kast/"
+    },
+    {
+      "titulo": "Cámara de Diputados vota la megarreforma de Kast (The Clinic, 20-5-2026)",
+      "url": "https://www.theclinic.cl/2026/05/20/camara-de-diputados-vota-la-megarreforma-de-kast-el-tenso-e-incierto-escenario-previo-a-una-prueba-clave-para-el-gobierno/"
+    }
+  ],
+  "partidos": {
+    "PREP": "oficialismo",
+    "UDI": "oficialismo",
+    "RN": "oficialismo",
+    "EVOP": "oficialismo",
+    "DEM": "oficialismo",
+    "FA": "oposicion",
+    "PS": "oposicion",
+    "PC": "oposicion",
+    "DC": "oposicion",
+    "PPD": "oposicion"
+  }
+}
