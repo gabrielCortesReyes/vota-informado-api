@@ -32,6 +32,7 @@ def reportar(comment_id: int, body: CommentReportIn, response: Response,
     pendientes = db.query(CommentReport).filter_by(comment_id=c.id, status="pendiente").count()
     if pendientes >= REPORTES_PARA_OCULTAR:
         c.hidden = True
+        c.moderation_reason = c.moderation_reason or body.motivo
     db.commit()
     return {"comment_id": c.id, "reportado": True, "nuevo": True}
 

@@ -23,7 +23,7 @@ from app.distritos import diputados_del_distrito
 from app.models import Comment, Postura, User, UserPreferences
 from app.routes.parlamentarios import OrdenComentarios, _optional_user, crear_comentario, listar_comentarios
 from app.schemas import CommentIn, CommentOut, ParliamentarianOut
-from app.security import current_user, limiter
+from app.security import current_user, escritor, limiter
 
 router = APIRouter(tags=["Opinión ciudadana"])
 WS = "WSLegislativo"
@@ -96,7 +96,7 @@ async def _proyecto_existe(boletin: str) -> None:
 @router.put("/proyectos/{boletin}/postura", response_model=PosturaOut, summary="¿Estás a favor? (volver a responder la reemplaza)")
 @limiter.limit("30/minute")
 async def responder_postura(body: PosturaIn, request: Request, boletin: str = Path(..., examples=["18224-18"]),
-                            user: User = Depends(current_user), db: Session = Depends(get_db)):
+                            user: User = Depends(escritor), db: Session = Depends(get_db)):
     b = _boletin(boletin)
     await _proyecto_existe(b)
     p = db.query(Postura).filter_by(user_id=user.id, boletin=b).first()
@@ -154,7 +154,7 @@ def comentarios_proyecto(boletin: str, limit: int = Query(50, le=200), offset: i
 
 @router.post("/proyectos/{boletin}/comentarios", response_model=CommentOut, status_code=201, tags=["Comentarios"])
 @limiter.limit("10/minute")
-async def comentar_proyecto(boletin: str, body: CommentIn, request: Request, user: User = Depends(current_user),
+async def comentar_proyecto(boletin: str, body: CommentIn, request: Request, user: User = Depends(escritor),
                             db: Session = Depends(get_db)):
     b = _boletin(boletin)
     await _proyecto_existe(b)
@@ -170,7 +170,7 @@ def comentarios_votacion(votacion_id: int, limit: int = Query(50, le=200), offse
 
 @router.post("/votaciones/{votacion_id}/comentarios", response_model=CommentOut, status_code=201, tags=["Comentarios"])
 @limiter.limit("10/minute")
-async def comentar_votacion(votacion_id: int, body: CommentIn, request: Request, user: User = Depends(current_user),
+async def comentar_votacion(votacion_id: int, body: CommentIn, request: Request, user: User = Depends(escritor),
                             db: Session = Depends(get_db)):
     await consultar_o_404(WS, "retornarVotacionDetalle", "Votación no encontrada", prmVotacionId=votacion_id)
     return crear_comentario(db, user, body.text, votacion_id=votacion_id)

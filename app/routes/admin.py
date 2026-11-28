@@ -204,6 +204,8 @@ def estado_encuesta(survey_id: int, body: SurveyState, db: Session = Depends(get
 
 class Moderation(BaseModel):
     hidden: bool
+    motivo: Optional[Literal["spam", "ofensivo", "acoso", "otro"]] = Field(
+        None, description="Al ocultar: el motivo que verá su autor")
 
 
 @router.patch("/comentarios/{comment_id}", summary="Ocultar o mostrar un comentario")
@@ -212,6 +214,7 @@ def moderar(comment_id: int, body: Moderation, db: Session = Depends(get_db)):
     if not c:
         raise HTTPException(status_code=404, detail="Comentario no encontrado")
     c.hidden = body.hidden
+    c.moderation_reason = (body.motivo or ("ofensivo" if c.en_revision else "otro")) if body.hidden else None
     c.en_revision = False  # aprobado (hidden=false) o rechazado (hidden=true): sale de revisión
     db.commit()
     return {"id": c.id, "hidden": c.hidden}
@@ -292,6 +295,7 @@ def decidir_reporte(report_id: int, body: ReportDecisionIn, db: Session = Depend
     r.status = body.status
     if body.ocultar_comentario is not None:
         r.comment.hidden = body.ocultar_comentario
+        r.comment.moderation_reason = r.motivo if body.ocultar_comentario else None
     db.commit()
     db.refresh(r)
     total = db.query(CommentReport).filter_by(comment_id=r.comment_id).count()

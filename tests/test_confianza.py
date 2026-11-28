@@ -138,3 +138,53 @@ def test_respuestas_y_me_sirve(api, escenario):
 
     assert api.delete(f"/comentarios/{c['id']}/util", headers=u["lejana"]).status_code == 204
     assert api.get(f"/parlamentarios/{pid}/comentarios").json()[1]["utiles"] == 1
+
+
+def test_sanciones_y_apelacion(api, escenario):
+    pid, u = escenario
+    db = SessionLocal()
+    lejana = db.query(User).filter_by(email="lejana@confianza.cl").one().id
+    db.close()
+    assert api.post(f"/admin/usuarios/{lejana}/sanciones", json={"tipo": "aviso", "motivo": "Insultos"},
+                    headers=u["vecina"]).status_code == 403
+    r = api.post(f"/admin/usuarios/{lejana}/sanciones", json={"tipo": "suspension", "motivo": "Acoso reiterado", "dias": 7},
+                 headers=u["admin"])
+    assert r.status_code == 201 and r.json()["hasta"]
+    # suspendida: no publica, pero lee y ve su sanción
+    r = api.post(f"/parlamentarios/{pid}/comentarios", json={"text": "Hola"}, headers=u["lejana"])
+    assert r.status_code == 403 and "suspendida" in r.json()["detail"] and "Acoso reiterado" in r.json()["detail"]
+    assert api.put(f"/parlamentarios/{pid}/calificacion", json={"score": 3}, headers=u["lejana"]).status_code == 403
+    assert api.get(f"/parlamentarios/{pid}/comentarios", headers=u["lejana"]).status_code == 200
+    assert api.get("/user/me", headers=u["lejana"]).json()["suspension_reason"] == "Acoso reiterado"
+    mias = api.get("/user/me/sanciones", headers=u["lejana"]).json()
+    assert [s["tipo"] for s in mias] == ["suspension"]
+
+    # apela una vez; el admin la acepta y se levanta
+    r = api.post(f"/user/me/sanciones/{mias[0]['id']}/apelar", json={"texto": "Fue un malentendido, pido disculpas"},
+                 headers=u["lejana"])
+    assert r.status_code == 200 and r.json()["apelacion_estado"] == "pendiente"
+    assert api.post(f"/user/me/sanciones/{mias[0]['id']}/apelar", json={"texto": "Otra vez lo mismo, por favor"},
+                    headers=u["lejana"]).status_code == 409
+    assert [a["id"] for a in api.get("/admin/apelaciones", headers=u["admin"]).json()] == [mias[0]["id"]]
+    api.patch(f"/admin/sanciones/{mias[0]['id']}", json={"aceptar": True}, headers=u["admin"])
+    assert api.post(f"/parlamentarios/{pid}/comentarios", json={"text": "Vuelvo"}, headers=u["lejana"]).status_code == 201
+
+
+def test_cuenta_oficial_y_motivo_oculto(api, escenario):
+    pid, u = escenario
+    r = api.post("/user/me/solicitud-oficial", json={"parliamentarian_id": pid, "mensaje": "Escribo desde @camara.cl"},
+                 headers=u["lejana"])
+    assert r.status_code == 201
+    assert api.post("/user/me/solicitud-oficial", json={"parliamentarian_id": pid}, headers=u["lejana"]).status_code == 409
+    sol = api.get("/admin/solicitudes-oficiales", headers=u["admin"]).json()
+    assert [s["parlamentario"] for s in sol] == ["Diputada Confianza"]
+    api.patch(f"/admin/solicitudes-oficiales/{sol[0]['id']}", json={"aprobar": True}, headers=u["admin"])
+    c = api.post(f"/parlamentarios/{pid}/comentarios", json={"text": "Gracias por escribir"}, headers=u["lejana"]).json()
+    assert c["es_oficial"] and c["oficial_de"] == "Diputada Confianza"
+
+    # ocultado por un admin con motivo: su autora lo ve con el motivo; los demás no lo ven
+    v = api.post(f"/parlamentarios/{pid}/comentarios", json={"text": "Comentario dudoso"}, headers=u["vecina"]).json()
+    api.patch(f"/admin/comentarios/{v['id']}", json={"hidden": True, "motivo": "acoso"}, headers=u["admin"])
+    propios = {x["id"]: x for x in api.get(f"/parlamentarios/{pid}/comentarios", headers=u["vecina"]).json()}
+    assert propios[v["id"]]["oculto"] and propios[v["id"]]["motivo_oculto"] == "acoso"
+    assert v["id"] not in {x["id"] for x in api.get(f"/parlamentarios/{pid}/comentarios").json()}
