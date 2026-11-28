@@ -8,7 +8,7 @@ def test_compartir_votacion(api):
     assert r.status_code == 200 and r.headers["content-type"].startswith("text/html")
     assert '<meta property="og:url" content="https://vota.softmind.cl/v/40000">' in r.text
     assert "Aprobado" in r.text and "A favor 1 · En contra 1" in r.text
-    assert "apps.apple.com" in r.text and "play.google.com" in r.text
+    assert "apps.apple.com" in r.text and "play.google.com" in r.text and "location.replace" in r.text
     assert "s-maxage" in r.headers["cache-control"]
 
 

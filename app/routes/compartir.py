@@ -2,8 +2,8 @@
 
 El sitio (https://vota.softmind.cl, Firebase Hosting) reenvía /v/*, /d/* y /r/* a esta API. Con la app instalada,
 el teléfono abre la app directamente (universal links en iOS, app links en Android, ver los archivos de
-/.well-known del sitio). Sin la app, se muestra esta página: trae las etiquetas Open Graph para la vista previa en
-WhatsApp y redes, y los botones de App Store y Google Play.
+/.well-known del sitio). Sin la app, la página redirige al instante a App Store o Google Play según el teléfono (en computador, al
+sitio). No se muestra contenido: solo trae las etiquetas Open Graph para la vista previa en WhatsApp y redes.
 
 Son HTML, no JSON, y quedan fuera del esquema OpenAPI. No cambian ningún endpoint existente.
 """
@@ -65,10 +65,6 @@ def _corto(texto: str, maximo: int) -> str:
 def _pagina(ruta: str, titulo: str, descripcion: str, imagen: str = IMAGEN, status: int = 200) -> HTMLResponse:
     url = f"{SITIO}{ruta}"
     t, d, u, i = escape(titulo), escape(descripcion), escape(url), escape(imagen)
-    # Android: intent:// abre la app si está instalada (también desde el navegador interno de WhatsApp o Instagram)
-    # y si no, Google Play.
-    intent = escape(f"intent://vota.softmind.cl{ruta}#Intent;scheme=https;package={ANDROID_PACKAGE};"
-                    f"S.browser_fallback_url={PLAY_STORE};end")
     html = f"""<!doctype html>
 <html lang="es">
 <head>
@@ -78,7 +74,6 @@ def _pagina(ruta: str, titulo: str, descripcion: str, imagen: str = IMAGEN, stat
 <meta name="description" content="{d}">
 <link rel="canonical" href="{u}">
 <link rel="icon" href="{SITIO}/assets/favicon-64.png">
-<meta name="apple-itunes-app" content="app-id={APP_STORE_ID}, app-argument={u}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vota Informado">
 <meta property="og:locale" content="es_CL">
@@ -87,33 +82,18 @@ def _pagina(ruta: str, titulo: str, descripcion: str, imagen: str = IMAGEN, stat
 <meta property="og:url" content="{u}">
 <meta property="og:image" content="{i}">
 <meta name="twitter:card" content="summary_large_image">
-<style>
-  body{{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#F4F6FB;color:#0B1B3F}}
-  main{{max-width:440px;margin:0 auto;padding:48px 24px;text-align:center}}
-  .logo{{height:40px;margin-bottom:32px}}
-  h1{{font-size:24px;line-height:1.25;margin:0 0 12px}}
-  p{{font-size:16px;line-height:1.5;color:#45526E;margin:0 0 32px}}
-  a.boton{{display:block;padding:15px;border-radius:999px;font-weight:700;text-decoration:none;margin-bottom:12px}}
-  .abrir{{background:#0B2E73;color:#fff}}
-  .tienda{{background:#fff;color:#0B2E73;border:1.5px solid #D5DBEA}}
-  small{{display:block;margin-top:24px;color:#7A869F}}
-  [hidden]{{display:none!important}}
-</style>
+<style>body{{margin:0;background:#F4F6FB}}</style>
 </head>
 <body>
-<main>
-  <img class="logo" src="{SITIO}/assets/logo.svg" alt="Vota Informado">
-  <h1>{t}</h1>
-  <p>{d}</p>
-  <a class="boton abrir" id="abrir" href="{intent}" hidden>Abrir en la app</a>
-  <a class="boton tienda" id="ios" href="{APP_STORE}">Descargar en el App Store</a>
-  <a class="boton tienda" id="android" href="{PLAY_STORE}">Descargar en Google Play</a>
-  <small>Si ya tienes Vota Informado, este enlace abre la app.</small>
-</main>
+<noscript>
+  <p><a href="{APP_STORE}">Descargar en el App Store</a></p>
+  <p><a href="{PLAY_STORE}">Descargar en Google Play</a></p>
+</noscript>
 <script>
+  // Sin app instalada se llega aquí: directo a la tienda del teléfono (en computador, al sitio con ambas tiendas).
   var ua = navigator.userAgent;
-  if (/android/i.test(ua)) {{ document.getElementById('abrir').hidden = false; document.getElementById('ios').hidden = true; }}
-  else if (/iphone|ipad|ipod/i.test(ua)) {{ document.getElementById('android').hidden = true; }}
+  var ios = /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  location.replace(ios ? "{APP_STORE}" : /android/i.test(ua) ? "{PLAY_STORE}" : "{SITIO}");
 </script>
 </body>
 </html>"""
