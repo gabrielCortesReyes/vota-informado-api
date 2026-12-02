@@ -90,10 +90,25 @@ def candidatos(db: Session) -> list[Candidato]:
         apellido = re.escape(_norm(p.last_name).strip())
         nombres = [re.escape(n) for n in _norm(p.first_name).split() if len(n) >= 3 and n not in ("del", "las", "los")]
         patrones = [re.compile(rf"\b{n}\s+{apellido}\b") for n in nombres]
-        if por_apellido[_norm(p.last_name)] == 1:
+        if _es_homonimo(p):
+            # comparte nombre con una figura pública: solo cuenta con el segundo apellido o «diputado … Kast»
+            patrones = [re.compile(rf"\bdiputad[oa]\s+(?:[a-z]+\s+){{0,2}}?{apellido}\b")]
+            if p.second_last_name:
+                patrones.append(re.compile(rf"\b{apellido}\s+{re.escape(_norm(p.second_last_name).strip())}\b"))
+        elif por_apellido[_norm(p.last_name)] == 1:
             patrones.append(re.compile(rf"\bdiputad[oa]s?\s+(?:[a-z]+\s+){{0,2}}?{apellido}\b"))
         salida.append(Candidato(p, patrones))
     return salida
+
+
+# Diputados que comparten nombre de pila y apellido con una figura pública más nombrada en la prensa.
+# Para ellos no basta «José Antonio Kast»: hace falta el segundo apellido o que la nota diga «diputado».
+HOMONIMOS = ("jose antonio kast",)
+
+
+def _es_homonimo(p: Parliamentarian) -> bool:
+    nombre = _norm(f"{p.first_name} {p.last_name}")
+    return any(re.search(rf"\b{h}\b", nombre) for h in HOMONIMOS)
 
 
 def mencionados(texto: str, cands: list[Candidato]) -> list[Parliamentarian]:
@@ -212,6 +227,12 @@ def _recortar(texto: str, n: int) -> str:
     return texto if len(texto) <= n else texto[:n - 1].rsplit(" ", 1)[0] + "…"
 
 
+def _sin_pie_wordpress(texto: str) -> str:
+    """Quita el pie que WordPress agrega a la bajada: «The post X appeared first on Y.» / «La entrada X se publicó primero en Y.»"""
+    t = re.sub(r"\s*(The post .*? appeared first on|La entrada .*? se public[oó] primero en) .*$", "", texto, flags=re.S)
+    return t.strip()
+
+
 def leer_feed(xml_texto: str) -> list[dict]:
     """Ítems de un RSS 2.0: título, enlace, fecha (UTC sin zona), bajada y texto (si el feed lo trae)."""
     raiz = ElementTree.fromstring(xml_texto)
@@ -227,7 +248,7 @@ def leer_feed(xml_texto: str) -> list[dict]:
         except (TypeError, ValueError):
             fecha = None
         items.append({"titulo": titulo, "url": enlace, "fecha": fecha,
-                      "bajada": texto_plano(it.findtext("description")),
+                      "bajada": _sin_pie_wordpress(texto_plano(it.findtext("description"))),
                       "texto": texto_plano(it.findtext("content:encoded", namespaces=_NS))})
     return items
 

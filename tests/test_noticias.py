@@ -42,7 +42,8 @@ def _camara(peticiones, bloquear=False):
     return lambda **kw: httpx.AsyncClient(transport=httpx.MockTransport(responder), **kw)
 
 
-DIPUTADOS = {95001: ("CAMILA ANDREA", "ROJO"), 95002: ("TOMÁS", "IBARRA"), 95003: ("ELENA", "SOTO")}
+DIPUTADOS = {95001: ("CAMILA ANDREA", "ROJO"), 95002: ("TOMÁS", "IBARRA"), 95003: ("ELENA", "SOTO"),
+             95004: ("JOSÉ ANTONIO", "KAST", "ADRIASOLA")}
 
 
 @pytest.fixture(autouse=True, scope="module")
@@ -64,9 +65,9 @@ def _id(external_id: int) -> int:
     try:
         p = db.query(Parliamentarian).filter_by(chamber="diputado", external_id=external_id).first()
         if not p:
-            nombre, apellido = DIPUTADOS[external_id]
+            nombre, apellido, *segundo = DIPUTADOS[external_id]
             p = Parliamentarian(chamber="diputado", external_id=external_id, first_name=nombre, last_name=apellido,
-                                current=True)
+                                second_last_name=segundo[0] if segundo else None, current=True)
             db.add(p)
             db.commit()
         return p.id
@@ -188,3 +189,28 @@ def test_bloqueo_cloudflare(api, monkeypatch):
 
 def test_noticias_parlamentario_inexistente(api):
     assert api.get("/parlamentarios/999999/noticias").status_code == 404
+
+
+def test_homonimo_y_pie_wordpress(api):
+    """El diputado Kast no se confunde con el Presidente; el pie «The post … appeared first on …» se descarta."""
+    _limpiar()
+    db = SessionLocal()
+    try:
+        cands = noticias.candidatos(db)
+        kast = _id(95004)
+
+        def nombra_a_kast(texto):
+            return kast in [p.id for p in noticias.mencionados(texto, cands)]
+
+        assert not nombra_a_kast("El presidente José Antonio Kast firmó el decreto.")
+        assert not nombra_a_kast("José Antonio Kast viaja a España.")
+        assert nombra_a_kast("El diputado José Antonio Kast Adriasola presentó un proyecto.")
+        assert nombra_a_kast("Lo pidió el diputado Kast.")
+        assert nombra_a_kast("Kast Adriasola votó a favor.")
+    finally:
+        db.close()
+
+    rss = """<rss version="2.0"><channel><item><title>Mulet denuncia</title><link>https://m.cl/a/</link>
+      <description><![CDATA[<p>El diputado Ibarra votó.</p><p>The post Mulet denuncia appeared first on Medio.</p>]]>
+      </description></item></channel></rss>"""
+    assert noticias.leer_feed(rss)[0]["bajada"] == "El diputado Ibarra votó."
