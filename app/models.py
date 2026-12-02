@@ -598,3 +598,46 @@ class CausaEvento(Base):
     fuente_orden = Column(Integer, nullable=True)             # índice de la fuente en Causa.fuentes
 
     causa = relationship("Causa", back_populates="eventos")
+
+
+# --- Noticias de prensa oficial (app/noticias.py) ----------------------------------------
+
+class Noticia(Base):
+    """Nota sobre diputados con su resumen: prensa institucional (Centro de Prensa de la Cámara, camara.cl/cms)
+    o prensa general encontrada con la búsqueda web de Claude (fuente="prensa", se rotula como no oficial)."""
+    __tablename__ = "noticias"
+    __table_args__ = (UniqueConstraint("fuente", "externo_id"),)
+
+    id = Column(Integer, primary_key=True)
+    fuente = Column(String(20), nullable=False)                # "camara" (oficial) | "prensa" (medios, no oficial)
+    externo_id = Column(String(50), nullable=False)            # id del post en el WordPress de la fuente
+    url = Column(String(500), nullable=False)
+    titulo = Column(String(300), nullable=False)
+    emisor = Column(String(150), nullable=True)                # medio, en notas de prensa
+    extracto = Column(Text, nullable=True)                     # bajada que publica la propia fuente
+    resumen = Column(Text, nullable=True)                      # resumen en lenguaje simple
+    resumen_ia = Column(Boolean, nullable=False, default=False)  # True: lo escribió Claude; False: es el extracto oficial
+    publicada_at = Column(TIMESTAMP, nullable=False, index=True)
+    created_at = Column(TIMESTAMP, server_default=func.current_timestamp(), nullable=False)
+
+    menciones = relationship("NoticiaParlamentario", back_populates="noticia", cascade="all, delete-orphan")
+
+
+class NoticiaParlamentario(Base):
+    """Diputado nombrado en una noticia, con lo que la nota dice que hizo."""
+    __tablename__ = "noticia_parlamentarios"
+
+    noticia_id = Column(Integer, ForeignKey("noticias.id", ondelete="CASCADE"), primary_key=True)
+    parliamentarian_id = Column(Integer, ForeignKey("parliamentarians.id", ondelete="CASCADE"), primary_key=True, index=True)
+    rol = Column(Text, nullable=True)
+
+    noticia = relationship("Noticia", back_populates="menciones")
+
+
+class NoticiaBusqueda(Base):
+    """Última búsqueda de prensa general por diputado: cada corrida busca a los que llevan más tiempo sin buscar."""
+    __tablename__ = "noticia_busquedas"
+
+    parliamentarian_id = Column(Integer, ForeignKey("parliamentarians.id", ondelete="CASCADE"), primary_key=True)
+    buscado_at = Column(TIMESTAMP, nullable=False)
+    encontradas = Column(Integer, nullable=False, default=0)

@@ -46,5 +46,18 @@ gcloud run jobs deploy "$SYNC_JOB" --image="$IMAGE" --region="$REGION" \
   --set-env-vars="$ENV_VARS" \
   --set-secrets="$SECRETS"
 
+# Noticias: el resumen con Claude es opcional (secreto anthropic-api-key; ver deploy/README.md)
+NOTICIAS_SECRETS="$SECRETS"
+if gcloud secrets describe anthropic-api-key >/dev/null 2>&1; then
+  NOTICIAS_SECRETS="$SECRETS,ANTHROPIC_API_KEY=anthropic-api-key:latest"
+fi
+echo "▶ Desplegando el job de noticias ($NOTICIAS_JOB)"
+gcloud run jobs deploy "$NOTICIAS_JOB" --image="$IMAGE" --region="$REGION" \
+  --service-account="$RUN_EMAIL" --command=python --args=-m,app.cli,noticias \
+  --cpu=1 --memory=512Mi --max-retries=0 --task-timeout=20m \
+  --set-cloudsql-instances="$CONN" \
+  --set-env-vars="$ENV_VARS" \
+  --set-secrets="$NOTICIAS_SECRETS"
+
 URL=$(gcloud run services describe "$SERVICE" --region="$REGION" --format="value(status.url)")
 echo "✅ API: $URL   Docs: $URL/docs"

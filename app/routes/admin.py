@@ -22,6 +22,7 @@ from app import gastos, gastos_camara
 from app.schemas import GastosImportIn, GastosImportOut, GastosResumenImportOut
 from app.proyectos import sincronizar_proyectos
 from app.causas import guardar_causas
+from app.noticias import sincronizar_noticias
 from app.schemas import CausasDiputadoIn, CausasImportOut
 
 router = APIRouter(prefix="/admin", tags=["Administración"], dependencies=[Depends(admin_user)])
@@ -355,3 +356,20 @@ def guardar_causas_diputado(datos: CausasDiputadoIn, diputado_id: int, db: Sessi
     if not parl:
         raise HTTPException(404, "Diputado no encontrado")
     return guardar_causas(db, parl, datos)
+
+
+# --- Noticias de prensa oficial ------------------------------------------------------------
+
+async def _noticias_en_segundo_plano(dias: int | None) -> None:
+    db = SessionLocal()
+    try:
+        await sincronizar_noticias(db, dias=dias)
+    finally:
+        db.close()
+
+
+@router.post("/noticias/sincronizar", status_code=202,
+             summary="Lee la prensa oficial de la Cámara y guarda las notas que nombran a diputados (lo hace el job programado)")
+async def sincronizar_noticias_admin(background: BackgroundTasks, dias: int | None = Query(None, ge=1, le=90)):
+    background.add_task(_noticias_en_segundo_plano, dias)
+    return {"message": "Lectura de noticias iniciada; revisa GET /parlamentarios/{id}/noticias en unos minutos"}

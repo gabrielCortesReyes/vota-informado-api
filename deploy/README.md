@@ -4,6 +4,7 @@ Arquitectura:
 
 ```
 Cloud Scheduler (05:00 diario) ──▶ Cloud Run Job "vota-informado-sync"  (python -m app.cli sincronizar)
+Cloud Scheduler (09, 14, 20 h) ──▶ Cloud Run Job "vota-informado-noticias" (python -m app.cli noticias)
                                               │
 Usuarios ──▶ Cloud Run "vota-informado" (API) ─┴──▶ Cloud SQL PostgreSQL 16 (vota_informado)
                          │                         Secret Manager: app-secret-key, postgres-password
@@ -66,3 +67,25 @@ gcloud run services logs read vota-informado --region=us-central1
 gcloud run jobs executions list --job=vota-informado-sync --region=us-central1
 gcloud sql connect vota-informado-db --user=vota_informado --database=vota_informado
 ```
+
+
+## Noticias de prensa oficial
+
+El job `vota-informado-noticias` lee el Centro de Prensa de la Cámara (`camara.cl/cms`, WordPress) tres veces al
+día y guarda las notas que nombran a diputados (`GET /parlamentarios/{id}/noticias`). Ver `app/noticias.py`.
+
+- **Resúmenes con Claude (opcional).** Sin clave, se muestra la bajada que escribe la propia Cámara. Para que
+  Claude escriba un resumen simple y qué hizo cada diputado en la nota:
+  ```bash
+  printf '%s' 'sk-ant-...' | gcloud secrets create anthropic-api-key --data-file=-
+  gcloud secrets add-iam-policy-binding anthropic-api-key \
+    --member=serviceAccount:vota-informado-run@vota-informado-513922.iam.gserviceaccount.com \
+    --role=roles/secretmanager.secretAccessor
+  ./deploy/deploy.sh   # el job toma el secreto si existe
+  ```
+  Modelo: `NOTICIAS_MODELO` (por defecto `claude-opus-5-5`).
+- **Cloudflare.** camara.cl puede bloquear accesos automáticos. El lector se identifica y no intenta saltarse la
+  protección: si lo bloquean, el job termina con error y lo dice en el log
+  (`gcloud logging read 'resource.labels.job_name="vota-informado-noticias"' --limit=20`).
+- Primera carga (últimos 30 días):
+  `gcloud run jobs execute vota-informado-noticias --region=us-central1 --args=-m,app.cli,noticias,--dias,30 --wait`

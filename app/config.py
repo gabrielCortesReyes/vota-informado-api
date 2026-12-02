@@ -63,3 +63,17 @@ INFOPROBIDAD_URL = os.getenv("INFOPROBIDAD_URL", "https://www.infoprobidad.cl")
 CAMARA_WEB_URL = os.getenv("CAMARA_WEB_URL", "https://www.camara.cl")
 GASTOS_USER_AGENT = os.getenv("GASTOS_USER_AGENT", "VotaInformado/3.0 (gastos de transparencia; https://opendata.camara.cl/)")
 GASTOS_PAUSA_SEGUNDOS = float(os.getenv("GASTOS_PAUSA_SEGUNDOS", "2"))
+
+# Noticias de prensa oficial (app/noticias.py): Centro de Prensa de la Cámara (WordPress en camara.cl/cms).
+# Igual que los gastos, está detrás de Cloudflare: el lector se identifica y no intenta saltarse un bloqueo.
+NOTICIAS_USER_AGENT = os.getenv("NOTICIAS_USER_AGENT", "VotaInformado/3.0 (noticias de prensa oficial; https://opendata.camara.cl/)")
+NOTICIAS_DIAS = int(os.getenv("NOTICIAS_DIAS", "7"))              # cuántos días hacia atrás revisa cada corrida
+NOTICIAS_PAUSA_SEGUNDOS = float(os.getenv("NOTICIAS_PAUSA_SEGUNDOS", "2"))
+# Resúmenes con Claude: opcionales. Sin ANTHROPIC_API_KEY se muestra la bajada que escribe la propia Cámara.
+ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
+NOTICIAS_MODELO = os.getenv("NOTICIAS_MODELO", "claude-opus-5-5")
+# Prensa general (no oficial) con la búsqueda web de Claude; requiere ANTHROPIC_API_KEY. Cada corrida busca a
+# PRENSA_POR_CORRIDA diputados (los que llevan más tiempo sin buscar), con notas de los últimos PRENSA_DIAS días.
+PRENSA_POR_CORRIDA = int(os.getenv("PRENSA_POR_CORRIDA", "10"))
+PRENSA_DIAS = int(os.getenv("PRENSA_DIAS", "14"))
+PRENSA_BUSQUEDAS_MAX = int(os.getenv("PRENSA_BUSQUEDAS_MAX", "3"))   # búsquedas web por diputado

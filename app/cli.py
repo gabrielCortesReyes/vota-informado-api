@@ -13,6 +13,9 @@
                                                    app/data/gastos_congresovisible.json)
   python -m app.cli resumenes [--actualizar]       Carga los resúmenes de app/data/resumenes (solo los que faltan;
                                                    con --actualizar reemplaza también los que cambiaron)
+  python -m app.cli noticias [--dias N] [--prensa N] [--sin-ia]
+                                                   Prensa oficial de la Cámara y prensa general (Claude) de N
+                                                   diputados, con su resumen (ver app/noticias.py)
   python -m app.cli admin correo@ejemplo.cl         Da rol de administrador a un usuario
 """
 import asyncio
@@ -27,6 +30,7 @@ from app.sync import sincronizar_todo
 from app.comisiones import sincronizar_comisiones
 from app import gastos, gastos_camara
 from app.resumenes import importar_resumenes
+from app.noticias import sincronizar_noticias
 
 
 def main(args: list[str]) -> None:
@@ -77,6 +81,14 @@ def main(args: list[str]) -> None:
             print(gastos.importar_resumen(db, json.loads(ruta.read_text(encoding="utf-8"))))
         elif args[:1] == ["resumenes"]:
             print(importar_resumenes(db, actualizar="--actualizar" in args))
+        elif args[:1] == ["noticias"]:
+            dias = int(args[args.index("--dias") + 1]) if "--dias" in args else None
+            prensa = int(args[args.index("--prensa") + 1]) if "--prensa" in args else None
+            resultado = asyncio.run(sincronizar_noticias(db, dias=dias, usar_ia=False if "--sin-ia" in args else None,
+                                                         prensa=prensa))
+            print(resultado)
+            if resultado["bloqueado"]:
+                sys.exit(1)  # que el job de Cloud Run quede como fallido y se note
         elif args[:1] == ["admin"] and len(args) == 2:
             cred = db.query(UserCredentials).filter(UserCredentials.username == args[1].lower()).first()
             if not cred:
