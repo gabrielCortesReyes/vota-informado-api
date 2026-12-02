@@ -214,3 +214,18 @@ def test_homonimo_y_pie_wordpress(api):
       <description><![CDATA[<p>El diputado Ibarra votó.</p><p>The post Mulet denuncia appeared first on Medio.</p>]]>
       </description></item></channel></rss>"""
     assert noticias.leer_feed(rss)[0]["bajada"] == "El diputado Ibarra votó."
+
+
+def test_titulo_con_enlace_html():
+    """Interferencia publica el título como <a href=…>: se guarda el texto y el enlace real."""
+    rss = """<rss version="2.0"><channel>
+      <item><title>&lt;a href="/articulos/los-78"&gt;Estos son los 78 diputados&lt;/a&gt;</title>
+        <link>https://interferencia.cl/&lt;a href="/articulos/los-78"&gt;Estos son los 78 diputados&lt;/a&gt;</link></item>
+      <item><title>&lt;a href="/articulos/otra"&gt;Otra&lt;/a&gt;</title><link>&lt;a href="/articulos/otra"&gt;Otra&lt;/a&gt;</link></item>
+      <item><title>Normal</title><link>https://medio.cl/a%C3%B1o/</link></item>
+    </channel></rss>"""
+    items = noticias.leer_feed(rss, base="https://interferencia.cl/rss.xml")
+    assert [(i["titulo"], i["url"]) for i in items] == [
+        ("Estos son los 78 diputados", "https://interferencia.cl/articulos/los-78"),
+        ("Otra", "https://interferencia.cl/articulos/otra"),
+        ("Normal", "https://medio.cl/a%C3%B1o/")]

@@ -28,6 +28,7 @@ import unicodedata
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
+from urllib.parse import unquote, urljoin
 from xml.etree import ElementTree
 
 import httpx
@@ -233,13 +234,24 @@ def _sin_pie_wordpress(texto: str) -> str:
     return t.strip()
 
 
-def leer_feed(xml_texto: str) -> list[dict]:
+_HREF = re.compile(r"""<a[^>]*href=["']([^"']+)""")
+
+
+def leer_feed(xml_texto: str, base: str = "") -> list[dict]:
     """Ítems de un RSS 2.0: título, enlace, fecha (UTC sin zona), bajada y texto (si el feed lo trae)."""
     raiz = ElementTree.fromstring(xml_texto)
     items = []
     for it in raiz.iter("item"):
-        titulo = html.unescape((it.findtext("title") or "").strip())
+        titulo_crudo = html.unescape((it.findtext("title") or "").strip())
         enlace = (it.findtext("link") or "").strip()
+        titulo = texto_plano(titulo_crudo)  # algunos feeds (Interferencia) traen el título como <a href=…>
+        if "%3ca" in enlace.lower():
+            enlace = unquote(enlace)
+        href = None
+        if "<a" in enlace or not enlace.startswith("http"):
+            href = _HREF.search(html.unescape(enlace)) or _HREF.search(titulo_crudo)
+        if href:
+            enlace = urljoin(enlace if enlace.startswith("http") else base, href.group(1))
         if not titulo or not enlace.startswith("http"):
             continue
         try:
@@ -270,7 +282,7 @@ async def sincronizar_prensa(db: Session, feeds: dict[str, str] | None = None, d
             try:
                 r = await http.get(url)
                 r.raise_for_status()
-                items = leer_feed(r.text)
+                items = leer_feed(r.text, base=url)
             except (httpx.HTTPError, ElementTree.ParseError) as e:
                 resultado["errores"].append(f"{medio}: {e}")
                 logger.warning(f"Prensa: no se pudo leer {medio} ({url}): {e}")
