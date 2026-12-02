@@ -38,6 +38,16 @@ class NoticiasOut(BaseModel):
     items: list[NoticiaOut]
 
 
+def _rol(rol: Optional[str], resumen: Optional[str]) -> Optional[str]:
+    """Sin la cita si repite el resumen (pasa cuando la bajada misma nombra al diputado)."""
+    if rol and resumen:
+        a, b = rol.rstrip("…"), resumen.rstrip("…")
+        k = min(len(a), len(b), 120)
+        if k >= 40 and a[:k] == b[:k]:
+            return None
+    return rol
+
+
 @router.get("/parlamentarios/{parl_id}/noticias", response_model=NoticiasOut,
             summary="Noticias que nombran al diputado: prensa oficial de la Cámara y prensa general (no oficial)")
 def ver_noticias(parl_id: int, limit: int = Query(20, ge=1, le=100), offset: int = Query(0, ge=0),
@@ -52,4 +62,4 @@ def ver_noticias(parl_id: int, limit: int = Query(20, ge=1, le=100), offset: int
         aviso_prensa=AVISO_PRENSA, total=q.count(),
         items=[NoticiaOut(id=n.id, titulo=n.titulo, url=n.url, oficial=n.fuente == FUENTE,
                           emisor=n.emisor or (EMISOR if n.fuente == FUENTE else "Prensa"), publicada_at=n.publicada_at,
-                          resumen=n.resumen, resumen_ia=n.resumen_ia, rol=rol) for n, rol in filas])
+                          resumen=n.resumen, resumen_ia=n.resumen_ia, rol=_rol(rol, n.resumen)) for n, rol in filas])

@@ -172,7 +172,8 @@ def test_prensa_rss(api, monkeypatch):
     nota = rojo["items"][0]
     assert (nota["emisor"], nota["oficial"], nota["resumen_ia"]) == ("Medio de Prueba", False, False)
     assert nota["url"] == "https://medio.cl/2026/11/30/rojo-transporte/"
-    assert nota["rol"].startswith("La diputada Camila Rojo presentó") and len(nota["rol"]) <= 300
+    assert nota["resumen"].startswith("La diputada Camila Rojo presentó")
+    assert nota["rol"] is None  # la cita repetiría el resumen
     assert len(nota["resumen"]) <= 300 and nota["resumen"].endswith("…")
     assert "no son fuente oficial" in rojo["aviso_prensa"]
     assert api.get(f"/parlamentarios/{_id(95002)}/noticias").json()["total"] == 0  # la nota de Ibarra es antigua
@@ -229,3 +230,10 @@ def test_titulo_con_enlace_html():
         ("Estos son los 78 diputados", "https://interferencia.cl/articulos/los-78"),
         ("Otra", "https://interferencia.cl/articulos/otra"),
         ("Normal", "https://medio.cl/a%C3%B1o/")]
+
+
+def test_rol_que_repite_el_resumen():
+    from app.routes.noticias import _rol
+    assert _rol("La alcaldesa reprochó al diputado Mulet y remarcó que las críticas fueron netamente políticas.",
+                "La alcaldesa reprochó al diputado Mulet y remarcó que las críticas fueron neta…") is None
+    assert _rol("El diputado Mulet denunció amenazas.", "Otra bajada.") == "El diputado Mulet denunció amenazas."
