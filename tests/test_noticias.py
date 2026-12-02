@@ -1,16 +1,15 @@
 """Noticias de prensa oficial (Centro de Prensa de la Cámara, WordPress): detección de diputados nombrados,
 resumen oficial o con IA, bloqueo de Cloudflare y endpoint de la ficha."""
 import asyncio
-import json
 from datetime import datetime, timedelta, timezone
-from types import SimpleNamespace
+from email.utils import format_datetime
 
 import httpx
 import pytest
 
 from app import noticias
 from app.database import SessionLocal
-from app.models import Noticia, NoticiaBusqueda, Parliamentarian
+from app.models import Noticia, Parliamentarian
 
 
 def _fecha(dias_atras: float) -> str:
@@ -76,9 +75,10 @@ def _id(external_id: int) -> int:
 
 
 def _correr(**kw) -> dict:
+    """Solo la Cámara (sin_prensa)."""
     db = SessionLocal()
     try:
-        return asyncio.run(noticias.sincronizar_noticias(db, **kw))
+        return asyncio.run(noticias.sincronizar_camara(db, **kw))
     finally:
         db.close()
 
@@ -103,10 +103,10 @@ def test_menciones_y_resumen_oficial(api, monkeypatch):
     _limpiar()
     peticiones = []
     monkeypatch.setattr(noticias, "_cliente", _camara(peticiones))
-    r = _correr(usar_ia=False)
+    r = _correr()
     assert r["bloqueado"] is None and r["revisadas"] == 3
     # 501 nombra a Camila Rojo y a Ibarra; 502 a nadie; 503 a «Tomás Ibarra» (sin IA no se distingue el homónimo)
-    assert (r["nuevas"], r["sin_diputados"], r["resumen_ia"]) == (2, 1, 0)
+    assert (r["nuevas"], r["sin_diputados"]) == (2, 1)
     assert peticiones[0].headers["user-agent"].startswith("VotaInformado")
 
     rojo = api.get(f"/parlamentarios/{_id(95001)}/noticias").json()
@@ -123,92 +123,58 @@ def test_menciones_y_resumen_oficial(api, monkeypatch):
     assert api.get(f"/parlamentarios/{_id(95003)}/noticias").json()["total"] == 0
 
     # la segunda corrida no duplica
-    assert _correr(usar_ia=False)["nuevas"] == 0
+    assert _correr()["nuevas"] == 0
 
 
-def test_resumen_con_ia(api, monkeypatch):
+def _rss_fecha(dias_atras: float) -> str:
+    return format_datetime(datetime.now(timezone.utc) - timedelta(days=dias_atras))
+
+
+RSS = f"""<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+  xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Medio</title>
+  <item><title>Diputada Rojo presenta proyecto de transporte rural</title>
+    <link>https://medio.cl/2026/11/30/rojo-transporte/</link><pubDate>{_rss_fecha(2)}</pubDate>
+    <description><![CDATA[<p>La diputada Camila Rojo presentó un proyecto para mejorar los recorridos rurales. {"Detalle " * 80}</p>]]></description>
+    <content:encoded><![CDATA[<p>El texto completo.</p>]]></content:encoded></item>
+  <item><title>Nota antigua del diputado Ibarra</title><link>https://medio.cl/vieja/</link>
+    <pubDate>{_rss_fecha(30)}</pubDate><description>El diputado Ibarra habló.</description></item>
+  <item><title>Sin diputados</title><link>https://medio.cl/otra/</link><pubDate>{_rss_fecha(1)}</pubDate>
+    <description>Nada que ver.</description></item>
+</channel></rss>"""
+
+
+def test_prensa_rss(api, monkeypatch):
+    """RSS de medios: guarda solo notas recientes que nombran a diputados; un medio caído no detiene a los demás."""
     _limpiar()
-    monkeypatch.setattr(noticias, "_cliente", _camara([]))
-    pedidos = []
+    peticiones = []
 
-    async def create(**kw):
-        pedidos.append(kw)
-        ids = [int(x.split(":")[0]) for x in kw["messages"][0]["content"].split("- id ")[1:]]
-        es_homonimo = "alcalde" in kw["messages"][0]["content"]
-        datos = {"resumen": "Resumen simple.",
-                 "diputados": [{"id": i, "es_la_persona": not es_homonimo, "que_hizo": f"Hizo algo ({i})."} for i in ids]}
-        return SimpleNamespace(stop_reason="end_turn", content=[SimpleNamespace(type="text", text=json.dumps(datos))])
+    def responder(request: httpx.Request) -> httpx.Response:
+        peticiones.append(request)
+        if request.url.host == "caido.cl":
+            return httpx.Response(403, text="Forbidden")
+        return httpx.Response(200, text=RSS, headers={"content-type": "application/rss+xml"})
 
-    monkeypatch.setattr(noticias, "_anthropic", SimpleNamespace(beta=SimpleNamespace(messages=SimpleNamespace(create=create))))
-    r = _correr(usar_ia=True, prensa=0)
-    # el homónimo (nota 503) se descarta
-    assert (r["nuevas"], r["resumen_ia"], r["sin_diputados"]) == (1, 1, 2)
-    assert pedidos[0]["output_config"]["format"]["type"] == "json_schema"
-    rojo = api.get(f"/parlamentarios/{_id(95001)}/noticias").json()["items"][0]
-    assert rojo["resumen"] == "Resumen simple." and rojo["resumen_ia"] is True
-    assert rojo["rol"] == f"Hizo algo ({_id(95001)})."
-    assert api.get(f"/parlamentarios/{_id(95002)}/noticias").json()["total"] == 1
-
-
-class _Bloque(SimpleNamespace):
-    def model_dump(self):
-        return dict(vars(self))
-
-
-def test_prensa_general_con_busqueda_web(api, monkeypatch):
-    """Claude busca prensa de un diputado: solo se aceptan enlaces que vinieron de la búsqueda; se rotula no oficial."""
-    _limpiar()
-    db = SessionLocal()
-    db.query(NoticiaBusqueda).delete()
-    db.commit()
-    db.close()
-    pedidos = []
-    url = "https://www.biobiochile.cl/noticias/2026/11/28/diputada-rojo.shtml"
-
-    async def create(**kw):
-        pedidos.append(kw)
-        resultados = _Bloque(type="web_search_tool_result", content=[
-            {"type": "web_search_result", "url": url, "title": "Diputada Rojo presenta proyecto"}])
-        respuesta = {"noticias": [
-            {"url": url, "titulo": "Diputada Rojo presenta proyecto", "medio": "BioBioChile",
-             "fecha": _fecha(3)[:10], "resumen": "Presentó un proyecto de vivienda.", "que_hizo": "Presentó el proyecto."},
-            {"url": "https://inventado.cl/nota", "titulo": "Enlace que no vino de la búsqueda", "medio": "X",
-             "fecha": _fecha(3)[:10], "resumen": "-", "que_hizo": "-"}]}
-        texto = _Bloque(type="text", text="Encontré esto:\n" + json.dumps(respuesta))
-        return SimpleNamespace(stop_reason="end_turn", content=[resultados, texto])
-
-    monkeypatch.setattr(noticias, "_anthropic", SimpleNamespace(beta=SimpleNamespace(messages=SimpleNamespace(create=create))))
-    _id(95001)
+    monkeypatch.setattr(noticias, "_cliente", lambda **kw: httpx.AsyncClient(transport=httpx.MockTransport(responder), **kw))
+    monkeypatch.setattr(noticias, "NOTICIAS_PAUSA_SEGUNDOS", 0)
+    feeds = {"Medio Caído": "https://caido.cl/feed/", "Medio de Prueba": "https://medio.cl/feed/"}
     db = SessionLocal()
     try:
-        # solo Camila Rojo «nunca buscada»: los demás quedan marcados como buscados recién
-        for e in (95002, 95003):
-            db.add(NoticiaBusqueda(parliamentarian_id=_id(e), buscado_at=datetime.now()))
-        for p in db.query(Parliamentarian).filter(Parliamentarian.chamber == "diputado",
-                                                  ~Parliamentarian.external_id.in_(list(DIPUTADOS))):
-            db.add(NoticiaBusqueda(parliamentarian_id=p.id, buscado_at=datetime.now()))
-        db.commit()
-        r = asyncio.run(noticias.sincronizar_prensa(db, limite=1))
+        r = asyncio.run(noticias.sincronizar_prensa(db, feeds=feeds))
+        assert asyncio.run(noticias.sincronizar_prensa(db, feeds=feeds))["nuevas"] == 0  # no duplica
     finally:
         db.close()
-    assert r == {"diputados": 1, "fallidas": 0, "nuevas": 1, "menciones": 1}
-    assert "Camila Andrea Rojo" in pedidos[0]["messages"][0]["content"]
-    assert pedidos[0]["tools"][0]["type"] == "web_search_20260209"
+    assert (r["medios"], r["items"], r["nuevas"], r["menciones"]) == (1, 2, 1, 1)
+    assert "Medio Caído" in r["errores"][0]
+    assert peticiones[0].headers["user-agent"].startswith("VotaInformado")
+
     rojo = api.get(f"/parlamentarios/{_id(95001)}/noticias").json()
-    assert "no son fuente oficial" in rojo["aviso_prensa"]
     nota = rojo["items"][0]
-    assert (nota["url"], nota["emisor"], nota["oficial"], nota["resumen_ia"]) == (url, "BioBioChile", False, True)
-    assert nota["rol"] == "Presentó el proyecto." and rojo["total"] == 1
-
-    # la siguiente corrida busca a otro (el que lleva más tiempo) y no duplica la nota
-    db = SessionLocal()
-    try:
-        assert asyncio.run(noticias.sincronizar_prensa(db, limite=1))["nuevas"] == 0
-        db.query(NoticiaBusqueda).delete()
-        db.commit()
-    finally:
-        db.close()
-    assert "Camila" not in pedidos[1]["messages"][0]["content"]
+    assert (nota["emisor"], nota["oficial"], nota["resumen_ia"]) == ("Medio de Prueba", False, False)
+    assert nota["url"] == "https://medio.cl/2026/11/30/rojo-transporte/"
+    assert nota["rol"].startswith("La diputada Camila Rojo presentó") and len(nota["rol"]) <= 300
+    assert len(nota["resumen"]) <= 300 and nota["resumen"].endswith("…")
+    assert "no son fuente oficial" in rojo["aviso_prensa"]
+    assert api.get(f"/parlamentarios/{_id(95002)}/noticias").json()["total"] == 0  # la nota de Ibarra es antigua
 
 
 def test_bloqueo_cloudflare(api, monkeypatch):
@@ -216,7 +182,7 @@ def test_bloqueo_cloudflare(api, monkeypatch):
     _limpiar()
     peticiones = []
     monkeypatch.setattr(noticias, "_cliente", _camara(peticiones, bloquear=True))
-    r = _correr(usar_ia=False)
+    r = _correr()
     assert "403" in r["bloqueado"] and len(peticiones) == 1 and r["nuevas"] == 0
 
 

@@ -603,8 +603,8 @@ class CausaEvento(Base):
 # --- Noticias de prensa oficial (app/noticias.py) ----------------------------------------
 
 class Noticia(Base):
-    """Nota sobre diputados con su resumen: prensa institucional (Centro de Prensa de la Cámara, camara.cl/cms)
-    o prensa general encontrada con la búsqueda web de Claude (fuente="prensa", se rotula como no oficial)."""
+    """Nota sobre diputados: prensa institucional (Centro de Prensa de la Cámara, camara.cl/cms) o prensa general
+    leída de los RSS de medios (fuente="prensa", se rotula como no oficial)."""
     __tablename__ = "noticias"
     __table_args__ = (UniqueConstraint("fuente", "externo_id"),)
 
@@ -615,8 +615,8 @@ class Noticia(Base):
     titulo = Column(String(300), nullable=False)
     emisor = Column(String(150), nullable=True)                # medio, en notas de prensa
     extracto = Column(Text, nullable=True)                     # bajada que publica la propia fuente
-    resumen = Column(Text, nullable=True)                      # resumen en lenguaje simple
-    resumen_ia = Column(Boolean, nullable=False, default=False)  # True: lo escribió Claude; False: es el extracto oficial
+    resumen = Column(Text, nullable=True)                      # bajada del emisor (recortada en prensa)
+    resumen_ia = Column(Boolean, nullable=False, default=False)  # reservado: hoy siempre False (bajada del emisor)
     publicada_at = Column(TIMESTAMP, nullable=False, index=True)
     created_at = Column(TIMESTAMP, server_default=func.current_timestamp(), nullable=False)
 
@@ -633,11 +633,3 @@ class NoticiaParlamentario(Base):
 
     noticia = relationship("Noticia", back_populates="menciones")
 
-
-class NoticiaBusqueda(Base):
-    """Última búsqueda de prensa general por diputado: cada corrida busca a los que llevan más tiempo sin buscar."""
-    __tablename__ = "noticia_busquedas"
-
-    parliamentarian_id = Column(Integer, ForeignKey("parliamentarians.id", ondelete="CASCADE"), primary_key=True)
-    buscado_at = Column(TIMESTAMP, nullable=False)
-    encontradas = Column(Integer, nullable=False, default=0)

@@ -69,23 +69,17 @@ gcloud sql connect vota-informado-db --user=vota_informado --database=vota_infor
 ```
 
 
-## Noticias de prensa oficial
+## Noticias por diputado
 
-El job `vota-informado-noticias` lee el Centro de Prensa de la Cámara (`camara.cl/cms`, WordPress) tres veces al
-día y guarda las notas que nombran a diputados (`GET /parlamentarios/{id}/noticias`). Ver `app/noticias.py`.
+El job `vota-informado-noticias` corre tres veces al día y guarda las notas que nombran a diputados
+(`GET /parlamentarios/{id}/noticias`). Ver `app/noticias.py`. No usa IA ni claves externas.
 
-- **Resúmenes con Claude (opcional).** Sin clave, se muestra la bajada que escribe la propia Cámara. Para que
-  Claude escriba un resumen simple y qué hizo cada diputado en la nota:
-  ```bash
-  printf '%s' 'sk-ant-...' | gcloud secrets create anthropic-api-key --data-file=-
-  gcloud secrets add-iam-policy-binding anthropic-api-key \
-    --member=serviceAccount:vota-informado-run@vota-informado-513922.iam.gserviceaccount.com \
-    --role=roles/secretmanager.secretAccessor
-  ./deploy/deploy.sh   # el job toma el secreto si existe
-  ```
-  Modelo: `NOTICIAS_MODELO` (por defecto `claude-opus-5-5`).
-- **Cloudflare.** camara.cl puede bloquear accesos automáticos. El lector se identifica y no intenta saltarse la
-  protección: si lo bloquean, el job termina con error y lo dice en el log
-  (`gcloud logging read 'resource.labels.job_name="vota-informado-noticias"' --limit=20`).
-- Primera carga (últimos 30 días):
-  `gcloud run jobs execute vota-informado-noticias --region=us-central1 --args=-m,app.cli,noticias,--dias,30 --wait`
+- **Prensa oficial:** Centro de Prensa de la Cámara (`camara.cl/cms`, WordPress). Hoy Cloudflare responde 403 a
+  los accesos automáticos (probado el 2026-12-02): el lector se identifica, no intenta saltarse la protección y
+  lo informa en el log. Para habilitarla hay que pedirle a la Cámara que permita el acceso.
+- **Prensa general (no oficial):** RSS públicos de medios chilenos (`PRENSA_FEEDS` en `app/config.py`). Se guarda
+  título, enlace, fecha y un trozo de la bajada del medio; la app la rotula «no es fuente oficial».
+- El job termina con error solo si ningún medio respondió:
+  `gcloud logging read 'resource.labels.job_name="vota-informado-noticias"' --limit=20`
+- Primera carga (últimos 14 días de lo que traigan los feeds):
+  `gcloud run jobs execute vota-informado-noticias --region=us-central1 --wait`

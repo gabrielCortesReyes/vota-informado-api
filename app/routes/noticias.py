@@ -12,9 +12,9 @@ from app.noticias import EMISOR, FUENTE
 
 router = APIRouter(tags=["Noticias"])
 
-AVISO_IA = "Resumen escrito con IA (Claude) a partir de la nota oficial; revisa la fuente."
-AVISO_PRENSA = ("Las notas de prensa no son fuente oficial: las encuentra y resume una IA (Claude) a partir de "
-                "medios de comunicación. Revisa la nota original.")
+AVISO_IA = "Resumen escrito con IA a partir de la nota; revisa la fuente."
+AVISO_PRENSA = ("Las notas de prensa no son fuente oficial: vienen de los medios que las publican. "
+                "Revisa la nota original.")
 
 
 class NoticiaOut(BaseModel):

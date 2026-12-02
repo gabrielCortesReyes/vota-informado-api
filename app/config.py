@@ -1,4 +1,5 @@
 """Configuración leída desde variables de entorno (o un archivo .env)."""
+import json
 import logging
 import os
 from urllib.parse import quote_plus
@@ -69,11 +70,15 @@ GASTOS_PAUSA_SEGUNDOS = float(os.getenv("GASTOS_PAUSA_SEGUNDOS", "2"))
 NOTICIAS_USER_AGENT = os.getenv("NOTICIAS_USER_AGENT", "VotaInformado/3.0 (noticias de prensa oficial; https://opendata.camara.cl/)")
 NOTICIAS_DIAS = int(os.getenv("NOTICIAS_DIAS", "7"))              # cuántos días hacia atrás revisa cada corrida
 NOTICIAS_PAUSA_SEGUNDOS = float(os.getenv("NOTICIAS_PAUSA_SEGUNDOS", "2"))
-# Resúmenes con Claude: opcionales. Sin ANTHROPIC_API_KEY se muestra la bajada que escribe la propia Cámara.
-ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
-NOTICIAS_MODELO = os.getenv("NOTICIAS_MODELO", "claude-opus-5-5")
-# Prensa general (no oficial) con la búsqueda web de Claude; requiere ANTHROPIC_API_KEY. Cada corrida busca a
-# PRENSA_POR_CORRIDA diputados (los que llevan más tiempo sin buscar), con notas de los últimos PRENSA_DIAS días.
-PRENSA_POR_CORRIDA = int(os.getenv("PRENSA_POR_CORRIDA", "10"))
+# Prensa general (no oficial): RSS públicos de medios chilenos, revisados el 2026-12-02. Se puede reemplazar la
+# lista con PRENSA_FEEDS='{"Medio": "https://.../feed/", ...}' (JSON).
+PRENSA_FEEDS = json.loads(os.getenv("PRENSA_FEEDS") or "null") or {
+    "La Tercera": "https://www.latercera.com/arc/outboundfeeds/rss/?outputType=xml",
+    "CIPER": "https://www.ciperchile.cl/feed/",
+    "Diario y Radio Universidad de Chile": "https://radio.uchile.cl/feed/",
+    "The Clinic": "https://www.theclinic.cl/feed/",
+    "Ex-Ante": "https://www.ex-ante.cl/feed/",
+    "El Ciudadano": "https://www.elciudadano.com/feed/",
+    "Interferencia": "https://interferencia.cl/rss.xml",
+}
 PRENSA_DIAS = int(os.getenv("PRENSA_DIAS", "14"))
-PRENSA_BUSQUEDAS_MAX = int(os.getenv("PRENSA_BUSQUEDAS_MAX", "3"))   # búsquedas web por diputado
